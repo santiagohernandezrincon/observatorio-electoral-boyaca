@@ -3348,3 +3348,134 @@ html, body {
 .ley-gradient--margen {
   background: linear-gradient(to right, rgb(220,50,50), rgb(220,191,0), rgb(36,88,210)) !important;
 }
+
+
+/* =================================================================
+   PANEL MUNICIPIO — resumen y filas de candidato (nov. 2026)
+   ================================================================= */
+.dm-resumen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.4rem;
+  padding: 0.2rem 0 0.75rem;
+  margin-bottom: 0.35rem;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.dm-resumen > div { display: flex; flex-direction: column; }
+.dm-num {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.45rem;
+  line-height: 1;
+  color: #fff;
+}
+.dm-lbl {
+  white-space: nowrap;
+  font-size: 0.66rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: rgba(255,255,255,0.5);
+  margin-top: 3px;
+}
+.dm-fila {
+  padding: 6px 4px 5px;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  border-radius: 4px;
+}
+.dm-fila[data-candidato] { cursor: pointer; }
+.dm-fila[data-candidato]:hover { background: rgba(255,255,255,0.05); }
+.dm-fila--primero .pi-nombre { color: var(--gold); }
+.dm-fila--lista .pi-nombre { font-style: italic; font-weight: 400; color: rgba(255,255,255,0.6); }
+.dm-votos {
+  font-size: 0.7rem;
+  color: rgba(255,255,255,0.45);
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+.dm-fila .pi-pct { color: rgba(255,255,255,0.8); font-variant-numeric: tabular-nums; }
+.dm-partido {
+  font-size: 0.66rem;
+  color: rgba(255,255,255,0.45);
+  margin: -2px 0 4px 14px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Botón "Compartir" (copia el enlace con el estado actual, ver js/estado_url.js) */
+.obs-compartir {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-left: 0.6rem;
+  padding: 3px 9px;
+  border: 1px solid rgba(255,255,255,0.18);
+  border-radius: 999px;
+  background: transparent;
+  color: rgba(255,255,255,0.75);
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: var(--transition);
+}
+.obs-compartir:hover { border-color: var(--gold); color: #fff; }
+.obs-compartir i { font-size: 0.7rem; }
+@media (max-width: 640px) {
+  .obs-compartir { width: 28px; height: 28px; padding: 0; justify-content: center; margin-left: 0.3rem; }
+  .obs-compartir span { display: none; }
+}
+
+/* Resumen departamental (js/resumen.js) */
+.dm-contexto {
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.45rem;
+}
+.dm-encabezado {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.62rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: rgba(255,255,255,0.4);
+  padding: 0.35rem 4px 0.2rem;
+}
+.dm-ganados {
+  min-width: 26px;
+  text-align: right;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: rgba(255,255,255,0.75);
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+.dm-nota {
+  font-size: 0.7rem;
+  color: rgba(255,255,255,0.45);
+  margin: 0.7rem 0 0;
+}
+.dm-volver {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 0.6rem;
+  padding: 3px 0;
+  background: none;
+  border: none;
+  color: var(--gold);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.dm-volver:hover { color: #fff; }

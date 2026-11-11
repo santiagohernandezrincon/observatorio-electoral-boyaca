@@ -95,15 +95,40 @@ function mostrarDetalleMunicipio(municipioNombre, partidosMunicipio, candidatosM
     if (tipoVista === 'candidato_heat' || tipoVista === 'candidato_ganador' || tipoVista === 'candidato_ganador_por_partido' ||
         (tipoVista === 'cabeza_a_cabeza' && !cabezaAModoLista)) {
         const ordenado = [...candidatosMunicipio].sort((a, b) => b['VOTOS'] - a['VOTOS']);
-        let html = `<h4>${municipioNombre}</h4>
-                    <p><strong>Total votos válidos:</strong> ${candidatosMunicipio.reduce((s,f)=>s+f['VOTOS'],0).toLocaleString()}</p>
-                    <table style="width:100%"><thead><th>Candidato</th><th>Votos</th></thead><tbody>`;
-        ordenado.forEach(f => {
-            html += `<tr><td><a href="#" onclick="cambiarAMapaCalorCandidato('${f['CANNOMBRE'].replace(/'/g,"\\'")}'); return false;">${f['CANNOMBRE']}</a></td><td style="text-align:right">${f['VOTOS'].toLocaleString()}</td></tr>`;
+        // Denominador: votos válidos del archivo de partidos (incluye voto en
+        // blanco), el mismo que usa el modo Lista -- así los % de los dos modos
+        // son comparables. Si no hay archivo de partidos, suma de filas.
+        const sumaFilas = candidatosMunicipio.reduce((s, f) => s + f['VOTOS'], 0);
+        const totalValidos = partidosMunicipio[0]?.['TOTAL_VOTOS'] || sumaFilas;
+        const votosLista = ordenado.filter(f => esFilaDeLista(f)).reduce((s, f) => s + f['VOTOS'], 0);
+        let html = `<div class="dm-resumen">
+                      <div><span class="dm-num">${totalValidos.toLocaleString('es-CO')}</span><span class="dm-lbl">votos válidos</span></div>
+                      ${votosLista ? `<div><span class="dm-num">${(votosLista / totalValidos * 100).toFixed(1)}%</span><span class="dm-lbl">votó solo por la lista</span></div>` : ''}
+                    </div>
+                    <div class="dm-lista">`;
+        ordenado.forEach((f, i) => {
+            const pct = totalValidos ? f['VOTOS'] / totalValidos * 100 : 0;
+            const clr = typeof colorPartido === 'function' ? colorPartido(f['PARNOMBRE']) : '#9CA3AF';
+            const partido = typeof abreviarPartido === 'function' ? abreviarPartido(f['PARNOMBRE']) : f['PARNOMBRE'];
+            const lista = esFilaDeLista(f);
+            const nombre = lista ? 'Voto solo por la lista' : f['CANNOMBRE'];
+            html += `<div class="dm-fila${lista ? ' dm-fila--lista' : ''}${i === 0 ? ' dm-fila--primero' : ''}"${lista ? '' : ` data-candidato="${f['CANNOMBRE'].replace(/"/g, '&quot;')}" title="Ver su mapa de calor"`}>
+                <div class="pi-row">
+                  <span class="pi-dot" style="background:${clr}"></span>
+                  <span class="pi-nombre">${nombre}</span>
+                  <span class="dm-votos">${f['VOTOS'].toLocaleString('es-CO')}</span>
+                  <span class="pi-pct">${pct.toFixed(1)}%</span>
+                </div>
+                <div class="dm-partido">${partido}</div>
+                <div class="pi-bar"><div class="pi-fill" style="width:${Math.min(pct, 100)}%;background:${clr}"></div></div>
+              </div>`;
         });
-        html += '</tbody></table>';
+        html += '</div>';
         div.innerHTML = html;
-        let datosGrafico = ordenado.map(f => ({ nombre: f['CANNOMBRE'], votos: f['VOTOS'], partido: f['PARNOMBRE'] }));
+        div.querySelectorAll('.dm-fila[data-candidato]').forEach(el => {
+            el.addEventListener('click', () => cambiarAMapaCalorCandidato(el.dataset.candidato));
+        });
+        let datosGrafico = ordenado.map(f => ({ nombre: esFilaDeLista(f) ? `Lista: ${f['PARNOMBRE']}` : f['CANNOMBRE'], votos: f['VOTOS'], partido: f['PARNOMBRE'] }));
         if (filtrarConsejos) datosGrafico = datosGrafico.filter(d => !d.nombre.toUpperCase().includes('CONSEJO COMUNITARIO'));
         dibujarGrafico(datosGrafico, municipioNombre, true);
         return;
@@ -113,8 +138,10 @@ function mostrarDetalleMunicipio(municipioNombre, partidosMunicipio, candidatosM
     partidosMunicipio.forEach(f => { if (!partidosMap.has(f['PARNOMBRE'])) partidosMap.set(f['PARNOMBRE'], f['VOTOS']); });
     const partidosOrdenados = Array.from(partidosMap.entries()).sort((a, b) => b[1] - a[1]);
 
-    let html = `<h4>${municipioNombre}</h4>
-                <p><strong>Total votos válidos:</strong> ${partidosMunicipio[0]['TOTAL_VOTOS'].toLocaleString()}</p>
+    let html = `<div class="dm-resumen">
+                  <div><span class="dm-num">${partidosMunicipio[0]['TOTAL_VOTOS'].toLocaleString('es-CO')}</span><span class="dm-lbl">votos válidos</span></div>
+                  <div><span class="dm-num">${partidosOrdenados.length}</span><span class="dm-lbl">listas con votos</span></div>
+                </div>
                 <div id="partidos-lista">`;
     partidosOrdenados.forEach(([partido, votos]) => {
         const pct = (votos / partidosMunicipio[0]['TOTAL_VOTOS'] * 100).toFixed(1);
@@ -123,6 +150,7 @@ function mostrarDetalleMunicipio(municipioNombre, partidosMunicipio, candidatosM
           <div class="pi-row">
             <span class="pi-dot" style="background:${clr}"></span>
             <span class="pi-nombre">${partido}</span>
+            <span class="dm-votos">${votos.toLocaleString('es-CO')}</span>
             <span class="pi-pct">${pct}%</span>
           </div>
           <div class="pi-bar"><div class="pi-fill" style="width:${Math.min(pct,100)}%;background:${clr}"></div></div>

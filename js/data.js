@@ -331,14 +331,28 @@ function resolverPartido(partidoRaw, nombreCandidato, anio, cargo) {
 }
 
 // ==================== CARGA PRINCIPAL ====================
-async function cargarDatos(anio, corporacion) {
+// Cada cambio de año/cargo llama a cargarDatos(). Si el usuario cambia rápido
+// (o un enlace compartido cambia año y luego cargo), dos cargas corren a la vez
+// y la más vieja podía terminar última y pisar los datos de la nueva. Ahora
+// cada carga lleva un número y abandona en cuanto aparece otra más nueva.
+let cargaDatosGeneracion = 0;
+let cargaDatosActual = Promise.resolve();
+function cargarDatos(anio, corporacion) {
+    const miCarga = ++cargaDatosGeneracion;
+    cargaDatosActual = _cargarDatosImpl(anio, corporacion, miCarga);
+    return cargaDatosActual;
+}
+
+async function _cargarDatosImpl(anio, corporacion, miCarga) {
     const archivos = archivosPorAnio[anio]?.[corporacion];
     if (!archivos) return;
     try {
         console.log('Intentando cargar:', archivos.partido);
         const respPartido = await fetch(basePath + archivos.partido);
+        if (miCarga !== cargaDatosGeneracion) return; // llegó una carga más nueva
         if (!respPartido.ok) throw new Error(`HTTP ${respPartido.status} cargando ${archivos.partido}`);
         const csvPartido = await respPartido.text();
+        if (miCarga !== cargaDatosGeneracion) return; // llegó una carga más nueva
         console.log('CSV crudo (primeros 200 chars):', csvPartido.substring(0, 200));
         const excluir = ['CANDIDATOS TOTALES', 'VOTOS EN BLANCO', 'VOTOS NO MARCADOS', 'VOTOS NULOS',
                          'VOTOS EN BLANCO TERRITORIAL', 'VOTOS NO MARCADOS TERRITORIAL', 'VOTOS NULOS TERRITORIAL'];
@@ -352,7 +366,9 @@ async function cargarDatos(anio, corporacion) {
         console.log(`Partidos cargados: ${currentPartidoData.length} filas`);
 
         const respCandidato = await fetch(basePath + archivos.candidato);
+        if (miCarga !== cargaDatosGeneracion) return; // llegó una carga más nueva
         const csvCandidato = await respCandidato.text();
+        if (miCarga !== cargaDatosGeneracion) return; // llegó una carga más nueva
         currentCandidatoData = parseCandidatosCSV(csvCandidato)
             .filter(row => !excluir.includes(row['CANNOMBRE']))
             .filter(row => String(row['CANNOMBRE'] || '').trim() !== String(row['PARNOMBRE'] || '').trim())
@@ -775,6 +791,35 @@ function calcularComparacionMunicipios(ganadoresA, ganadoresB) {
     return resultado;
 }
 
+// ==================== FILAS DE "PLANCHA" (VOTO SOLO POR LA LISTA) ====================
+// En los CSV de candidato, el voto por la lista sin marcar candidato (y las
+// listas cerradas) aparece como una fila cuyo CANNOMBRE es el nombre del
+// partido (solo en corporaciones). Se detectan comparando nombres normalizados; además se compara sin
+// espacios para atrapar cortes del crudo ("Salvación Naciona L"), y una lista
+// corta de planchas cuyo texto difiere de verdad de PARNOMBRE (ver PENDIENTES.md).
+const PLANCHAS_TEXTO_DISTINTO = new Set([
+    'PARTIDO CENTRO DEMOCRATICO', 'CENTRO DEMOCRATICO MANO FIRME CORAZON GRANDE',
+    'PARTIDO CENTRO DEMOCRATICO MANO FIRME CORAZON GRANDE', 'ALIANZA SOCIAL INDIGENA'
+]);
+const CORPORACIONES_DE_LISTA = new Set(['camara', 'senado', 'asamblea', 'concejo', 'jal']);
+function esFilaDeLista(row, corp = currentCorporacion) {
+    // Solo en corporaciones: en cargos uninominales, el plebiscito o las
+    // consultas, CANNOMBRE == PARNOMBRE es normal ("SI"/"SI", "Promotores
+    // Voto En Blanco") y no es voto de lista.
+    if (!CORPORACIONES_DE_LISTA.has(corp)) return false;
+    const can = normalizarNombre(row['CANNOMBRE']);
+    if (!can) return false;
+    const compacto = x => x.replace(/[^A-Z0-9]/g, '');
+    // parseCandidatosCSV reemplaza PARNOMBRE por el nombre canónico
+    // ("PACTO HISTÓRICO BOYACÁ" -> "Pacto Histórico"); el texto original del
+    // crudo queda en _partidoRaw, que es contra el que hay que comparar.
+    for (const p of [row['_partidoRaw'], row['PARNOMBRE']]) {
+        const par = normalizarNombre(p);
+        if (par && (can === par || compacto(can) === compacto(par))) return true;
+    }
+    return PLANCHAS_TEXTO_DISTINTO.has(can);
+}
+
 // ==================== ÍNDICE DE CANDIDATOS (VISTA ACTOR) ====================
 let actorIndiceListo = false;
 let actorIndiceCargando = false;
@@ -823,7 +868,7 @@ async function construirIndiceActor() {
                 // distinta capitalización/tilde que PARNOMBRE (ej. "Movimiento
                 // Mira" vs "Movimiento MIRA"). Ver PENDIENTES.md para los 2
                 // casos que ni así se detectan (texto genuinamente distinto).
-                .filter(row => normalizarNombre(row['CANNOMBRE']) !== normalizarNombre(row['PARNOMBRE']))
+                .filter(row => normalizarNombre(row['CANNOMBRE']) !== normalizarNombre(row['PARNOMBRE']) && !esFilaDeLista(row, corp))
                 .forEach(row => actorTodasLasFilas.push({ ...row, ANIO: anio, CORP: corp }));
         });
     });
