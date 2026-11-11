@@ -184,3 +184,24 @@ let comparacionActual = null; // último resultado calculado en Vista Comparar (
 // Colores candidatos (poblado en data.js)
 const coloresCandidatos = {};
 let candidatoPartidoMap = new Map(); // nombre normalizado -> partido
+
+// ==================== MAPA BASE ====================
+// Un solo lugar para el mapa base de todas las vistas. Antes cada vista pedía
+// los mosaicos de CARTO por su cuenta; CARTO empezó a devolverlos con marca de
+// agua "API KEY REQUIRED" y el mapa entero quedó tapado. Esri World Light Gray
+// Canvas no pide llave, envía CORS (necesario para exportar con html2canvas) y
+// es igual de sobrio. Los nombres de lugares van en un pane encima de los
+// polígonos para que se lean aunque el coropleta sea opaco.
+const MAPA_BASE_URL = 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}';
+const MAPA_ETIQUETAS_URL = 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}';
+const MAPA_BASE_ATRIB = 'Mapa base &copy; Esri, HERE, Garmin, &copy; OpenStreetMap';
+
+function agregarMapaBase(map) {
+    L.tileLayer(MAPA_BASE_URL, { attribution: MAPA_BASE_ATRIB, crossOrigin: true, maxZoom: 16 }).addTo(map);
+    if (!map.getPane('etiquetas')) {
+        map.createPane('etiquetas');
+        map.getPane('etiquetas').style.zIndex = 650;
+        map.getPane('etiquetas').style.pointerEvents = 'none';
+    }
+    L.tileLayer(MAPA_ETIQUETAS_URL, { pane: 'etiquetas', crossOrigin: true, maxZoom: 16, opacity: 0.85 }).addTo(map);
+}

@@ -1513,8 +1513,8 @@ html, body {
 /* Input de búsqueda en panel */
 .obs-search {
   width: 100%;
-  padding: 0.42rem 0.7rem;
-  background: rgba(255,255,255,0.07);
+  padding: 0.42rem 0.7rem 0.42rem 2rem;
+  background: rgba(255,255,255,0.07) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-opacity='.55' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") no-repeat 0.65rem center / 14px;
   border: 1px solid rgba(255,255,255,0.1);
   border-radius: var(--radius-sm);
   color: #fff;
@@ -1526,7 +1526,7 @@ html, body {
 .obs-search:focus {
   outline: none;
   border-color: var(--gold);
-  background: rgba(255,255,255,0.11);
+  background-color: rgba(255,255,255,0.11);
 }
 .obs-search--sm { font-size: 0.78rem; }
 
