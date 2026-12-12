@@ -6,3 +6,4 @@ data/raw/MMV_NACIONAL_PRESIDENTE_2022_2v.csv
 # consultas, respaldo presidencial 2022) — no se comitean hasta decidir
 # como se integran.
 data/raw_staging/
+scripts/__pycache__/
