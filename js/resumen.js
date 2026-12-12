@@ -15,7 +15,8 @@ const RESUMEN_MAX_FILAS = 12;
 function calcularResumenDepartamento() {
     if (!currentPartidoData?.length) return null;
 
-    // Votos válidos por municipio (TOTAL_VOTOS se repite en cada fila del municipio)
+    // Votos a candidatos y listas por municipio (TOTAL_VOTOS se repite en cada
+    // fila del municipio; no incluye el voto en blanco)
     const validosPorMun = new Map();
     currentPartidoData.forEach(r => {
         if (!validosPorMun.has(r['MUNNOMBRE'])) validosPorMun.set(r['MUNNOMBRE'], r['TOTAL_VOTOS'] || 0);
@@ -66,7 +67,7 @@ function mostrarResumenDepartamento({ abrir = false } = {}) {
 
     let html = `<div class="dm-contexto">${etiqueta} · ${currentAnio}</div>
         <div class="dm-resumen">
-          <div><span class="dm-num">${r.totalValidos.toLocaleString('es-CO')}</span><span class="dm-lbl">votos válidos</span></div>
+          <div><span class="dm-num">${r.totalValidos.toLocaleString('es-CO')}</span><span class="dm-lbl">votos a candidatos y listas</span></div>
           <div><span class="dm-num">${r.municipios}</span><span class="dm-lbl">municipios</span></div>
           ${ventaja !== null ? `<div title="Diferencia entre el primero y el segundo, en puntos porcentuales"><span class="dm-num">${ventaja}</span><span class="dm-lbl">pts de ventaja</span></div>` : ''}
         </div>

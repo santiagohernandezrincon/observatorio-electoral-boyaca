@@ -10,7 +10,7 @@ function actualizarResumenDepartamental(data, candidatoEspecifico = null) {
         votosPorPartido[row['PARNOMBRE']] += row['VOTOS'];
     });
     const top = Object.entries(votosPorPartido).sort((a, b) => b[1] - a[1]).slice(0, 5);
-    let html = `<p><strong>Total votos válidos:</strong> ${totalGeneral.toLocaleString()}</p><ul>`;
+    let html = `<p><strong>Votos a candidatos y listas:</strong> ${totalGeneral.toLocaleString()}</p><ul>`;
     top.forEach(([partido, votos]) => {
         html += `<li>${partido}: ${votos.toLocaleString()} votos (${(votos/totalGeneral*100).toFixed(1)}%)</li>`;
     });
@@ -27,7 +27,7 @@ function actualizarResumenDepartamental(data, candidatoEspecifico = null) {
             }
         });
         const pct = totalGeneral > 0 ? (votosCandidato / totalGeneral * 100).toFixed(1) : 0;
-        html += `<hr><p><strong>🏆 ${candidatoEspecifico}</strong><br>Votos totales: ${votosCandidato.toLocaleString()} (${pct}% de votos válidos)</p>`;
+        html += `<hr><p><strong>🏆 ${candidatoEspecifico}</strong><br>Votos totales: ${votosCandidato.toLocaleString()} (${pct}% de los votos a candidatos y listas)</p>`;
         const topMun = Object.entries(votosPorMunicipio).sort((a, b) => b[1] - a[1]).slice(0, 5);
         if (topMun.length) {
             html += '<p><strong>Municipios con mayor votación:</strong></p><ul>';
@@ -50,7 +50,7 @@ function mostrarDetalleProvincia(provincia, datosProv) {
     ultimoElementoDetalle = { nombre: provincia, tipo: 'provincia', datosPartidos: datosProv.partidos, datosCandidatos: datosProv.candidatos };
 
     const partidosOrdenados = [...datosProv.partidos].sort((a, b) => b['VOTOS'] - a['VOTOS']);
-    let html = `<h4>${provincia}</h4><p><strong>Total votos válidos:</strong> ${datosProv.totalVotos.toLocaleString()}</p><div id="partidos-lista">`;
+    let html = `<h4>${provincia}</h4><p><strong>Votos a candidatos y listas:</strong> ${datosProv.totalVotos.toLocaleString()}</p><div id="partidos-lista">`;
     partidosOrdenados.forEach(p => {
         const pct = (p['VOTOS'] / datosProv.totalVotos * 100).toFixed(1);
         const clr = typeof colorPartido === 'function' ? colorPartido(p['PARNOMBRE']) : '#9CA3AF';
@@ -95,14 +95,15 @@ function mostrarDetalleMunicipio(municipioNombre, partidosMunicipio, candidatosM
     if (tipoVista === 'candidato_heat' || tipoVista === 'candidato_ganador' || tipoVista === 'candidato_ganador_por_partido' ||
         (tipoVista === 'cabeza_a_cabeza' && !cabezaAModoLista)) {
         const ordenado = [...candidatosMunicipio].sort((a, b) => b['VOTOS'] - a['VOTOS']);
-        // Denominador: votos válidos del archivo de partidos (incluye voto en
-        // blanco), el mismo que usa el modo Lista -- así los % de los dos modos
-        // son comparables. Si no hay archivo de partidos, suma de filas.
+        // Denominador: TOTAL_VOTOS del archivo de partidos (votos a candidatos y
+        // listas; NO incluye el voto en blanco, así que no son los "votos
+        // válidos" oficiales), el mismo que usa el modo Lista -- así los % de
+        // los dos modos son comparables. Si no hay archivo de partidos, suma de filas.
         const sumaFilas = candidatosMunicipio.reduce((s, f) => s + f['VOTOS'], 0);
         const totalValidos = partidosMunicipio[0]?.['TOTAL_VOTOS'] || sumaFilas;
         const votosLista = ordenado.filter(f => esFilaDeLista(f)).reduce((s, f) => s + f['VOTOS'], 0);
         let html = `<div class="dm-resumen">
-                      <div><span class="dm-num">${totalValidos.toLocaleString('es-CO')}</span><span class="dm-lbl">votos válidos</span></div>
+                      <div><span class="dm-num">${totalValidos.toLocaleString('es-CO')}</span><span class="dm-lbl">votos a candidatos y listas</span></div>
                       ${votosLista ? `<div><span class="dm-num">${(votosLista / totalValidos * 100).toFixed(1)}%</span><span class="dm-lbl">votó solo por la lista</span></div>` : ''}
                     </div>
                     <div class="dm-lista">`;
@@ -139,7 +140,7 @@ function mostrarDetalleMunicipio(municipioNombre, partidosMunicipio, candidatosM
     const partidosOrdenados = Array.from(partidosMap.entries()).sort((a, b) => b[1] - a[1]);
 
     let html = `<div class="dm-resumen">
-                  <div><span class="dm-num">${partidosMunicipio[0]['TOTAL_VOTOS'].toLocaleString('es-CO')}</span><span class="dm-lbl">votos válidos</span></div>
+                  <div><span class="dm-num">${partidosMunicipio[0]['TOTAL_VOTOS'].toLocaleString('es-CO')}</span><span class="dm-lbl">votos a candidatos y listas</span></div>
                   <div><span class="dm-num">${partidosOrdenados.length}</span><span class="dm-lbl">listas con votos</span></div>
                 </div>
                 <div id="partidos-lista">`;
@@ -183,7 +184,7 @@ function renderPuestoDetalle(municipio, puesto, partidosData, candidatosData, to
     ultimoElementoDetalle = { nombre: `${puesto} (${municipio})`, tipo: 'puesto', rawResultados: ultimoElementoDetalle?.rawResultados || null };
 
     let html = `<h4>${puesto} - ${municipio}</h4>
-                <p><strong>Total votos válidos:</strong> ${totalVotos.toLocaleString()}</p>
+                <p><strong>Votos a candidatos y listas:</strong> ${totalVotos.toLocaleString()}</p>
                 <div id="partidos-lista">`;
     partidosData.forEach(p => {
         const pct = (p.votos / totalVotos * 100).toFixed(1);
@@ -1922,9 +1923,12 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     // Toggle de escala del mapa (Municipio / Provincia) — independiente
     // del dropdown "Saltar a provincia" (ese solo hace zoom).
-    document.querySelectorAll('.obs-pill-escala').forEach(btn => {
+    // Solo las pills con data-escala: .obs-pill-escala también se usa en el
+    // selector Candidatos/Listas de "Cabeza a cabeza", y antes un clic ahí
+    // dejaba la escala en blanco y apagaba estas pills.
+    document.querySelectorAll('.obs-pill-escala[data-escala]').forEach(btn => {
         btn.addEventListener('click', () => {
-            document.querySelectorAll('.obs-pill-escala').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.obs-pill-escala[data-escala]').forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
             const escalaSel = document.getElementById('escala-selector');
             if (escalaSel) {

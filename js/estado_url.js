@@ -1,6 +1,6 @@
 // ==================== ESTADO EN LA URL ====================
 // Guarda en el hash lo que el usuario está mirando en Vista Mapa (vista, año,
-// cargo, modo de color, escala y municipio abierto) para que cualquier vista
+// cargo, modo de color, escala, color de puestos y municipio o puesto abierto) para que cualquier vista
 // se pueda compartir con un enlace, p. ej.:
 //   #anio=2023&cargo=alcalde&modo=lista_ganadora&mun=DUITAMA
 // Solo se escriben los valores distintos del estado inicial. Las
@@ -11,16 +11,18 @@
 // que restaurar = hacer click en las mismas pills, en orden, esperando a que
 // cada carga de datos termine.
 
-const ESTADO_INICIAL = { vista: 'mapa', anio: '2026', cargo: 'camara', modo: 'ganadores', escala: 'municipio' };
+const ESTADO_INICIAL = { vista: 'mapa', anio: '2026', cargo: 'camara', modo: 'ganadores', escala: 'municipio', color: 'ganador' };
 let restaurandoEstado = false;
 
 function leerEstadoActual() {
     const vista = document.querySelector('.obs-view-btn--active')?.dataset.view || 'mapa';
     const modo = document.querySelector('.obs-pill-modo.active')?.dataset.modo || ESTADO_INICIAL.modo;
-    const escala = document.querySelector('.obs-pill-escala.active')?.dataset.escala || ESTADO_INICIAL.escala;
+    const escala = document.querySelector('.obs-pill-escala.active[data-escala]')?.dataset.escala || ESTADO_INICIAL.escala;
     const drawerAbierto = document.getElementById('obs-drawer')?.classList.contains('obs-drawer--open');
     const mun = drawerAbierto && ultimoElementoDetalle?.tipo === 'municipio' ? ultimoElementoDetalle.nombre : '';
-    return { vista, anio: String(currentAnio), cargo: currentCorporacion, modo, escala, mun };
+    const puesto = drawerAbierto && ultimoElementoDetalle?.tipo === 'puesto_v2' ? ultimoElementoDetalle.cod : '';
+    const color = escala === 'puestos' && typeof puestosModoColor !== 'undefined' ? puestosModoColor : '';
+    return { vista, anio: String(currentAnio), cargo: currentCorporacion, modo, escala, color, mun, puesto };
 }
 
 function escribirEstadoURL() {
@@ -78,10 +80,16 @@ async function restaurarEstadoURL() {
         await new Promise(r => setTimeout(r, 120)); // deja que el mapa redibuje
         const modo = params.get('modo');
         if (modo) document.querySelector(`.obs-pill-modo[data-modo="${CSS.escape(modo)}"]`)?.click();
+        const color = params.get('color');
+        if (color && typeof puestosModoColor !== 'undefined') puestosModoColor = color;
         const escala = params.get('escala');
         if (escala) document.querySelector(`.obs-pill-escala[data-escala="${CSS.escape(escala)}"]`)?.click();
         const vista = params.get('vista');
         if (vista) document.querySelector(`.obs-view-btn[data-view="${CSS.escape(vista)}"]`)?.click();
+        const puesto = params.get('puesto');
+        if (puesto && escala === 'puestos' && typeof abrirPuestoPorCodigo === 'function') {
+            await abrirPuestoPorCodigo(puesto);
+        }
         const mun = params.get('mun');
         if (mun && (!vista || vista === 'mapa')) {
             await new Promise(r => setTimeout(r, 250));

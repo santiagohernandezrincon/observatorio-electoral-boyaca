@@ -196,6 +196,9 @@
           <button class="obs-pill-escala" data-escala="provincia">
             <i class="fas fa-layer-group"></i> Provincia
           </button>
+          <button class="obs-pill-escala" data-escala="puestos" title="Resultados por puesto de votación">
+            <i class="fas fa-location-dot"></i> Puestos
+          </button>
         </div>
       </div>
 
@@ -651,6 +654,7 @@
   <select id="escala-selector">
     <option value="municipio">Por municipio</option>
     <option value="provincia">Por provincia</option>
+    <option value="puestos">Por puesto</option>
   </select>
   <input type="checkbox" id="toggle-puestos">
   <button id="actualizar">Actualizar</button>
@@ -739,6 +743,7 @@
 <script src="js/charts.js"></script>
 <script src="js/ui.js"></script>
 <script src="js/resumen.js"></script>
+<script src="js/puestos.js"></script>
 <script src="js/estado_url.js"></script>
 
 <!-- View switching: script independiente, no depende del handler async de ui.js -->

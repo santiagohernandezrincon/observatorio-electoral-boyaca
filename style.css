@@ -3479,3 +3479,83 @@ html, body {
   cursor: pointer;
 }
 .dm-volver:hover { color: #fff; }
+
+
+/* =================================================================
+   ESCALA PUESTOS (js/puestos.js)
+   ================================================================= */
+.obs-pill-escala.obs-pill--sin-datos { opacity: 0.45; }
+.obs-modo-grid:has(> [data-escala="puestos"]) { grid-template-columns: repeat(3, 1fr); }
+.pz-control {
+  background: rgba(11, 25, 41, 0.92);
+  color: #fff;
+  border-radius: 10px;
+  padding: 8px 10px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.18);
+  max-width: 250px;
+  font-family: var(--font-body);
+}
+.pz-seg { display: flex; background: rgba(255,255,255,0.08); border-radius: 999px; padding: 2px; }
+.pz-seg button {
+  flex: 1;
+  border: 0;
+  background: transparent;
+  color: rgba(255,255,255,0.7);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 4px 8px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.pz-seg button.on { background: #fff; color: var(--navy); }
+.pz-seg button:disabled { opacity: 0.35; cursor: not-allowed; }
+.pz-leyenda { display: flex; flex-wrap: wrap; gap: 4px 8px; margin-top: 7px; }
+.pz-leyenda span { display: inline-flex; align-items: center; gap: 4px; font-size: 0.68rem; color: rgba(255,255,255,0.85); }
+.pz-leyenda i { width: 11px; height: 11px; border-radius: 50%; display: inline-block; border: 1px solid rgba(255,255,255,0.6); }
+.pz-nota { font-size: 0.66rem; color: rgba(255,255,255,0.6); margin-top: 6px; line-height: 1.35; }
+.pz-aviso { font-size: 0.74rem; line-height: 1.4; color: rgba(255,255,255,0.9); }
+.pz-tooltip { font-size: 12px; line-height: 1.35; }
+.pz-tt-mun { color: #6b7280; font-size: 11px; }
+.pz-titulo {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.05rem;
+  line-height: 1.15;
+  color: #fff;
+  margin-bottom: 2px;
+}
+.pz-sub { font-size: 0.7rem; color: rgba(255,255,255,0.5); margin-bottom: 0.6rem; }
+.pz-alerta {
+  font-size: 0.7rem;
+  line-height: 1.4;
+  color: #fde7b0;
+  background: rgba(232,164,0,0.12);
+  border-left: 3px solid var(--gold);
+  padding: 6px 8px;
+  margin: 0.2rem 0 0.6rem;
+  border-radius: 4px;
+}
+.pz-cands { margin-bottom: 0.4rem; }
+.pz-cand { display: flex; align-items: center; gap: 6px; padding: 3px 4px; }
+.pz-cand-n { flex: 1; font-size: 0.72rem; color: rgba(255,255,255,0.85); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pz-especiales {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  font-size: 0.7rem;
+  color: rgba(255,255,255,0.6);
+  margin-top: 0.7rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+.pz-especiales b { color: rgba(255,255,255,0.9); font-weight: 600; }
+@media (max-width: 640px) {
+  .pz-control { max-width: 190px; padding: 6px 8px; }
+  .pz-seg button { font-size: 0.6rem; padding: 4px 5px; letter-spacing: 0.03em; }
+  /* En móvil el panel cubre el mapa: los controles flotantes se esconden mientras está abierto */
+  body:has(.obs-drawer--open:not(.obs-drawer--minimized)) .pz-control,
+  body:has(.obs-drawer--open:not(.obs-drawer--minimized)) #obs-legend { display: none; }
+}

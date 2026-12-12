@@ -309,23 +309,32 @@ function parseCandidatosCSV(text) {
 }
 
 // ==================== RESOLUCIÓN DE PARTIDO ====================
+// Índice de CANDIDATOS_PARTIDO con las claves ya normalizadas. Antes cada
+// llamada normalizaba todas las claves de la tabla (cientos) y era lenta
+// cuando se resuelven miles de candidatos (p. ej. la escala Puestos).
+let _indiceCandidatosPartido = null;
+function _normClaveCandidato(s) {
+    return String(s).toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim();
+}
 function resolverPartido(partidoRaw, nombreCandidato, anio, cargo) {
     if (nombreCandidato && typeof CANDIDATOS_PARTIDO !== 'undefined') {
-        const norm = s => String(s).toUpperCase()
-            .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
-            .replace(/\s+/g, ' ').trim();
-        const cu = norm(nombreCandidato);
-        // 1. Clave scoped: 'ANIO_CARGO_NOMBRE' — sin conflictos entre años
-        if (anio && cargo) {
-            const keyScoped = norm(`${anio}_${cargo}_${cu}`);
+        if (!_indiceCandidatosPartido) {
+            _indiceCandidatosPartido = new Map();
+            // Si dos claves normalizan igual, gana la primera (como antes)
             for (const k of Object.keys(CANDIDATOS_PARTIDO)) {
-                if (norm(k) === keyScoped) return CANDIDATOS_PARTIDO[k];
+                const nk = _normClaveCandidato(k);
+                if (!_indiceCandidatosPartido.has(nk)) _indiceCandidatosPartido.set(nk, CANDIDATOS_PARTIDO[k]);
             }
         }
-        // 2. Fallback: clave solo por nombre (compatibilidad con entradas antiguas)
-        for (const k of Object.keys(CANDIDATOS_PARTIDO)) {
-            if (norm(k) === cu) return CANDIDATOS_PARTIDO[k];
+        const cu = _normClaveCandidato(nombreCandidato);
+        // 1. Clave scoped: 'ANIO_CARGO_NOMBRE' — sin conflictos entre años
+        if (anio && cargo) {
+            const v = _indiceCandidatosPartido.get(_normClaveCandidato(`${anio}_${cargo}_${cu}`));
+            if (v !== undefined) return v;
         }
+        // 2. Fallback: clave solo por nombre (compatibilidad con entradas antiguas)
+        const v = _indiceCandidatosPartido.get(cu);
+        if (v !== undefined) return v;
     }
     return normalizePartido(String(partidoRaw || ''));
 }
