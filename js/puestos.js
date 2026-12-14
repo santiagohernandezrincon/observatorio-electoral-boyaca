@@ -22,9 +22,30 @@ let puestosInfo = null;            // { cod: {mun, n, dir, lat, lon, censo, mesa
 let puestosIndice = null;          // { anio: [cargos] }
 const puestosResultadosCache = {}; // `${anio}_${cargo}` -> JSON
 let capaPuestos = null;
-let puestosModoColor = 'ganador';  // 'ganador' | 'participacion'
+let puestosModoColor = 'ganador';  // 'ganador' | 'partido' | 'cambio' | 'participacion'
+let puestosPartido = '';           // partido elegido en los modos 'partido' y 'cambio'
 let controlPuestos = null;
 let puestosDibujoGen = 0;
+
+// Elección anterior comparable, para el modo 'cambio' (mismo cargo, ciclo previo).
+const ELECCION_ANTERIOR = {
+    '2026_camara': ['2022', 'camara'], '2026_senado': ['2022', 'senado'],
+    '2023_alcalde': ['2019', 'alcalde'], '2023_gobernador': ['2019', 'gobernador'],
+    '2023_asamblea': ['2019', 'asamblea'], '2023_concejo': ['2019', 'concejo'],
+};
+// Fuerza de un partido: % de los votos a listas/candidatos en el puesto.
+const PARTIDO_CORTES = [0.05, 0.15, 0.30, 0.45];
+const PARTIDO_OPACIDAD = [0.12, 0.32, 0.55, 0.78, 0.97];
+// Cambio en puntos porcentuales frente a la elección anterior.
+const CAMBIO_CORTES = [-10, -3, 3, 10];
+const CAMBIO_COLORES = ['#b2182b', '#ef8a62', '#e3ded6', '#67a9cf', '#1f5f9e'];
+const CAMBIO_ETIQUETAS = ['cae 10+ pts', 'cae 3–10', '±3', 'sube 3–10', 'sube 10+ pts'];
+
+function claseDe(valor, cortes) {
+    let i = 0;
+    while (i < cortes.length && valor >= cortes[i]) i++;
+    return i;
+}
 
 async function cargarJSON(url) {
     const r = await fetch(url);
@@ -78,6 +99,44 @@ function opcionesDelPuesto(reg, anio, cargo) {
         .sort((a, b) => b.votos - a.votos);
 }
 
+// opcionesDelPuesto() con memoria por elección y puesto (se usa al dibujar,
+// en el panel y en los rankings).
+const _memoOpciones = new Map();
+function resultadoPuesto(reg, anio, cargo, cod) {
+    const k = `${anio}_${cargo}|${cod}`;
+    let r = _memoOpciones.get(k);
+    if (!r) {
+        const ops = opcionesDelPuesto(reg, anio, cargo);
+        r = { ops, total: ops.reduce((s, o) => s + o.votos, 0) };
+        _memoOpciones.set(k, r);
+    }
+    return r;
+}
+
+// Votos y % de un partido en un puesto (suma todas sus opciones).
+function partidoEnPuesto(reg, anio, cargo, cod, partido) {
+    const { ops, total } = resultadoPuesto(reg, anio, cargo, cod);
+    const votos = ops.reduce((s, o) => s + (o.partido === partido ? o.votos : 0), 0);
+    return { votos, share: total ? votos / total : 0, total };
+}
+
+// Partidos de la elección, de más a menos votos en todo Boyacá.
+function partidosDeEleccion(datos) {
+    const acum = new Map();
+    Object.entries(datos.puestos).forEach(([cod, reg]) => {
+        resultadoPuesto(reg, datos.anio, datos.cargo, cod).ops.forEach(o => {
+            acum.set(o.partido, (acum.get(o.partido) || 0) + o.votos);
+        });
+    });
+    return [...acum.entries()].sort((a, b) => b[1] - a[1]);
+}
+
+async function datosAnteriores(anio, cargo) {
+    const prev = ELECCION_ANTERIOR[`${anio}_${cargo}`];
+    if (!prev || !hayDatosPorPuesto(prev[0], prev[1])) return null;
+    return cargarResultadosPuesto(prev[0], prev[1]);
+}
+
 function colorParticipacion(p) {
     let i = 0;
     while (i < PART_CORTES.length && p >= PART_CORTES[i]) i++;
@@ -86,9 +145,11 @@ function colorParticipacion(p) {
 
 // Radio por votantes, más pequeño a escala departamental para que los
 // puestos urbanos no se tapen entre sí; crece al acercarse.
-function radioPuesto(suf, zoom = mapSimple.getZoom()) {
+// En modo participación el tamaño son las personas que NO votaron (dónde hay
+// más gente por movilizar); en los demás, los votantes.
+function radioPuesto(n, zoom = mapSimple.getZoom()) {
     const k = zoom >= 12 ? 1.15 : zoom >= 10 ? 0.9 : 0.62;
-    return Math.max(2.5, Math.min(18, (2 + Math.sqrt(suf) / 7) * k));
+    return Math.max(2.5, Math.min(18, (2 + Math.sqrt(n) / 7) * k));
 }
 
 function fmt(n) { return Number(n).toLocaleString('es-CO'); }
@@ -110,7 +171,22 @@ function asegurarControlPuestos() {
     return controlPuestos;
 }
 
-function renderControlPuestos(datos, aviso) {
+function leyendaPuntos(colores, etiquetas, opacidades) {
+    return `<div class="pz-leyenda">${colores.map((c, i) =>
+        // Con opacidad, el color se mezcla con blanco: es como se ve sobre el mapa claro
+        `<span><i style="background:${opacidades ? `color-mix(in srgb, ${c} ${Math.round(opacidades[i] * 100)}%, #f3f4f6)` : c}"></i>${etiquetas[i]}</span>`).join('')}</div>`;
+}
+
+function etiquetasCortes(cortes, fmtCorte) {
+    return cortes.concat([null]).map((hasta, i) => {
+        const desde = i === 0 ? null : cortes[i - 1];
+        if (desde === null) return `&lt; ${fmtCorte(hasta)}`;
+        if (hasta === null) return `≥ ${fmtCorte(desde)}`;
+        return `${fmtCorte(desde)}–${fmtCorte(hasta)}`;
+    });
+}
+
+function renderControlPuestos(datos, aviso, extra = {}) {
     const ctl = asegurarControlPuestos();
     if (!ctl._map) ctl.addTo(mapSimple);
     const div = ctl.getContainer();
@@ -119,24 +195,39 @@ function renderControlPuestos(datos, aviso) {
         return;
     }
     const censo = !!datos?.censo_valido;
-    if (!censo && puestosModoColor === 'participacion') puestosModoColor = 'ganador';
-    const leyendaPart = puestosModoColor === 'participacion'
-        ? `<div class="pz-leyenda">
-             ${PART_COLORES.map((c, i) => {
-                 const desde = i === 0 ? null : PART_CORTES[i - 1];
-                 const hasta = PART_CORTES[i];
-                 const t = desde === null ? `&lt; ${hasta * 100}%` : hasta ? `${desde * 100}–${hasta * 100}%` : `≥ ${desde * 100}%`;
-                 return `<span><i style="background:${c}"></i>${t}</span>`;
-             }).join('')}
-           </div>
-           <div class="pz-nota">Votantes ÷ censo DIVIPOLE 2026</div>`
-        : `<div class="pz-nota">Color: ${CARGOS_UNINOMINALES_PUESTO.has(currentCorporacion) ? 'candidato más votado' : currentCorporacion === 'plebiscito' ? 'opción más votada' : 'lista más votada'} · tamaño: votantes</div>`;
+    const prev = ELECCION_ANTERIOR[`${datos.anio}_${datos.cargo}`];
+    const hayPrev = !!prev && hayDatosPorPuesto(prev[0], prev[1]);
+    const unidad = CARGOS_UNINOMINALES_PUESTO.has(datos.cargo) ? 'candidato más votado' : datos.cargo === 'plebiscito' ? 'opción más votada' : 'lista más votada';
+    const partidos = extra.partidos || [];
+    const conPartido = puestosModoColor === 'partido' || puestosModoColor === 'cambio';
+
+    let leyenda = '';
+    if (puestosModoColor === 'ganador') {
+        leyenda = `<div class="pz-nota">Color: ${unidad} · tamaño: votantes</div>`;
+    } else if (puestosModoColor === 'participacion') {
+        leyenda = leyendaPuntos(PART_COLORES, etiquetasCortes(PART_CORTES, x => `${x * 100}%`)) +
+            `<div class="pz-nota">Votantes ÷ censo DIVIPOLE 2026 · tamaño: personas que no votaron</div>`;
+    } else if (puestosModoColor === 'partido') {
+        const c = colorPartido(puestosPartido);
+        leyenda = leyendaPuntos(PARTIDO_OPACIDAD.map(() => c), etiquetasCortes(PARTIDO_CORTES, x => `${x * 100}%`), PARTIDO_OPACIDAD) +
+            `<div class="pz-nota">% de los votos del puesto · tamaño: votantes</div>`;
+    } else if (puestosModoColor === 'cambio') {
+        leyenda = leyendaPuntos(CAMBIO_COLORES, CAMBIO_ETIQUETAS) +
+            `<div class="pz-nota">Puntos de % frente a ${prev ? prev[0] : ''} en el mismo puesto${extra.sinPrevios ? ` · ${extra.sinPrevios} puesto(s) sin dato en ${prev[0]} (gris)` : ''}</div>`;
+        if (extra.partidoNuevo) leyenda += `<div class="pz-nota pz-nota--alerta">${puestosPartido} no tuvo votos en ${prev[0]}: el cambio es todo su resultado actual.</div>`;
+    }
+
     div.innerHTML = `
-      <div class="pz-seg" role="group" aria-label="Color de los puestos">
+      <div class="pz-seg pz-seg--4" role="group" aria-label="Color de los puestos">
         <button type="button" data-pz="ganador" class="${puestosModoColor === 'ganador' ? 'on' : ''}">Ganador</button>
-        <button type="button" data-pz="participacion" class="${puestosModoColor === 'participacion' ? 'on' : ''}" ${censo ? '' : 'disabled title="El censo por puesto solo está disponible para Congreso 2026"'}>Participación</button>
+        <button type="button" data-pz="partido" class="${puestosModoColor === 'partido' ? 'on' : ''}" ${datos.cargo === 'plebiscito' ? 'disabled' : ''}>Partido</button>
+        <button type="button" data-pz="cambio" class="${puestosModoColor === 'cambio' ? 'on' : ''}" ${hayPrev ? `title="Frente a ${prev[0]}"` : 'disabled title="No hay una elección anterior comparable con datos por puesto"'}>Cambio</button>
+        <button type="button" data-pz="participacion" class="${puestosModoColor === 'participacion' ? 'on' : ''}" ${censo ? '' : 'disabled title="El censo por puesto solo está disponible para Congreso 2026"'}>Particip.</button>
       </div>
-      ${leyendaPart}
+      ${conPartido ? `<select class="pz-partido" aria-label="Partido">${partidos.slice(0, 25).map(([p]) =>
+          `<option value="${p.replace(/"/g, '&quot;')}" ${p === puestosPartido ? 'selected' : ''}>${p}</option>`).join('')}</select>` : ''}
+      ${leyenda}
+      ${conPartido ? `<button type="button" class="pz-link" data-pz-ranking>Ver ranking de puestos →</button>` : ''}
       ${datos?.sin_ubicacion?.length ? `<div class="pz-nota">${datos.sin_ubicacion.length} puesto(s) de esta elección no existen en la DIVIPOLE 2026 y no se dibujan.</div>` : ''}`;
     div.querySelectorAll('[data-pz]').forEach(b => b.addEventListener('click', () => {
         if (b.disabled) return;
@@ -144,6 +235,12 @@ function renderControlPuestos(datos, aviso) {
         dibujarCapaPuestos();
         if (typeof escribirEstadoURL === 'function') escribirEstadoURL();
     }));
+    div.querySelector('.pz-partido')?.addEventListener('change', e => {
+        puestosPartido = e.target.value;
+        dibujarCapaPuestos().then(() => { if (ultimoElementoDetalle?.tipo === 'ranking_puestos') mostrarRankingPuestos(); });
+        if (typeof escribirEstadoURL === 'function') escribirEstadoURL();
+    });
+    div.querySelector('[data-pz-ranking]')?.addEventListener('click', () => mostrarRankingPuestos());
 }
 
 function quitarCapaPuestos() {
@@ -166,47 +263,96 @@ async function dibujarCapaPuestos() {
 
     if (!hayDatosPorPuesto(anio, cargo)) {
         renderControlPuestos(null, 'Esta elección solo tiene datos por municipio. Hay datos por puesto para 2016, 2019, 2022, 2023 y 2026.');
-        if (ultimoElementoDetalle?.tipo === 'puesto_v2') mostrarResumenDepartamento();
+        if (['puesto_v2', 'ranking_puestos'].includes(ultimoElementoDetalle?.tipo)) mostrarResumenDepartamento();
         return;
     }
     const datos = await cargarResultadosPuesto(anio, cargo);
     if (gen !== puestosDibujoGen || escalaActual !== 'puestos') return;
-    renderControlPuestos(datos);
+
+    // Valida el modo contra lo que esta elección permite
+    if (puestosModoColor === 'participacion' && !datos.censo_valido) puestosModoColor = 'ganador';
+    if ((puestosModoColor === 'partido' || puestosModoColor === 'cambio') && cargo === 'plebiscito') puestosModoColor = 'ganador';
+    const anterior = puestosModoColor === 'cambio' ? await datosAnteriores(anio, cargo) : null;
+    if (puestosModoColor === 'cambio' && !anterior) puestosModoColor = 'ganador';
+    if (gen !== puestosDibujoGen) return;
+
+    // Para el selector: partidos con al menos 0,5 % de los votos de Boyacá (deja
+    // fuera decenas de listas de circunscripciones especiales con un puñado de votos)
+    let partidos = (puestosModoColor === 'partido' || puestosModoColor === 'cambio') ? partidosDeEleccion(datos) : [];
+    if (partidos.length) {
+        const totalDepto = partidos.reduce((s, [, v]) => s + v, 0);
+        partidos = partidos.filter(([p, v], i) => i < 3 || v / totalDepto >= 0.005 || p === puestosPartido);
+    }
+    if (partidos.length && !partidos.some(([p]) => p === puestosPartido)) puestosPartido = partidos[0][0];
+    let partidoNuevo = false;
+    if (anterior) partidoNuevo = !partidosDeEleccion(anterior).some(([p, v]) => p === puestosPartido && v > 0);
 
     // Atenúa los municipios para que los puntos se lean
     currentLayerSimple?.setStyle({ fillColor: '#ffffff', fillOpacity: 0.35, color: '#9aa5b1', weight: 0.8 });
 
+    let sinPrevios = 0;
     const marcadores = [];
     Object.entries(datos.puestos).forEach(([cod, reg]) => {
         const info = puestosInfo[cod];
         if (!info) return;
-        const ops = opcionesDelPuesto(reg, anio, cargo);
-        const totalOps = ops.reduce((s, o) => s + o.votos, 0);
+        const { ops, total } = resultadoPuesto(reg, anio, cargo, cod);
         const g = ops[0];
         const part = datos.censo_valido && info.censo ? reg.suf / info.censo : null;
-        const color = puestosModoColor === 'participacion' && part !== null
-            ? colorParticipacion(part)
-            : (g ? colorPartido(g.partido) : '#9aa5b1');
-        const m = L.circleMarker([info.lat, info.lon], {
-            suf: reg.suf,
-            radius: radioPuesto(reg.suf), fillColor: color, fillOpacity: 0.9,
-            color: puestosModoColor === 'participacion' ? '#0B1929' : '#ffffff',
-            weight: puestosModoColor === 'participacion' ? 0.6 : 1, opacity: 0.9
-        });
         const lineas = [`<b>${reg.n}</b>`, `<span class="pz-tt-mun">${info.mun}</span>`];
-        if (g) lineas.push(`${g.nombre}: ${pct(g.votos / totalOps)}`);
-        if (part !== null) lineas.push(`Participación: ${pct(part)}`);
+        let color = g ? colorPartido(g.partido) : '#9aa5b1';
+        let opacidad = 0.9, borde = '#ffffff', grosor = 1;
+        let tam = reg.suf;
+
+        if (puestosModoColor === 'participacion' && part !== null) {
+            color = colorParticipacion(part);
+            borde = '#0B1929'; grosor = 0.6;
+            tam = Math.max(info.censo - reg.suf, 0);
+            lineas.push(`Participación: ${pct(part)}`, `No votaron: ${fmt(tam)}`);
+        } else if (puestosModoColor === 'partido') {
+            const x = partidoEnPuesto(reg, anio, cargo, cod, puestosPartido);
+            color = colorPartido(puestosPartido);
+            opacidad = PARTIDO_OPACIDAD[claseDe(x.share, PARTIDO_CORTES)];
+            borde = '#0B1929'; grosor = 0.5;
+            lineas.push(`${puestosPartido}: ${pct(x.share)} (${fmt(x.votos)} votos)`);
+        } else if (puestosModoColor === 'cambio') {
+            const x = partidoEnPuesto(reg, anio, cargo, cod, puestosPartido);
+            const regPrev = anterior.puestos[cod];
+            borde = '#0B1929'; grosor = 0.5;
+            if (regPrev) {
+                const y = partidoEnPuesto(regPrev, anterior.anio, anterior.cargo, cod, puestosPartido);
+                const pts = (x.share - y.share) * 100;
+                color = CAMBIO_COLORES[claseDe(pts, CAMBIO_CORTES)];
+                lineas.push(`${puestosPartido}: ${pct(x.share)} (${anterior.anio}: ${pct(y.share)})`,
+                            `${pts >= 0 ? '+' : ''}${pts.toFixed(1).replace('.', ',')} pts`);
+            } else {
+                sinPrevios++;
+                color = '#c9cdd2'; opacidad = 0.6;
+                lineas.push(`${puestosPartido}: ${pct(x.share)}`, `Sin dato en ${anterior.anio}`);
+            }
+        } else if (g) {
+            lineas.push(`${g.nombre}: ${pct(g.votos / total)}`);
+            if (part !== null) lineas.push(`Participación: ${pct(part)}`);
+        }
         lineas.push(`${fmt(reg.suf)} votantes`);
+
+        const m = L.circleMarker([info.lat, info.lon], {
+            tam, radius: radioPuesto(tam), fillColor: color, fillOpacity: opacidad,
+            color: borde, weight: grosor, opacity: 0.9
+        });
         m.bindTooltip(lineas.join('<br>'), { sticky: true, className: 'pz-tooltip' });
         m.on('click', () => mostrarDetallePuestoV2(cod, reg, info, datos));
-        marcadores.push([reg.suf, m]);
+        marcadores.push([tam, m]);
     });
+    renderControlPuestos(datos, null, { partidos, sinPrevios, partidoNuevo });
     // Los grandes primero para que los pequeños queden encima y se puedan tocar
     marcadores.sort((a, b) => b[0] - a[0]);
     capaPuestos = L.layerGroup(marcadores.map(x => x[1])).addTo(mapSimple);
 
     // Si el panel mostraba un puesto, actualízalo a la elección nueva
-    if (ultimoElementoDetalle?.tipo === 'puesto_v2' && panelAbierto()) {
+    if (ultimoElementoDetalle?.tipo === 'ranking_puestos' && panelAbierto()) {
+        if (puestosModoColor === 'partido' || puestosModoColor === 'cambio') mostrarRankingPuestos();
+        else mostrarResumenDepartamento();
+    } else if (ultimoElementoDetalle?.tipo === 'puesto_v2' && panelAbierto()) {
         const cod = ultimoElementoDetalle.cod;
         if (datos.puestos[cod] && puestosInfo[cod]) mostrarDetallePuestoV2(cod, datos.puestos[cod], puestosInfo[cod], datos);
         else mostrarResumenDepartamento();
@@ -238,9 +384,11 @@ function mostrarDetallePuestoV2(cod, reg, info, datos) {
       ${reg.sede === undefined ? `<div class="pz-sub">${[info.com, info.dir].filter(Boolean).join(' · ')}</div>` : ''}
       <div class="dm-resumen">
         <div><span class="dm-num">${fmt(reg.suf)}</span><span class="dm-lbl">votantes</span></div>
-        ${part !== null ? `<div><span class="dm-num">${pct(part)}</span><span class="dm-lbl">participación</span></div>` : ''}
+        ${part !== null ? `<div><span class="dm-num">${pct(part)}</span><span class="dm-lbl">participación</span></div>
+          <div><span class="dm-num">${fmt(Math.max(info.censo - reg.suf, 0))}</span><span class="dm-lbl">no votaron</span></div>` : ''}
         <div><span class="dm-num">${fmt(info.mesas)}</span><span class="dm-lbl">mesas (2026)</span></div>
       </div>`;
+    html += bloquePartidoEnPuesto(cod, reg, anio, cargo);
     if (reg.sede !== undefined) {
         html += `<p class="pz-alerta">En esta elección el puesto con este código se llamaba <b>${reg.n}</b>. El punto en el mapa es la sede registrada en 2026 (<b>${info.n}</b>) y puede no ser el mismo lugar.</p>`;
     }
@@ -285,6 +433,74 @@ function mostrarDetallePuestoV2(cod, reg, info, datos) {
     if (typeof escribirEstadoURL === 'function') escribirEstadoURL();
 }
 
+// Recuadro "así le fue a X aquí" cuando hay un partido elegido
+function bloquePartidoEnPuesto(cod, reg, anio, cargo) {
+    if (!(puestosModoColor === 'partido' || puestosModoColor === 'cambio') || !puestosPartido) return '';
+    const x = partidoEnPuesto(reg, anio, cargo, cod, puestosPartido);
+    const prev = ELECCION_ANTERIOR[`${anio}_${cargo}`];
+    const datosPrev = prev && puestosResultadosCache[`${prev[0]}_${prev[1]}`];
+    const regPrev = datosPrev?.puestos[cod];
+    let comp = '';
+    if (regPrev) {
+        const y = partidoEnPuesto(regPrev, prev[0], prev[1], cod, puestosPartido);
+        const pts = (x.share - y.share) * 100;
+        comp = `<span class="pz-dest-comp">${prev[0]}: ${pct(y.share)} · <b class="${pts >= 0 ? 'sube' : 'baja'}">${pts >= 0 ? '+' : ''}${pts.toFixed(1).replace('.', ',')} pts</b></span>`;
+    }
+    return `<div class="pz-destacado" style="border-color:${colorPartido(puestosPartido)}">
+        <span class="pz-dest-n">${puestosPartido}</span>
+        <span class="pz-dest-v">${pct(x.share)} <small>${fmt(x.votos)} votos</small></span>
+        ${comp}
+      </div>`;
+}
+
+// ---------- Ranking de puestos para el partido elegido ----------
+async function mostrarRankingPuestos() {
+    const anio = String(currentAnio), cargo = currentCorporacion;
+    if (!hayDatosPorPuesto(anio, cargo) || !puestosPartido) return;
+    const datos = await cargarResultadosPuesto(anio, cargo);
+    const anterior = puestosModoColor === 'cambio' ? await datosAnteriores(anio, cargo) : null;
+    const MIN_VOTANTES = 150; // evita que puestos diminutos dominen los % extremos
+    const filas = [];
+    Object.entries(datos.puestos).forEach(([cod, reg]) => {
+        const info = puestosInfo[cod];
+        if (!info) return;
+        const x = partidoEnPuesto(reg, anio, cargo, cod, puestosPartido);
+        let pts = null;
+        if (anterior?.puestos[cod]) {
+            const y = partidoEnPuesto(anterior.puestos[cod], anterior.anio, anterior.cargo, cod, puestosPartido);
+            pts = (x.share - y.share) * 100;
+        }
+        filas.push({ cod, n: reg.n, mun: info.mun, votos: x.votos, share: x.share, suf: reg.suf, pts });
+    });
+    const grandes = filas.filter(f => f.suf >= MIN_VOTANTES);
+    const fila = (f, valor) => `<button class="pz-rank" data-cod="${f.cod}">
+        <span class="pz-rank-n">${f.n}<small>${f.mun}</small></span><span class="pz-rank-v">${valor}</span></button>`;
+    const sec = (titulo, lista, valor) => `<div class="dm-encabezado"><span>${titulo}</span></div>${lista.map(f => fila(f, valor(f))).join('')}`;
+    const ptsTxt = f => `${f.pts >= 0 ? '+' : ''}${f.pts.toFixed(1).replace('.', ',')} pts`;
+
+    let html = `<button class="dm-volver" data-volver-boyaca><i class="fas fa-arrow-left"></i> Boyacá</button>
+      <div class="pz-titulo">${puestosPartido}</div>
+      <div class="pz-sub">${(typeof LABELS_CORPORACION !== 'undefined' && LABELS_CORPORACION[cargo]) || cargo} ${anio} · por puesto</div>`;
+    if (anterior) {
+        const conPts = grandes.filter(f => f.pts !== null);
+        html += sec(`Dónde más creció frente a ${anterior.anio}`, [...conPts].sort((a, b) => b.pts - a.pts).slice(0, 8), ptsTxt);
+        html += sec(`Dónde más cayó frente a ${anterior.anio}`, [...conPts].sort((a, b) => a.pts - b.pts).slice(0, 8), ptsTxt);
+    } else {
+        html += sec('Más votos', [...filas].sort((a, b) => b.votos - a.votos).slice(0, 10), f => fmt(f.votos));
+        html += sec('Mayor porcentaje', [...grandes].sort((a, b) => b.share - a.share).slice(0, 10), f => pct(f.share));
+    }
+    html += `<p class="dm-nota">Los porcentajes extremos solo consideran puestos con ${MIN_VOTANTES} votantes o más. Toca un puesto para verlo en el mapa.</p>`;
+
+    const div = document.getElementById('detalle-municipio');
+    ultimoElementoDetalle = { tipo: 'ranking_puestos', nombre: puestosPartido };
+    const titulo = document.getElementById('obs-drawer-title');
+    if (titulo) titulo.textContent = 'RANKING';
+    div.innerHTML = html;
+    div.querySelectorAll('.pz-rank').forEach(b => b.addEventListener('click', () => abrirPuestoPorCodigo(b.dataset.cod)));
+    div.querySelector('[data-volver-boyaca]')?.addEventListener('click', () => mostrarResumenDepartamento());
+    abrirSidebar();
+}
+
 async function abrirPuestoPorCodigo(cod) {
     await asegurarBasePuestos();
     if (!hayDatosPorPuesto()) return;
@@ -313,7 +529,7 @@ function actualizarPillPuestos() {
         if (escalaActual === 'puestos') dibujarCapaPuestos();
         else {
             quitarCapaPuestos();
-            if (ultimoElementoDetalle?.tipo === 'puesto_v2') mostrarResumenDepartamento();
+            if (['puesto_v2', 'ranking_puestos'].includes(ultimoElementoDetalle?.tipo)) mostrarResumenDepartamento();
         }
         actualizarPillPuestos();
         return r;
@@ -322,7 +538,7 @@ function actualizarPillPuestos() {
     asegurarBasePuestos().then(actualizarPillPuestos).catch(() => {});
     document.addEventListener('DOMContentLoaded', () => {
         setTimeout(() => mapSimple?.on('zoomend', () => {
-            capaPuestos?.eachLayer(m => m.setRadius(radioPuesto(m.options.suf)));
+            capaPuestos?.eachLayer(m => m.setRadius(radioPuesto(m.options.tam)));
         }), 0);
     });
 })();

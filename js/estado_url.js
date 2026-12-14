@@ -22,7 +22,8 @@ function leerEstadoActual() {
     const mun = drawerAbierto && ultimoElementoDetalle?.tipo === 'municipio' ? ultimoElementoDetalle.nombre : '';
     const puesto = drawerAbierto && ultimoElementoDetalle?.tipo === 'puesto_v2' ? ultimoElementoDetalle.cod : '';
     const color = escala === 'puestos' && typeof puestosModoColor !== 'undefined' ? puestosModoColor : '';
-    return { vista, anio: String(currentAnio), cargo: currentCorporacion, modo, escala, color, mun, puesto };
+    const partido = (color === 'partido' || color === 'cambio') ? puestosPartido : '';
+    return { vista, anio: String(currentAnio), cargo: currentCorporacion, modo, escala, color, partido, mun, puesto };
 }
 
 function escribirEstadoURL() {
@@ -82,6 +83,8 @@ async function restaurarEstadoURL() {
         if (modo) document.querySelector(`.obs-pill-modo[data-modo="${CSS.escape(modo)}"]`)?.click();
         const color = params.get('color');
         if (color && typeof puestosModoColor !== 'undefined') puestosModoColor = color;
+        const partido = params.get('partido');
+        if (partido && typeof puestosPartido !== 'undefined') puestosPartido = partido;
         const escala = params.get('escala');
         if (escala) document.querySelector(`.obs-pill-escala[data-escala="${CSS.escape(escala)}"]`)?.click();
         const vista = params.get('vista');

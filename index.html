@@ -227,6 +227,9 @@
         <button class="obs-compartir" id="obs-compartir" title="Copiar un enlace a esta vista">
           <i class="fas fa-link"></i><span>Compartir</span>
         </button>
+        <button class="obs-compartir" type="button" data-met-abrir title="Fuentes, método y límites de los datos">
+          <i class="fas fa-circle-info"></i><span>Metodología</span>
+        </button>
       </div>
       <nav class="obs-views" role="navigation" aria-label="Vistas del observatorio">
         <button class="obs-view-btn obs-view-btn--active" data-view="mapa">
@@ -721,12 +724,69 @@
 </div><!-- /controles-legacy -->
 
 
+
+<!-- Metodología (js/metodologia.js) -->
+<dialog class="met" id="metodologia" aria-labelledby="met-titulo">
+  <div class="met__cab">
+    <div>
+      <div class="met__kicker">Observatorio Electoral de Boyacá</div>
+      <h2 id="met-titulo">Cómo está hecho</h2>
+    </div>
+    <button class="met__cerrar" type="button" aria-label="Cerrar" data-met-cerrar><i class="fas fa-times"></i></button>
+  </div>
+  <div class="met__cuerpo">
+    <p class="met__intro">Resultados oficiales de la Registraduría para los 123 municipios de Boyacá, 2010–2026, organizados para leer el territorio: quién gana dónde, con cuánta ventaja, cómo cambia entre elecciones y, desde 2016, puesto por puesto.</p>
+
+    <h3>Qué hay</h3>
+    <div class="met__cifras">
+      <div><b>123</b><span>municipios</span></div>
+      <div><b>398</b><span>puestos de votación</span></div>
+      <div><b>15</b><span>elecciones con detalle por puesto</span></div>
+      <div><b>16</b><span>años, 2010–2026</span></div>
+    </div>
+    <ul>
+      <li><b>Por municipio:</b> todas las elecciones de Cámara, Senado, Presidencia, Alcaldía, Gobernación, Asamblea y Concejo, más el plebiscito de 2016.</li>
+      <li><b>Por puesto:</b> solo donde los datos vienen mesa a mesa: plebiscito 2016, territoriales 2019 y 2023, Congreso 2022 y Congreso y Presidencia 2026. Los archivos de 2010 a 2018 vienen agregados por municipio.</li>
+    </ul>
+
+    <h3>De dónde salen los datos</h3>
+    <ul>
+      <li><b>2010–2018:</b> portal de datos del <a href="https://cedae.registraduria.gov.co/datos-para-la-democracia/resultados-electorales/explora-datos" target="_blank" rel="noopener">CEDAE de la Registraduría</a> (fuente probable).</li>
+      <li><b>2019–2023:</b> <a href="https://observatorio.registraduria.gov.co/views/electoral/historicos-resultados.php" target="_blank" rel="noopener">visor de histórico de resultados</a> del Observatorio de la Registraduría, archivos mesa a mesa (fuente probable).</li>
+      <li><b>2026 y plebiscito 2016:</b> resultados mesa a mesa de la Registraduría.</li>
+      <li><b>Puestos:</b> ubicación, censo y mesas de la <a href="https://wapp.registraduria.gov.co/electoral/2026/congreso-de-la-republica/IMG/pdf/Divipole_definitiva_%20Elecciones_Congreso_2026_GEO_CITREP_Exterior_L_V_v5.pdf" target="_blank" rel="noopener">DIVIPOLE de Congreso 2026</a> (corte 30/01/2026). El censo extraído suma 1.045.700 personas y 3.282 mesas, igual que el boletín oficial de Cámara por Boyacá.</li>
+    </ul>
+    <p class="met__nota">Cada archivo crudo tiene su huella SHA-256 en <code>data/raw/MANIFEST.csv</code>, para que cualquiera pueda comprobar que trabaja con los mismos datos.</p>
+
+    <h3>Qué se hizo con ellos</h3>
+    <ul>
+      <li><b>Partidos.</b> Un mismo partido aparece con decenas de nombres según el año y el formato. Se normalizan a un nombre canónico con una tabla de alias, y más de 500 correcciones por candidato resuelven avales que el dato crudo no trae: coaliciones locales de 2011 verificadas contra la separata oficial de la Registraduría y prensa, o el aval real de los precandidatos de las consultas de 2026.</li>
+      <li><b>Candidatos.</b> 35 variantes de un mismo nombre se fusionan para seguir a una persona a lo largo del tiempo.</li>
+      <li><b>Voto de lista.</b> En Cámara, Senado, Asamblea y Concejo, el voto por la lista sin marcar candidato se separa de los votos a personas: cuenta para el partido, pero no compite como candidato.</li>
+      <li><b>Puestos.</b> Los resultados de cada elección se cruzan con la DIVIPOLE por código de puesto (municipio-zona-puesto). Entre el 98 % y el 100 % de los puestos encuentra pareja, y la suma por puesto es idéntica a la suma por municipio en las 15 elecciones.</li>
+    </ul>
+
+    <h3>Qué tener en cuenta</h3>
+    <ul>
+      <li>Los porcentajes se calculan sobre los votos a candidatos y listas, <b>sin el voto en blanco</b>. Los porcentajes oficiales se calculan sobre votos válidos, que sí lo incluyen, así que pueden diferir un poco.</li>
+      <li>La <b>participación por puesto</b> solo se muestra para Congreso 2026, porque es la elección a la que corresponde el censo de la DIVIPOLE.</li>
+      <li>Un código de puesto puede cambiar de sede entre elecciones. Cuando el nombre del puesto no coincide con el de 2026, el panel lo advierte.</li>
+      <li>Las cifras son de escrutinio y pueden diferir levemente de los boletines de preconteo.</li>
+    </ul>
+
+    <div class="met__pie">
+      <span><b>Santiago Hernández Rincón</b> · Politólogo, Universidad Nacional de Colombia</span>
+      <span><a href="https://github.com/santiagohernandezrincon/observatorio-electoral-boyaca" target="_blank" rel="noopener"><i class="fab fa-github"></i> Código y datos</a> · <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.es" target="_blank" rel="license noopener">CC BY-NC 4.0</a></span>
+    </div>
+  </div>
+</dialog>
+
 <!-- Footer -->
 <footer class="obs-footer">
   <span><i class="fas fa-chalkboard-teacher"></i>
     <strong>Santiago Hernández Rincón</strong> · Politólogo, UNAL</span>
   <span><i class="fas fa-database"></i>
-    Fuente: Registraduría Nacional · Escrutinios 2010–2026</span>
+    Fuente: Registraduría Nacional · <button type="button" class="obs-footer__met" data-met-abrir>Metodología</button></span>
   <span><i class="fab fa-creative-commons"></i>
     <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="license noopener">CC BY-NC 4.0</a> · Código abierto</span>
 </footer>
@@ -744,6 +804,8 @@
 <script src="js/resumen.js"></script>
 <script src="js/puestos.js"></script>
 <script src="js/estado_url.js"></script>
+<script src="js/metodologia.js"></script>
+<script src="js/vistas_por_defecto.js"></script>
 
 <!-- View switching: script independiente, no depende del handler async de ui.js -->
 <script>
