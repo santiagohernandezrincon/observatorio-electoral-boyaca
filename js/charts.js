@@ -1,7 +1,9 @@
 // ==================== GRÁFICO MUNICIPIO / PARTIDO / CANDIDATO ====================
 const OBS_CHARTJS_URL = 'https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js';
-function cargarChartJsSiNecesario() {
-    return cargarScriptSiNecesario(OBS_CHARTJS_URL, () => typeof Chart !== 'undefined');
+async function cargarChartJsSiNecesario() {
+    await cargarScriptSiNecesario(OBS_CHARTJS_URL, () => typeof Chart !== 'undefined');
+    // Ejes y tooltips con la misma convención numérica del resto del sitio
+    if (typeof Chart !== 'undefined') Chart.defaults.locale = 'es-CO';
 }
 
 async function dibujarGrafico(datos, titulo, esCandidato) {
@@ -183,7 +185,7 @@ async function actualizarTrayectoriaPartido() {
             beginAtZero: true,
             max: 100,
             title: { display: true, text: '% de votos a listas' },
-            ticks: { callback: v => v + '%' },
+            ticks: { callback: v => fmtNum(v, Number.isInteger(v) ? 0 : 1) + '%' },
             grid: { drawOnChartArea: !showVotos }
         };
     }
@@ -204,7 +206,7 @@ async function actualizarTrayectoriaPartido() {
                     callbacks: {
                         label: ctx => ctx.dataset.yAxisID === 'y-votos'
                             ? `Votos: ${ctx.raw.toLocaleString('es-CO')}`
-                            : `%: ${ctx.raw.toFixed(1)}%`
+                            : `%: ${fmtPct(ctx.raw)}`
                     }
                 }
             },
@@ -266,14 +268,14 @@ async function actualizarGraficoComparativoMunicipio() {
                 x: { ticks: { autoSkip: false, maxRotation: 45 } }
             },
             plugins: {
-                tooltip: { callbacks: { label: ctx => `${ctx.raw.toLocaleString()} votos` } },
+                tooltip: { callbacks: { label: ctx => `${ctx.raw.toLocaleString('es-CO')} votos` } },
                 title: { display: true, text: `Evolución de candidatos en ${municipio}` }
             }
         }
     });
 
     let html = '<div style="margin-top:15px;font-size:12px;border-top:1px solid #ccc;padding-top:10px;"><strong>Votación departamental:</strong><br>';
-    labels.forEach((l, i) => { html += `${l}: ${datosDepartamento[i].toLocaleString()} votos<br>`; });
+    labels.forEach((l, i) => { html += `${l}: ${datosDepartamento[i].toLocaleString('es-CO')} votos<br>`; });
     html += '</div>';
 
     let container = document.getElementById('departamento-texto');

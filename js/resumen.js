@@ -63,13 +63,13 @@ function mostrarResumenDepartamento({ abrir = false } = {}) {
     const lider = r.ordenados[0];
     const segundo = r.ordenados[1];
     const ventaja = lider && segundo && r.totalValidos
-        ? ((lider.votos - segundo.votos) / r.totalValidos * 100).toFixed(1) : null;
+        ? (lider.votos - segundo.votos) / r.totalValidos * 100 : null;
 
     let html = `<div class="dm-contexto">${etiqueta} · ${currentAnio}</div>
         <div class="dm-resumen">
           <div><span class="dm-num">${r.totalValidos.toLocaleString('es-CO')}</span><span class="dm-lbl">votos a candidatos y listas</span></div>
           <div><span class="dm-num">${r.municipios}</span><span class="dm-lbl">municipios</span></div>
-          ${ventaja !== null ? `<div title="Diferencia entre el primero y el segundo, en puntos porcentuales"><span class="dm-num">${ventaja}</span><span class="dm-lbl">pts de ventaja</span></div>` : ''}
+          ${ventaja !== null ? `<div title="Diferencia entre el primero y el segundo, en puntos porcentuales"><span class="dm-num">${fmtNum(ventaja, 1)}</span><span class="dm-lbl">pts de ventaja</span></div>` : ''}
         </div>
         <div class="dm-encabezado"><span>${r.porCandidato ? 'Candidato u opción' : 'Lista o partido'}</span><span>Mun. ganados</span></div>
         <div class="dm-lista">`;
@@ -84,7 +84,7 @@ function mostrarResumenDepartamento({ abrir = false } = {}) {
               <span class="pi-dot" style="background:${clr}"></span>
               <span class="pi-nombre">${g.clave}</span>
               <span class="dm-votos">${g.votos.toLocaleString('es-CO')}</span>
-              <span class="pi-pct">${pct.toFixed(1)}%</span>
+              <span class="pi-pct">${fmtPct(pct, 1)}</span>
               <span class="dm-ganados" title="Municipios donde quedó primero">${g.ganados || '–'}</span>
             </div>
             ${sub ? `<div class="dm-partido">${sub}</div>` : ''}

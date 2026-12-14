@@ -179,6 +179,18 @@ let comparacionActual = null; // último resultado calculado en Vista Comparar (
 const coloresCandidatos = {};
 let candidatoPartidoMap = new Map(); // nombre normalizado -> partido
 
+// ==================== FORMATO DE NÚMEROS ====================
+// Convención colombiana en todo el sitio: coma decimal y punto de miles
+// (12.345 votos · 23,4 %). Úsese siempre para mostrar cifras; nunca para
+// valores que van a CSS (anchos de barra) o a Chart.js.
+function fmtNum(x, d = 0) {
+    return Number(x).toLocaleString('es-CO', { minimumFractionDigits: d, maximumFractionDigits: d });
+}
+// x en puntos porcentuales (23.4 → "23,4%")
+function fmtPct(x, d = 1) { return fmtNum(x, d) + '%'; }
+// Diferencia en puntos con signo (+3,2 pts)
+function fmtPts(x, d = 1) { return (x >= 0 ? '+' : '−') + fmtNum(Math.abs(x), d) + ' pts'; }
+
 // ==================== MAPA BASE ====================
 // Un solo lugar para el mapa base de todas las vistas. Antes cada vista pedía
 // los mosaicos de CARTO por su cuenta; CARTO empezó a devolverlos con marca de
