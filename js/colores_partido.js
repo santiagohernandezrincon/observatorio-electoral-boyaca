@@ -494,7 +494,7 @@ const NORMALIZAR_PARTIDO = {
   // Coalición Somos Duitama Ciudad Creativa (alcaldía Duitama 2019,
   // German Tiberio Ojeda Pedraza) -- Alianza Verde + Polo, confirmado por
   // Santiago; Alianza Verde como partido principal (regla de siempre:
-  // primer partido de la coalición). Ver PENDIENTES.md.
+  // primer partido de la coalición). Ver docs/PENDIENTES.md.
   'SOMOS DUITAMA CIUDAD CREATIVA': 'Alianza Verde',
 
   // ── MAIS ──
@@ -564,7 +564,7 @@ function normalizePartido(nombre) {
   // el nombre "base" del bucket (p. ej. "POLO"), sin color asignado. Esto se
   // notaba doble: cargarDatos() ya resuelve bien la primera vez, pero
   // colorPartido() vuelve a llamar normalizePartido() sobre el resultado ya
-  // resuelto, y esa segunda pasada era la que fallaba. Ver PENDIENTES.md.
+  // resuelto, y esa segunda pasada era la que fallaba. Ver docs/PENDIENTES.md.
   const uSinTildes = stripTildes(u);
   for (const k of Object.keys(NORMALIZAR_PARTIDO)) {
     if (stripTildes(k.toUpperCase().replace(/\s+/g, ' ')) === uSinTildes) {

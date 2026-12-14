@@ -419,9 +419,6 @@ function actualizarMapaSimple() {
         mapSimple.fitBounds(currentLayerSimple.getBounds());
     }
 
-    const chkPuestos = document.getElementById('toggle-puestos');
-    if (chkPuestos?.checked && capaPuestosVotacion) capaPuestosVotacion.addTo(mapSimple);
-
     actualizarResumenDepartamental(currentPartidoData, candidatoEspecificoActual);
 }
 
@@ -598,24 +595,6 @@ function buscarMunicipio() {
     } else {
         alert('Municipio no encontrado. Verifica el nombre.');
     }
-}
-
-// ==================== CAPA PUESTOS (Leaflet) ====================
-function crearCapaPuestosVotacion() {
-    if (capaPuestosVotacion) return capaPuestosVotacion;
-    capaPuestosVotacion = L.layerGroup();
-    console.log('Puestos cargados desde coordenadas:', puestosData.length);
-    puestosData.forEach(p => {
-        const key = `${p.municipio.toUpperCase().trim()}|${p.puesto.toUpperCase().trim()}`;
-        const resultados = puestosResultados[key] || [];
-        if (!resultados.length && puestosData.indexOf(p) < 5) console.log(`Sin resultados para: ${key}`);
-        const marker = L.circleMarker([p.lat, p.lon], { radius: 5, color: '#2c3e50', fillColor: '#34495e', fillOpacity: 0.85, weight: 1 });
-        const totalVotos = resultados.reduce((s, r) => s + r.VOTOS, 0);
-        marker.bindPopup(`<strong>${p.puesto}</strong><br>Municipio: ${p.municipio}<br>Total votos: ${totalVotos.toLocaleString()}`);
-        marker.on('click', () => mostrarDetallePuesto(p.municipio, p.puesto, resultados));
-        marker.addTo(capaPuestosVotacion);
-    });
-    return capaPuestosVotacion;
 }
 
 function llenarSelectorMunicipios(selectorId = 'municipio-selector-trayectoria', textoVacio = 'Seleccione un municipio') {

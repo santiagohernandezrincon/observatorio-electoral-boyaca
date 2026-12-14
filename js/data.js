@@ -93,7 +93,7 @@ function rgbToHsl(r, g, b) {
 // partido (el más cercano a Alianza Verde, Partido de la U, está a 90°
 // de distancia), así que el candidato sigue leyéndose como "de este
 // partido", no se confunde con otro. Propuesta revisada y aprobada por
-// Santiago (ver PENDIENTES.md) con los 17 candidatos reales de ese caso.
+// Santiago (ver docs/PENDIENTES.md) con los 17 candidatos reales de ese caso.
 const VARIACION_CANDIDATO_HUE = [-42, -14, 14, 42];
 const VARIACION_CANDIDATO_LUM = [-22, -7, 8, 23];
 const VARIACION_CANDIDATO_PASOS = VARIACION_CANDIDATO_HUE.flatMap(
@@ -392,7 +392,7 @@ async function _cargarDatosImpl(anio, corporacion, miCarga) {
         // CANDIDATOS_PARTIDO que ya aplican en "Ganador (candidato)" via
         // resolverPartido(). El agregado de partido (currentPartidoData) no
         // tiene contexto de candidato individual y por eso nunca las
-        // consulta -- ver PENDIENTES.md. Solo renombra la etiqueta de
+        // consulta -- ver docs/PENDIENTES.md. Solo renombra la etiqueta de
         // partido de la fila exacta del municipio afectado (no re-suma ni
         // toca TOTAL_VOTOS/PORCENTAJE), y solo en cargos uninominales,
         // donde cada partido tiene un único candidato por municipio (ahí
@@ -485,68 +485,6 @@ async function _cargarDatosImpl(anio, corporacion, miCarga) {
     }
 }
 
-// ==================== CARGA PUESTOS DE VOTACIÓN ====================
-async function cargarPuestosVotacion() {
-    if (puestosData.length > 0) return;
-    try {
-        const response = await fetch('data/puestos_votacion_5_ciudades.csv');
-        const text = await response.text();
-        const lines = text.trim().split('\n');
-        for (let i = 1; i < lines.length; i++) {
-            const line = lines[i].trim();
-            if (!line) continue;
-            const parts = line.split(';');
-            if (parts.length < 4) continue;
-            const lat = parseFloat(parts[2]);
-            const lon = parseFloat(parts[3]);
-            if (isNaN(lat) || isNaN(lon)) continue;
-            puestosData.push({ municipio: parts[0].trim(), puesto: parts[1].trim(), lat, lon });
-        }
-        console.log(`✅ Puestos de votación cargados: ${puestosData.length}`);
-    } catch (error) {
-        console.error('Error cargando puestos de votación:', error);
-    }
-}
-
-async function cargarResultadosPuestos() {
-    if (puestosResultadosCargados) return;
-    try {
-        const response = await fetch('data/datos_puestos_5_ciudades.csv');
-        const text = await response.text();
-        const lines = text.split('\n');
-        const headers = lines[0].split(';').map(h => h.trim().toUpperCase());
-        const idxMun      = headers.indexOf('MUNNOMBRE');
-        const idxPuesto   = headers.indexOf('PUESTO');
-        const idxCorp     = headers.indexOf('CORNOMBRE');
-        const idxCandidato= headers.indexOf('CANNOMBRE');
-        const idxPartido  = headers.indexOf('PARNOMBRE');
-        const idxVotos    = headers.indexOf('VOTOS');
-        if ([idxMun, idxPuesto, idxCorp, idxCandidato, idxPartido, idxVotos].includes(-1)) {
-            console.error('Columnas faltantes en datos_puestos_5_ciudades.csv');
-            alert('El archivo datos_puestos_5_ciudades.csv debe tener: MUNNOMBRE, PUESTO, CORNOMBRE, CANNOMBRE, PARNOMBRE, VOTOS');
-            return;
-        }
-        for (let i = 1; i < lines.length; i++) {
-            if (!lines[i].trim()) continue;
-            const v = lines[i].split(';');
-            if (v.length <= Math.max(idxMun, idxPuesto, idxCorp, idxCandidato, idxPartido, idxVotos)) continue;
-            const key = `${v[idxMun].trim().toUpperCase()}|${v[idxPuesto].trim().toUpperCase()}`;
-            if (!puestosResultados[key]) puestosResultados[key] = [];
-            puestosResultados[key].push({
-                CANNOMBRE: v[idxCandidato].trim(),
-                PARNOMBRE: v[idxPartido].trim(),
-                CORNOMBRE: v[idxCorp].trim(),
-                VOTOS: parseInt(v[idxVotos], 10)
-            });
-        }
-        puestosResultadosCargados = true;
-        console.log(`✅ Resultados de puestos cargados: ${Object.keys(puestosResultados).length} puestos`);
-    } catch (error) {
-        console.error('Error cargando resultados de puestos:', error);
-        alert('No se pudo cargar datos_puestos_5_ciudades.csv');
-    }
-}
-
 // ==================== DATOS PARA TRAYECTORIA ====================
 async function cargarCandidatosParaSelector(anio, corporacion, selector) {
     const archivos = archivosPorAnio[anio]?.[corporacion];
@@ -633,7 +571,7 @@ async function cargarPartidosPorAnioCorp(anio, corp) {
 const CARGOS_EXCLUIDOS_COMPARAR = ['jal', 'plebiscito', 'consultas'];
 
 // Cargos donde CANDIDATOS_PARTIDO tiene overrides manuales (solo Alcaldía/Gobernación/
-// Presidencia — ver PENDIENTES.md). Ahí el "partido ganador" debe salir del candidato
+// Presidencia — ver docs/PENDIENTES.md). Ahí el "partido ganador" debe salir del candidato
 // ganador (resolverPartido con nombre de candidato), no del agregado de partido, para
 // heredar esas correcciones. Cámara/Senado/Asamblea/Concejo no tienen overrides, así
 // que el agregado de partido (modo Lista) es seguro y además la noción correcta.
@@ -805,7 +743,7 @@ function calcularComparacionMunicipios(ganadoresA, ganadoresB) {
 // listas cerradas) aparece como una fila cuyo CANNOMBRE es el nombre del
 // partido (solo en corporaciones). Se detectan comparando nombres normalizados; además se compara sin
 // espacios para atrapar cortes del crudo ("Salvación Naciona L"), y una lista
-// corta de planchas cuyo texto difiere de verdad de PARNOMBRE (ver PENDIENTES.md).
+// corta de planchas cuyo texto difiere de verdad de PARNOMBRE (ver docs/PENDIENTES.md).
 const PLANCHAS_TEXTO_DISTINTO = new Set([
     'PARTIDO CENTRO DEMOCRATICO', 'CENTRO DEMOCRATICO MANO FIRME CORAZON GRANDE',
     'PARTIDO CENTRO DEMOCRATICO MANO FIRME CORAZON GRANDE', 'ALIANZA SOCIAL INDIGENA'
@@ -844,7 +782,7 @@ async function construirIndiceActor() {
                      // persona, y el texto difiere genuinamente de PARNOMBRE (no solo
                      // mayúsculas/tildes/espacios) -- la comparación normalizada de abajo
                      // no las atrapa. Confirmado 2026-07: se colaban como "candidatos"
-                     // buscables en Vista Actor/Series. Ver PENDIENTES.md.
+                     // buscables en Vista Actor/Series. Ver docs/PENDIENTES.md.
                      'PARTIDO CENTRO DEMOCRATICO', 'Partido Centro Democratico',
                      'PARTIDO CENTRO DEMOCRÁTICO', 'Partido Centro Democrático',
                      'Centro Democratico Mano Firme Corazon Grande',
@@ -875,7 +813,7 @@ async function construirIndiceActor() {
                 // comparación normalizada (mayúsculas/tildes/espacios), no
                 // exacta -- una fila de plancha puede tener CANNOMBRE con
                 // distinta capitalización/tilde que PARNOMBRE (ej. "Movimiento
-                // Mira" vs "Movimiento MIRA"). Ver PENDIENTES.md para los 2
+                // Mira" vs "Movimiento MIRA"). Ver docs/PENDIENTES.md para los 2
                 // casos que ni así se detectan (texto genuinamente distinto).
                 .filter(row => normalizarNombre(row['CANNOMBRE']) !== normalizarNombre(row['PARNOMBRE']) && !esFilaDeLista(row, corp))
                 .forEach(row => actorTodasLasFilas.push({ ...row, ANIO: anio, CORP: corp }));

@@ -3,7 +3,7 @@
 //
 // Une variantes de nombre (forma corta/mediática vs. nombre legal completo)
 // de la MISMA persona, confirmadas una por una por Santiago tras revisar
-// revision_nombres_duplicados.csv (171 pares candidatos, generados por
+// docs/auditoria/revision_nombres_duplicados.csv (171 pares candidatos, generados por
 // similaridad de string) -- ninguna fusión aquí es automática.
 //
 // Clave: forma corta normalizada (mayúsculas, sin tildes, espacios
@@ -52,7 +52,7 @@ const ALIAS_IDENTIDAD = {
   // Caso original que originó esta ronda de revisión -- no estaba en el CSV
   // de 171 pares (quedó en el bucket "ambiguo" de la heurística porque hay
   // más de un candidato con tokens CLAUDIA+LOPEZ en el dataset, así que no
-  // calificó como match único -- ver PENDIENTES.md). Agregado directo por
+  // calificó como match único -- ver docs/PENDIENTES.md). Agregado directo por
   // pedido explícito de Santiago.
   'CLAUDIA LOPEZ': 'Claudia Nayibe Lopez Hernandez',
 };

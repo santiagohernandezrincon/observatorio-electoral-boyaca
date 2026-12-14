@@ -13,7 +13,7 @@ cada uno con su propia tabla de normalización, parcialmente solapadas y
 desincronizadas entre sí. Los otros dos llevaban sin tocarse desde 2026-06-06
 (commit 49aff40) mientras este seguía evolucionando solo -- correr
 procesar_raw.py sin los otros dos producía datos desactualizados con
-misatribución real de partido (ver PENDIENTES.md). Se consolidó todo aquí:
+misatribución real de partido (ver docs/PENDIENTES.md). Se consolidó todo aquí:
 `NORMALIZAR_PARTIDO_TEXTO` (alias de texto, de normalizar_partidos.py +
 entradas propias de reconstruir_partido.py) y `CANDIDATOS_MAP` (reasignación
 por candidato individual año-consciente, de reconstruir_partido.py) ahora se
@@ -26,7 +26,7 @@ NO se trajo: ese archivo se mantiene a mano en JS junto con
 `normalizePartido()`/`palabrasClave`, que ningún generador Python conoce.
 reconstruir_partido.py y normalizar_partidos.py se eliminaron tras verificar
 que reprocesar 2010-2018 con esta versión reproduce exactamente los CSV ya
-committeados (ver diff de verificación en PENDIENTES.md).
+committeados (ver diff de verificación en docs/PENDIENTES.md).
 """
 
 import re

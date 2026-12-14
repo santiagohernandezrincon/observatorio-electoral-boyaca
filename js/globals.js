@@ -131,12 +131,6 @@ let modoComparacion = false;
 let escalaActual = 'municipio';
 let provinciasData = null;
 
-// ==================== PUESTOS DE VOTACIÓN ====================
-let capaPuestosVotacion = null;
-let puestosData = [];
-let puestosResultados = {};
-let puestosResultadosCargados = false;
-
 // Para comparación
 let mapA, mapB;
 let currentLayerA, currentLayerB;

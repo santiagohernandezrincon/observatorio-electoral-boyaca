@@ -527,7 +527,7 @@ const CANDIDATOS_PARTIDO = {
     // ── 2026 CONSULTAS — aval real del candidato, no el nombre de la
     // consulta interpartidista (que queda como PARNOMBRE crudo / dato de
     // "evento"). Confirmado con Santiago 2026-07-08. Pendiente sin
-    // confirmar: Pineda Salazar (ver PENDIENTES.md).
+    // confirmar: Pineda Salazar (ver docs/PENDIENTES.md).
     '2026_consultas_DANIEL QUINTERO CALLE': 'AICO',
     '2026_consultas_DAVID ANDRES LUNA SANCHEZ': 'Movimiento Sí Hay un Camino',
     '2026_consultas_JUAN MANUEL GALAN PACHON': 'Nuevo Liberalismo',

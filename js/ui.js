@@ -174,62 +174,6 @@ function mostrarDetalleMunicipio(municipioNombre, partidosMunicipio, candidatosM
     dibujarGrafico(datosGrafico, municipioNombre, false);
 }
 
-function renderPuestoDetalle(municipio, puesto, partidosData, candidatosData, totalVotos) {
-    const div = document.getElementById('detalle-municipio');
-    if (!partidosData || !partidosData.length) {
-        div.innerHTML = `<p>No hay datos para el puesto "${puesto}" en ${municipio}.</p>`;
-        ultimoElementoDetalle = null;
-        return;
-    }
-    ultimoElementoDetalle = { nombre: `${puesto} (${municipio})`, tipo: 'puesto', rawResultados: ultimoElementoDetalle?.rawResultados || null };
-
-    let html = `<h4>${puesto} - ${municipio}</h4>
-                <p><strong>Votos a candidatos y listas:</strong> ${totalVotos.toLocaleString()}</p>
-                <div id="partidos-lista">`;
-    partidosData.forEach(p => {
-        const pct = (p.votos / totalVotos * 100).toFixed(1);
-        html += `<div class="partido-item" data-partido="${p.codigo}">${p.nombre} (${p.votos.toLocaleString()} votos, ${pct}%)</div>
-                 <div class="candidatos-list" data-partido="${p.codigo}" style="display:none;"></div>`;
-    });
-    html += '</div>';
-    div.innerHTML = html;
-
-    const candidatosPorPartido = {};
-    candidatosData.forEach(c => {
-        if (!candidatosPorPartido[c.codigoPartido]) candidatosPorPartido[c.codigoPartido] = [];
-        candidatosPorPartido[c.codigoPartido].push({ nombre: c.nombre, votos: c.votos });
-    });
-    for (const code in candidatosPorPartido) candidatosPorPartido[code].sort((a, b) => b.votos - a.votos);
-    _bindPartidoItemClicks(candidatosPorPartido);
-
-    let datosGrafico = partidosData.map(p => ({ nombre: p.nombre, votos: p.votos, partido: p.nombre }));
-    if (filtrarConsejos) datosGrafico = datosGrafico.filter(d => !d.nombre.toUpperCase().includes('CONSEJO COMUNITARIO'));
-    dibujarGrafico(datosGrafico, `Puesto: ${puesto}`, false);
-}
-
-function mostrarDetallePuesto(municipio, puesto, resultados) {
-    ultimoElementoDetalle = { nombre: `${puesto} (${municipio})`, tipo: 'puesto', rawResultados: resultados };
-    const corpMapping = { camara: 'CÁMARA', senado: 'SENADO', consulta: 'CONSULTA' };
-    let filtered = resultados.filter(r => r.CORNOMBRE === (corpMapping[currentCorporacion] || ''));
-    if (filtrarConsejos) filtered = filtered.filter(r => !r.CANNOMBRE.toUpperCase().includes('CONSEJO COMUNITARIO'));
-    if (!filtered.length) { renderPuestoDetalle(municipio, puesto, [], [], 0); return; }
-
-    const grupoMap = new Map();
-    filtered.forEach(r => {
-        const key = `${r.PARNOMBRE}|${r.CORNOMBRE}`;
-        if (!grupoMap.has(key)) grupoMap.set(key, { nombre: `${r.PARNOMBRE} (${r.CORNOMBRE})`, codigo: key, votos: 0, candidatos: [] });
-        const entry = grupoMap.get(key);
-        entry.votos += r.VOTOS;
-        const existente = entry.candidatos.find(c => c.nombre === r.CANNOMBRE);
-        if (existente) { existente.votos += r.VOTOS; }
-        else { entry.candidatos.push({ nombre: r.CANNOMBRE, votos: r.VOTOS, codigoPartido: key }); }
-    });
-    const gruposOrdenados = Array.from(grupoMap.values()).sort((a, b) => b.votos - a.votos);
-    const totalVotos = gruposOrdenados.reduce((sum, g) => sum + g.votos, 0);
-    const candidatosFlat = gruposOrdenados.flatMap(g => g.candidatos.map(c => ({ nombre: c.nombre, votos: c.votos, codigoPartido: g.codigo, partido: g.nombre })));
-    renderPuestoDetalle(municipio, puesto, gruposOrdenados, candidatosFlat, totalVotos);
-}
-
 // helper interno: enlaza clicks/teclado en .partido-item para expandir candidatos
 function _bindPartidoItemClicks(candidatosPorPartido) {
     // Acotado a #detalle-municipio: .partido-item tambien se reutiliza (solo
@@ -1536,9 +1480,6 @@ document.addEventListener('DOMContentLoaded', async () => {
             });
         } else if (ultimoElementoDetalle.tipo === 'municipio') {
             mostrarDetalleMunicipio(ultimoElementoDetalle.nombre, ultimoElementoDetalle.datosPartidos, ultimoElementoDetalle.datosCandidatos, document.getElementById('tipo-vista').value);
-        } else if (ultimoElementoDetalle.tipo === 'puesto') {
-            const partes = ultimoElementoDetalle.nombre.split(' (');
-            mostrarDetallePuesto(partes[1] ? partes[1].slice(0, -1) : '', partes[0], ultimoElementoDetalle.rawResultados);
         }
     }
 
@@ -1633,16 +1574,6 @@ document.addEventListener('DOMContentLoaded', async () => {
     });
     document.getElementById('candidato-ganador-filtro').addEventListener('change', () => {
         if (!modoComparacion && document.getElementById('tipo-vista').value === 'candidato_ganador') actualizarMapaSimple();
-    });
-
-    document.getElementById('toggle-puestos').addEventListener('change', async e => {
-        if (e.target.checked) {
-            await cargarPuestosVotacion();
-            await cargarResultadosPuestos();
-            crearCapaPuestosVotacion().addTo(mapSimple);
-        } else {
-            if (capaPuestosVotacion) mapSimple.removeLayer(capaPuestosVotacion);
-        }
     });
 
     // ==================== TRAYECTORIA: INICIALIZACIÓN ====================
