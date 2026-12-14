@@ -394,7 +394,7 @@ function mostrarDetallePuestoV2(cod, reg, info, datos) {
         <div><span class="dm-num">${fmt(reg.suf)}</span><span class="dm-lbl">votantes</span></div>
         ${part !== null ? `<div><span class="dm-num">${pct(part)}</span><span class="dm-lbl">participación</span></div>
           <div><span class="dm-num">${fmt(Math.max(cen - reg.suf, 0))}</span><span class="dm-lbl">no votaron</span></div>` : ''}
-        <div><span class="dm-num">${fmt(info.mesas)}</span><span class="dm-lbl">mesas (2026)</span></div>
+        <div><span class="dm-num">${fmt(info.mesas)}</span><span class="dm-lbl">mesas en Congreso 2026</span></div>
       </div>`;
     if (part !== null && part > 1) {
         html += `<p class="pz-alerta">Votaron más personas (${fmt(reg.suf)}) que las inscritas en el censo del puesto (${fmt(cen)}). En puestos tan pequeños lo más probable es el voto de jurados, que pueden votar en la mesa donde sirven aunque estén inscritos en otro lugar.</p>`;

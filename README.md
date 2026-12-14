@@ -39,7 +39,7 @@ python -m http.server 8000
 
 y abrir `http://localhost:8000` en el navegador.
 
-**Al publicar cambios** en `js/` o `style.css`, cambia el número `?v=` de sus etiquetas en `index.html` (hoy `?v=20261214c`). GitHub Pages guarda esos archivos 10 minutos en el navegador; sin el cambio, un visitante puede recibir el HTML nuevo con el JS viejo.
+**Al publicar cambios** en `js/` o `style.css`, cambia el número `?v=` de sus etiquetas en `index.html` (hoy `?v=20261214d`). GitHub Pages guarda esos archivos 10 minutos en el navegador; sin el cambio, un visitante puede recibir el HTML nuevo con el JS viejo.
 
 ## Estructura de carpetas
 
