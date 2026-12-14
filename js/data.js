@@ -420,11 +420,12 @@ async function _cargarDatosImpl(anio, corporacion, miCarga) {
             if (!candidatoPartidoMap.has(n)) candidatoPartidoMap.set(n, row['_partidoNorm']);
         });
 
-        // Las filas de "plancha" (voto solo por la lista) no son personas: no
-        // pueden ganar en los modos por candidato. Antes contaban, y en Cámara
-        // 2026 22 de 123 municipios (80 en Senado 2026) salían "ganados" por un
-        // voto de lista. Ver esFilaDeLista().
-        const filasPersona = currentCandidatoData.filter(row => !esFilaDeLista(row, corporacion));
+        // En los modos por candidato compiten las personas y las listas
+        // cerradas (que no tienen candidatos a quienes votar). El voto sin
+        // preferencia de una lista abierta no compite: no es una persona ni una
+        // opción aparte. Ver esVotoSinPreferencia() y LISTAS CERRADAS.
+        listasCerradasActual = calcularListasCerradas(currentCandidatoData, corporacion);
+        const filasPersona = currentCandidatoData.filter(row => !esVotoSinPreferencia(row, corporacion));
 
         ganadorPorPartidoPorMunicipio = {};
         filasPersona.forEach(row => {
@@ -771,6 +772,42 @@ function esFilaDeLista(row, corp = currentCorporacion) {
         if (par && (can === par || compacto(can) === compacto(par))) return true;
     }
     return PLANCHAS_TEXTO_DISTINTO.has(can);
+}
+
+// ==================== LISTAS CERRADAS ====================
+// Colombia tiene un sistema mixto: cada partido escoge lista con voto
+// preferente (abierta) o sin él (cerrada). Las dos producen filas de
+// "plancha", pero no significan lo mismo:
+//   - En una lista cerrada, la plancha ES el voto: no hay candidato que
+//     marcar y la lista compite como unidad (p. ej. Pacto Histórico Boyacá en
+//     Cámara 2026, Pacto Histórico en Senado 2022, Centro Democrático en
+//     Senado 2014).
+//   - En una lista abierta, la plancha es el voto de quien no marcó a nadie:
+//     cuenta para el partido, pero no es una persona ni una opción aparte.
+// Una lista es cerrada si en todo Boyacá no tiene un solo voto a candidato.
+// La Registraduría no marca el tipo de lista en estos archivos; esta regla
+// lo deduce de los votos.
+let listasCerradasActual = new Set();   // _partidoRaw de las listas cerradas de la elección cargada
+
+function calcularListasCerradas(filas, corp) {
+    const porPartido = new Map();
+    filas.forEach(row => {
+        const k = row['_partidoRaw'] ?? row['PARNOMBRE'];
+        const v = porPartido.get(k) || { lista: 0, personas: 0 };
+        if (esFilaDeLista(row, corp)) v.lista += row['VOTOS']; else v.personas += row['VOTOS'];
+        porPartido.set(k, v);
+    });
+    return new Set([...porPartido].filter(([, v]) => v.lista > 0 && v.personas === 0).map(([k]) => k));
+}
+
+function esListaCerrada(row, cerradas = listasCerradasActual) {
+    return cerradas.has(row['_partidoRaw'] ?? row['PARNOMBRE']);
+}
+
+// Voto por una lista ABIERTA sin marcar candidato: el único tipo de fila de
+// lista que no compite en los modos por candidato.
+function esVotoSinPreferencia(row, corp = currentCorporacion, cerradas = listasCerradasActual) {
+    return esFilaDeLista(row, corp) && !esListaCerrada(row, cerradas);
 }
 
 // ==================== ÍNDICE DE CANDIDATOS (VISTA ACTOR) ====================

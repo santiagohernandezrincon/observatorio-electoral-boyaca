@@ -12,6 +12,8 @@ Resultados oficiales de la **Registraduría Nacional del Estado Civil** para los
 
 **Puestos.** Ubicación, censo y mesas de los 398 puestos vienen de la [DIVIPOLE de Congreso 2026](https://wapp.registraduria.gov.co/electoral/2026/congreso-de-la-republica/IMG/pdf/Divipole_definitiva_%20Elecciones_Congreso_2026_GEO_CITREP_Exterior_L_V_v5.pdf) (corte 30/01/2026). Los puestos de cada elección se cruzan por código (municipio-zona-puesto); entre 98 % y 100 % encuentran pareja. La participación por puesto solo se calcula para Congreso 2026, que es la elección a la que corresponde ese censo. Ver `scripts/extraer_divipole.py` y `scripts/procesar_puestos.py`.
 
+**Listas.** Una lista cerrada (sin voto preferente) compite como unidad también en los modos por candidato; el voto sin preferencia de una lista abierta cuenta para el partido pero no compite como persona. El tipo de lista se deduce de los votos: es cerrada si no tiene ningún voto a candidato en Boyacá.
+
 **Votos.** Los porcentajes del sitio se calculan sobre los votos a candidatos y listas, sin el voto en blanco. Por eso no coinciden exactamente con los porcentajes oficiales, que se calculan sobre votos válidos (incluye el blanco).
 
 ### Fuentes de los crudos
@@ -37,7 +39,7 @@ python -m http.server 8000
 
 y abrir `http://localhost:8000` en el navegador.
 
-**Al publicar cambios** en `js/` o `style.css`, cambia el número `?v=` de sus etiquetas en `index.html` (hoy `?v=20261214`). GitHub Pages guarda esos archivos 10 minutos en el navegador; sin el cambio, un visitante puede recibir el HTML nuevo con el JS viejo.
+**Al publicar cambios** en `js/` o `style.css`, cambia el número `?v=` de sus etiquetas en `index.html` (hoy `?v=20261214b`). GitHub Pages guarda esos archivos 10 minutos en el navegador; sin el cambio, un visitante puede recibir el HTML nuevo con el JS viejo.
 
 ## Estructura de carpetas
 

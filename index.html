@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="style.css?v=20261214" />
+  <link rel="stylesheet" href="style.css?v=20261214b" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
@@ -762,7 +762,7 @@
     <ul>
       <li><b>Partidos.</b> Un mismo partido aparece con decenas de nombres según el año y el formato. Se normalizan a un nombre canónico con una tabla de alias, y más de 500 correcciones por candidato resuelven avales que el dato crudo no trae: coaliciones locales de 2011 verificadas contra la separata oficial de la Registraduría y prensa, o el aval real de los precandidatos de las consultas de 2026.</li>
       <li><b>Candidatos.</b> 35 variantes de un mismo nombre se fusionan para seguir a una persona a lo largo del tiempo.</li>
-      <li><b>Voto de lista.</b> En Cámara, Senado, Asamblea y Concejo, el voto por la lista sin marcar candidato se separa de los votos a personas: cuenta para el partido, pero no compite como candidato.</li>
+      <li><b>Listas abiertas y cerradas.</b> Cada partido elige si su lista lleva voto preferente. En una <b>lista cerrada</b> se vota por el partido y no hay candidatos que marcar, así que la lista compite como una unidad, incluso en los modos por candidato. En una <b>lista abierta</b>, el voto que no marca a nadie cuenta para el partido, pero no es una persona ni una opción aparte. Como los archivos no dicen qué tipo de lista es cada una, se deduce de los votos: una lista es cerrada si no tiene un solo voto a candidato en todo Boyacá.</li>
       <li><b>Puestos.</b> Los resultados de cada elección se cruzan con la DIVIPOLE por código de puesto (municipio-zona-puesto). Entre el 98 % y el 100 % de los puestos encuentra pareja, y la suma por puesto es idéntica a la suma por municipio en las 15 elecciones.</li>
     </ul>
 
@@ -794,20 +794,20 @@
 
 <!-- ?v=… evita que el navegador mezcle HTML nuevo con JS/CSS viejo tras publicar
      (GitHub Pages los guarda 10 min). Al cambiar js/ o style.css, súbelo. -->
-<script src="js/colores_partido.js?v=20261214"></script>
-<script src="js/candidatos_partido.js?v=20261214"></script>
-<script src="js/alias_identidad.js?v=20261214"></script>
-<script src="js/globals.js?v=20261214"></script>
-<script src="js/exportar.js?v=20261214"></script>
-<script src="js/data.js?v=20261214"></script>
-<script src="js/map.js?v=20261214"></script>
-<script src="js/charts.js?v=20261214"></script>
-<script src="js/ui.js?v=20261214"></script>
-<script src="js/resumen.js?v=20261214"></script>
-<script src="js/puestos.js?v=20261214"></script>
-<script src="js/estado_url.js?v=20261214"></script>
-<script src="js/metodologia.js?v=20261214"></script>
-<script src="js/vistas_por_defecto.js?v=20261214"></script>
+<script src="js/colores_partido.js?v=20261214b"></script>
+<script src="js/candidatos_partido.js?v=20261214b"></script>
+<script src="js/alias_identidad.js?v=20261214b"></script>
+<script src="js/globals.js?v=20261214b"></script>
+<script src="js/exportar.js?v=20261214b"></script>
+<script src="js/data.js?v=20261214b"></script>
+<script src="js/map.js?v=20261214b"></script>
+<script src="js/charts.js?v=20261214b"></script>
+<script src="js/ui.js?v=20261214b"></script>
+<script src="js/resumen.js?v=20261214b"></script>
+<script src="js/puestos.js?v=20261214b"></script>
+<script src="js/estado_url.js?v=20261214b"></script>
+<script src="js/metodologia.js?v=20261214b"></script>
+<script src="js/vistas_por_defecto.js?v=20261214b"></script>
 
 <!-- View switching: script independiente, no depende del handler async de ui.js -->
 <script>

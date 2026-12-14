@@ -10,9 +10,9 @@ function actualizarResumenDepartamental(data, candidatoEspecifico = null) {
         votosPorPartido[row['PARNOMBRE']] += row['VOTOS'];
     });
     const top = Object.entries(votosPorPartido).sort((a, b) => b[1] - a[1]).slice(0, 5);
-    let html = `<p><strong>Votos a candidatos y listas:</strong> ${totalGeneral.toLocaleString()}</p><ul>`;
+    let html = `<p><strong>Votos a candidatos y listas:</strong> ${totalGeneral.toLocaleString('es-CO')}</p><ul>`;
     top.forEach(([partido, votos]) => {
-        html += `<li>${partido}: ${votos.toLocaleString()} votos (${(votos/totalGeneral*100).toFixed(1)}%)</li>`;
+        html += `<li>${partido}: ${votos.toLocaleString('es-CO')} votos (${fmtPct((votos/totalGeneral*100), 1)})</li>`;
     });
     html += '</ul>';
 
@@ -26,12 +26,12 @@ function actualizarResumenDepartamental(data, candidatoEspecifico = null) {
                 votosPorMunicipio[row['MUNNOMBRE']] += row['VOTOS'];
             }
         });
-        const pct = totalGeneral > 0 ? (votosCandidato / totalGeneral * 100).toFixed(1) : 0;
-        html += `<hr><p><strong>🏆 ${candidatoEspecifico}</strong><br>Votos totales: ${votosCandidato.toLocaleString()} (${pct}% de los votos a candidatos y listas)</p>`;
+        const pct = totalGeneral > 0 ? votosCandidato / totalGeneral * 100 : 0;
+        html += `<hr><p><strong>🏆 ${candidatoEspecifico}</strong><br>Votos totales: ${votosCandidato.toLocaleString('es-CO')} (${fmtPct(pct)} de los votos a candidatos y listas)</p>`;
         const topMun = Object.entries(votosPorMunicipio).sort((a, b) => b[1] - a[1]).slice(0, 5);
         if (topMun.length) {
             html += '<p><strong>Municipios con mayor votación:</strong></p><ul>';
-            topMun.forEach(([mun, v]) => { html += `<li>${mun}: ${v.toLocaleString()} votos</li>`; });
+            topMun.forEach(([mun, v]) => { html += `<li>${mun}: ${v.toLocaleString('es-CO')} votos</li>`; });
             html += '</ul>';
         }
     }
@@ -50,15 +50,15 @@ function mostrarDetalleProvincia(provincia, datosProv) {
     ultimoElementoDetalle = { nombre: provincia, tipo: 'provincia', datosPartidos: datosProv.partidos, datosCandidatos: datosProv.candidatos };
 
     const partidosOrdenados = [...datosProv.partidos].sort((a, b) => b['VOTOS'] - a['VOTOS']);
-    let html = `<h4>${provincia}</h4><p><strong>Votos a candidatos y listas:</strong> ${datosProv.totalVotos.toLocaleString()}</p><div id="partidos-lista">`;
+    let html = `<h4>${provincia}</h4><p><strong>Votos a candidatos y listas:</strong> ${datosProv.totalVotos.toLocaleString('es-CO')}</p><div id="partidos-lista">`;
     partidosOrdenados.forEach(p => {
-        const pct = (p['VOTOS'] / datosProv.totalVotos * 100).toFixed(1);
+        const pct = p['VOTOS'] / datosProv.totalVotos * 100;
         const clr = typeof colorPartido === 'function' ? colorPartido(p['PARNOMBRE']) : '#9CA3AF';
         html += `<div class="partido-item" data-partido="${p['PARNOMBRE']}">
           <div class="pi-row">
             <span class="pi-dot" style="background:${clr}"></span>
             <span class="pi-nombre">${p['PARNOMBRE']}</span>
-            <span class="pi-pct">${pct}%</span>
+            <span class="pi-pct">${fmtPct(pct)}</span>
           </div>
           <div class="pi-bar"><div class="pi-fill" style="width:${Math.min(pct,100)}%;background:${clr}"></div></div>
         </div>
@@ -101,10 +101,12 @@ function mostrarDetalleMunicipio(municipioNombre, partidosMunicipio, candidatosM
         // los dos modos son comparables. Si no hay archivo de partidos, suma de filas.
         const sumaFilas = candidatosMunicipio.reduce((s, f) => s + f['VOTOS'], 0);
         const totalValidos = partidosMunicipio[0]?.['TOTAL_VOTOS'] || sumaFilas;
-        const votosLista = ordenado.filter(f => esFilaDeLista(f)).reduce((s, f) => s + f['VOTOS'], 0);
+        const votosSinPref = ordenado.filter(f => esVotoSinPreferencia(f)).reduce((s, f) => s + f['VOTOS'], 0);
+        const votosCerradas = ordenado.filter(f => esFilaDeLista(f) && esListaCerrada(f)).reduce((s, f) => s + f['VOTOS'], 0);
         let html = `<div class="dm-resumen">
                       <div><span class="dm-num">${totalValidos.toLocaleString('es-CO')}</span><span class="dm-lbl">votos a candidatos y listas</span></div>
-                      ${votosLista ? `<div><span class="dm-num">${(votosLista / totalValidos * 100).toFixed(1)}%</span><span class="dm-lbl">votó solo por la lista</span></div>` : ''}
+                      ${votosCerradas ? `<div title="Listas sin voto preferente: se vota por el partido, no por personas"><span class="dm-num">${fmtPct(votosCerradas / totalValidos * 100)}</span><span class="dm-lbl">a listas cerradas</span></div>` : ''}
+                      ${votosSinPref ? `<div title="Votos a listas abiertas sin marcar candidato"><span class="dm-num">${fmtPct(votosSinPref / totalValidos * 100)}</span><span class="dm-lbl">sin voto preferente</span></div>` : ''}
                     </div>
                     <div class="dm-lista">`;
         ordenado.forEach((f, i) => {
@@ -112,13 +114,15 @@ function mostrarDetalleMunicipio(municipioNombre, partidosMunicipio, candidatosM
             const clr = typeof colorPartido === 'function' ? colorPartido(f['PARNOMBRE']) : '#9CA3AF';
             const partido = typeof abreviarPartido === 'function' ? abreviarPartido(f['PARNOMBRE']) : f['PARNOMBRE'];
             const lista = esFilaDeLista(f);
-            const nombre = lista ? 'Voto solo por la lista' : f['CANNOMBRE'];
-            html += `<div class="dm-fila${lista ? ' dm-fila--lista' : ''}${i === 0 ? ' dm-fila--primero' : ''}"${lista ? '' : ` data-candidato="${f['CANNOMBRE'].replace(/"/g, '&quot;')}" title="Ver su mapa de calor"`}>
+            const cerrada = lista && esListaCerrada(f);
+            const nombre = cerrada ? 'Lista cerrada' : lista ? 'Voto sin preferencia (lista abierta)' : f['CANNOMBRE'];
+            const clase = cerrada ? ' dm-fila--cerrada' : lista ? ' dm-fila--lista' : '';
+            html += `<div class="dm-fila${clase}${i === 0 ? ' dm-fila--primero' : ''}"${lista ? '' : ` data-candidato="${f['CANNOMBRE'].replace(/"/g, '&quot;')}" title="Ver su mapa de calor"`}>
                 <div class="pi-row">
                   <span class="pi-dot" style="background:${clr}"></span>
                   <span class="pi-nombre">${nombre}</span>
                   <span class="dm-votos">${f['VOTOS'].toLocaleString('es-CO')}</span>
-                  <span class="pi-pct">${pct.toFixed(1)}%</span>
+                  <span class="pi-pct">${fmtPct(pct, 1)}</span>
                 </div>
                 <div class="dm-partido">${partido}</div>
                 <div class="pi-bar"><div class="pi-fill" style="width:${Math.min(pct, 100)}%;background:${clr}"></div></div>
@@ -129,7 +133,7 @@ function mostrarDetalleMunicipio(municipioNombre, partidosMunicipio, candidatosM
         div.querySelectorAll('.dm-fila[data-candidato]').forEach(el => {
             el.addEventListener('click', () => cambiarAMapaCalorCandidato(el.dataset.candidato));
         });
-        let datosGrafico = ordenado.map(f => ({ nombre: esFilaDeLista(f) ? `Lista: ${f['PARNOMBRE']}` : f['CANNOMBRE'], votos: f['VOTOS'], partido: f['PARNOMBRE'] }));
+        let datosGrafico = ordenado.map(f => ({ nombre: esFilaDeLista(f) ? `${esListaCerrada(f) ? 'Lista cerrada' : 'Sin preferencia'}: ${f['PARNOMBRE']}` : f['CANNOMBRE'], votos: f['VOTOS'], partido: f['PARNOMBRE'] }));
         if (filtrarConsejos) datosGrafico = datosGrafico.filter(d => !d.nombre.toUpperCase().includes('CONSEJO COMUNITARIO'));
         dibujarGrafico(datosGrafico, municipioNombre, true);
         return;
@@ -145,14 +149,14 @@ function mostrarDetalleMunicipio(municipioNombre, partidosMunicipio, candidatosM
                 </div>
                 <div id="partidos-lista">`;
     partidosOrdenados.forEach(([partido, votos]) => {
-        const pct = (votos / partidosMunicipio[0]['TOTAL_VOTOS'] * 100).toFixed(1);
+        const pct = votos / partidosMunicipio[0]['TOTAL_VOTOS'] * 100;
         const clr = typeof colorPartido === 'function' ? colorPartido(partido) : '#9CA3AF';
         html += `<div class="partido-item" data-partido="${partido}">
           <div class="pi-row">
             <span class="pi-dot" style="background:${clr}"></span>
             <span class="pi-nombre">${partido}</span>
             <span class="dm-votos">${votos.toLocaleString('es-CO')}</span>
-            <span class="pi-pct">${pct}%</span>
+            <span class="pi-pct">${fmtPct(pct)}</span>
           </div>
           <div class="pi-bar"><div class="pi-fill" style="width:${Math.min(pct,100)}%;background:${clr}"></div></div>
         </div>
@@ -192,7 +196,7 @@ function _bindPartidoItemClicks(candidatosPorPartido) {
                 if (targetList.innerHTML === '') {
                     const lista = candidatosPorPartido[key] || [];
                     targetList.innerHTML = lista.length
-                        ? lista.map(c => `<div class="candidato-item"><a href="#" onclick="cambiarAMapaCalorCandidato('${c.nombre.replace(/'/g,"\\'")}'); return false;">${c.nombre}</a> (${c.votos.toLocaleString()} votos)</div>`).join('')
+                        ? lista.map(c => `<div class="candidato-item"><a href="#" onclick="cambiarAMapaCalorCandidato('${c.nombre.replace(/'/g,"\\'")}'); return false;">${c.nombre}</a> (${c.votos.toLocaleString('es-CO')} votos)</div>`).join('')
                         : '<div class="candidato-item">No hay candidatos individuales</div>';
                 }
                 targetList.style.display = 'block';
@@ -1021,7 +1025,7 @@ function renderTablaMunicipiosActor(votosPorMunicipio, colorBase) {
   const top = Object.entries(votosPorMunicipio).sort((a, b) => b[1] - a[1]).slice(0, 10);
   if (!top.length) { cont.innerHTML = '<p class="actor-table-empty">Sin datos para este ciclo</p>'; return; }
   cont.innerHTML = top.map(([munNorm, votos], i) => {
-    const pct = total > 0 ? (votos / total * 100).toFixed(1) : 0;
+    const pct = total > 0 ? votos / total * 100 : 0;
     const feature = currentGeojson?.features.find(f => normalizarNombre(f.properties.MPIO_CNMBR) === munNorm);
     const nombre = feature ? feature.properties.MPIO_CNMBR : munNorm;
     return `
@@ -1092,7 +1096,7 @@ function renderRankingCompetitividad(promedios) {
     <div class="partido-item">
       <div class="pi-row">
         <span class="pi-nombre">${nombre}</span>
-        <span class="pi-pct">${(margen * 100).toFixed(1)}%</span>
+        <span class="pi-pct">${fmtPct((margen * 100), 1)}</span>
       </div>
       <div class="pi-bar"><div class="pi-fill" style="width:${Math.min(margen / 0.35 * 100, 100)}%;background:${colorPorMargen(margen)}"></div></div>
     </div>`;
@@ -1129,7 +1133,7 @@ function renderTablaComparar() {
         <span class="ct-arrow">→</span>
         <span class="ct-dot" style="background:${colorPartido(f.partidoB)}"></span>${f.partidoB}
       </span>
-      <span class="ct-col ct-col--margen">${f.margenB != null ? f.margenB.toFixed(1) + '%' : '—'}</span>
+      <span class="ct-col ct-col--margen">${f.margenB != null ? fmtPct(f.margenB) : '—'}</span>
     </div>`).join('') || '<p class="actor-table-empty">Sin municipios con datos en ambas elecciones</p>';
 
   wrap.querySelectorAll('.comparar-tabla__header .ct-col[data-sort]').forEach(el => {
@@ -1218,10 +1222,10 @@ function inicializarComparar() {
       const numCambios = conDatos.filter(c => c.cambio).length;
       const pctCambio = conDatos.length ? (numCambios / conDatos.length * 100) : 0;
 
-      document.getElementById('comparar-kpi-pct-cambio').textContent = pctCambio.toFixed(1) + '%';
-      document.getElementById('comparar-kpi-enp-a').textContent = enpPromA.toFixed(2);
+      document.getElementById('comparar-kpi-pct-cambio').textContent = fmtPct(pctCambio);
+      document.getElementById('comparar-kpi-enp-a').textContent = fmtNum(enpPromA, 2);
       document.getElementById('comparar-kpi-enp-a-anio').textContent = anioA;
-      document.getElementById('comparar-kpi-enp-b').textContent = enpPromB.toFixed(2);
+      document.getElementById('comparar-kpi-enp-b').textContent = fmtNum(enpPromB, 2);
       document.getElementById('comparar-kpi-enp-b-anio').textContent = anioB;
       document.getElementById('comparar-pill-enp-a-anio').textContent = anioA;
       document.getElementById('comparar-pill-enp-b-anio').textContent = anioB;
@@ -1246,7 +1250,7 @@ function inicializarComparar() {
       actualizarMapaComparar('cambios');
       renderTablaComparar();
 
-      console.log(`Comparar ${cargo} ${anioA}->${anioB}: ${numCambios}/${conDatos.length} cambiaron (${pctCambio.toFixed(1)}%), ENP ${anioA}=${enpPromA.toFixed(2)} ENP ${anioB}=${enpPromB.toFixed(2)}`);
+      console.log(`Comparar ${cargo} ${anioA}->${anioB}: ${numCambios}/${conDatos.length} cambiaron (${fmtPct(pctCambio, 1)}), ENP ${anioA}=${enpPromA.toFixed(2)} ENP ${anioB}=${enpPromB.toFixed(2)}`);
     } finally {
       if (loading) loading.style.display = 'none';
     }

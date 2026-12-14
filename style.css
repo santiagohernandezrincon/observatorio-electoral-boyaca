@@ -3386,6 +3386,7 @@ html, body {
 .dm-fila[data-candidato]:hover { background: rgba(255,255,255,0.05); }
 .dm-fila--primero .pi-nombre { color: var(--gold); }
 .dm-fila--lista .pi-nombre { font-style: italic; font-weight: 400; color: rgba(255,255,255,0.6); }
+.dm-fila--cerrada .pi-nombre::after { content: ' · sin voto preferente'; font-weight: 400; font-size: 0.66rem; color: rgba(255,255,255,0.45); }
 .dm-votos {
   font-size: 0.7rem;
   color: rgba(255,255,255,0.45);
@@ -3731,3 +3732,10 @@ html, body {
 /* Estado vacío sobre el fondo claro de las vistas con mapa (Comparar):
    el texto blanco del panel oscuro no se leía aquí */
 .actor-main > .actor-empty { color: #6b7280; padding-top: 4rem; }
+
+/* Con poco ancho, Compartir y Metodología quedan solo con ícono para no
+   cortar el nombre de la elección en la barra superior */
+@media (max-width: 1440px) {
+  .obs-compartir { padding: 3px 7px; }
+  .obs-compartir span { display: none; }
+}

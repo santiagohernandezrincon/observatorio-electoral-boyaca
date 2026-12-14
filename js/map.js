@@ -5,36 +5,37 @@ function getTooltipText(elementoNombre, esProvincia, tipoVista, partidoSeleccion
         if (!datosProv) return `<strong>${elementoNombre}</strong><br>Sin datos`;
         if (tipoVista === 'partido') {
             const g = datosProv.partidos.reduce((a, b) => a['VOTOS'] > b['VOTOS'] ? a : b);
-            return `<strong>${elementoNombre}</strong><br>Ganador: ${g['PARNOMBRE']}<br>Votos: ${g['VOTOS'].toLocaleString()}`;
+            return `<strong>${elementoNombre}</strong><br>Ganador: ${g['PARNOMBRE']}<br>Votos: ${g['VOTOS'].toLocaleString('es-CO')}`;
         } else if (tipoVista === 'partido_heat') {
             if (!partidoSeleccionado) return `<strong>${elementoNombre}</strong><br>Seleccione un partido`;
             const row = datosProv.partidos.find(p => p['PARNOMBRE'] === partidoSeleccionado);
             if (!row) return `<strong>${elementoNombre}</strong><br>${partidoSeleccionado}: 0 votos`;
             return porcentajeActivo
-                ? `<strong>${elementoNombre}</strong><br>${partidoSeleccionado}: ${row['PORCENTAJE'].toFixed(1)}% (${row['VOTOS'].toLocaleString()} votos)`
-                : `<strong>${elementoNombre}</strong><br>${partidoSeleccionado}: ${row['VOTOS'].toLocaleString()} votos`;
+                ? `<strong>${elementoNombre}</strong><br>${partidoSeleccionado}: ${fmtPct(row['PORCENTAJE'], 1)} (${row['VOTOS'].toLocaleString('es-CO')} votos)`
+                : `<strong>${elementoNombre}</strong><br>${partidoSeleccionado}: ${row['VOTOS'].toLocaleString('es-CO')} votos`;
         } else if (tipoVista === 'partido_desviacion') {
             if (!partidoSeleccionado) return `<strong>${elementoNombre}</strong><br>Seleccione un partido`;
             const row = datosProv.partidos.find(p => p['PARNOMBRE'] === partidoSeleccionado);
             const localPct = row ? row['PORCENTAJE'] : 0;
             const promedioDep = calcularPromedioDepartamental(partidoSeleccionado);
             const desviacion = localPct - promedioDep;
-            return `<strong>${elementoNombre}</strong><br>${partidoSeleccionado}: ${localPct.toFixed(1)}% local<br>Promedio departamental: ${promedioDep.toFixed(1)}%<br>Desviación: ${desviacion >= 0 ? '+' : ''}${desviacion.toFixed(1)} pts`;
+            return `<strong>${elementoNombre}</strong><br>${partidoSeleccionado}: ${fmtPct(localPct, 1)} local<br>Promedio departamental: ${fmtPct(promedioDep, 1)}<br>Desviación: ${fmtPts(desviacion)}`;
         } else if (tipoVista === 'candidato_heat') {
             if (!candidatoSeleccionado) return `<strong>${elementoNombre}</strong><br>Seleccione un candidato`;
             const row = datosProv.candidatos.find(c => c['CANNOMBRE'] === candidatoSeleccionado);
             if (!row) return `<strong>${elementoNombre}</strong><br>${candidatoSeleccionado}: 0 votos`;
             if (porcentajeActivo) {
                 const total = datosProv.candidatos.reduce((s, c) => s + c['VOTOS'], 0);
-                const pct = total > 0 ? (row['VOTOS'] / total * 100).toFixed(1) : 0;
-                return `<strong>${elementoNombre}</strong><br>${candidatoSeleccionado}: ${pct}% (${row['VOTOS'].toLocaleString()} votos)`;
+                const pct = total > 0 ? row['VOTOS'] / total * 100 : 0;
+                return `<strong>${elementoNombre}</strong><br>${candidatoSeleccionado}: ${fmtPct(pct)} (${row['VOTOS'].toLocaleString('es-CO')} votos)`;
             }
-            return `<strong>${elementoNombre}</strong><br>${candidatoSeleccionado}: ${row['VOTOS'].toLocaleString()} votos`;
+            return `<strong>${elementoNombre}</strong><br>${candidatoSeleccionado}: ${row['VOTOS'].toLocaleString('es-CO')} votos`;
         } else if (tipoVista === 'candidato_ganador') {
             if (!datosProv.candidatos.length) return `<strong>${elementoNombre}</strong><br>Sin datos`;
             const g = datosProv.candidatos.reduce((a, b) => a['VOTOS'] > b['VOTOS'] ? a : b);
             if (candidatoFiltro && g['CANNOMBRE'] !== candidatoFiltro) return `<strong>${elementoNombre}</strong><br>Sin candidato filtrado`;
-            return `<strong>${elementoNombre}</strong><br>Candidato ganador: ${g['CANNOMBRE']}<br>Votos: ${g['VOTOS'].toLocaleString()}`;
+            if (esFilaDeLista(g)) return `<strong>${elementoNombre}</strong><br>Más votada: lista cerrada de ${g['PARNOMBRE']}<br>Votos: ${g['VOTOS'].toLocaleString('es-CO')}`;
+            return `<strong>${elementoNombre}</strong><br>Candidato ganador: ${g['CANNOMBRE']}<br>Votos: ${g['VOTOS'].toLocaleString('es-CO')}`;
         } else if (tipoVista === 'candidato_ganador_por_partido') {
             if (!partidoGanadorSeleccionado) return `<strong>${elementoNombre}</strong><br>Seleccione un partido`;
             const lista = datosProv.candidatos.filter(c => c['PARNOMBRE'] === partidoGanadorSeleccionado);
@@ -43,28 +44,28 @@ function getTooltipText(elementoNombre, esProvincia, tipoVista, partidoSeleccion
             const notaFiltro = candidatoGanadorFiltro
                 ? (g['CANNOMBRE'] === candidatoGanadorFiltro ? '<br><strong>✓ Candidato seleccionado</strong>' : '<br><em>No es el candidato seleccionado</em>')
                 : '';
-            return `<strong>${elementoNombre}</strong><br>Candidato ganador de ${partidoGanadorSeleccionado}: ${g['CANNOMBRE']}<br>Votos: ${g['VOTOS'].toLocaleString()}${notaFiltro}`;
+            return `<strong>${elementoNombre}</strong><br>Candidato ganador de ${partidoGanadorSeleccionado}: ${g['CANNOMBRE']}<br>Votos: ${g['VOTOS'].toLocaleString('es-CO')}${notaFiltro}`;
         } else if (tipoVista === 'cabeza_a_cabeza') {
             if (!cabezaAElegidos.length) return `<strong>${elementoNombre}</strong><br>Elige hasta 4 candidatos o listas para comparar`;
             const campoNombre = cabezaAModoLista ? 'PARNOMBRE' : 'CANNOMBRE';
             const g = ganadorEntreElegidos(cabezaAModoLista ? datosProv.partidos : datosProv.candidatos, cabezaAElegidos, campoNombre);
             if (!g) return `<strong>${elementoNombre}</strong><br>Ninguno de los elegidos tuvo votos aquí`;
-            return `<strong>${elementoNombre}</strong><br>Ganador entre los elegidos: ${g[campoNombre]}<br>Votos: ${g['VOTOS'].toLocaleString()}`;
+            return `<strong>${elementoNombre}</strong><br>Ganador entre los elegidos: ${g[campoNombre]}<br>Votos: ${g['VOTOS'].toLocaleString('es-CO')}`;
         }
     } else {
         if (tipoVista === 'partido') {
             const filas = currentPartidoData.filter(row => normalizarNombre(row['MUNNOMBRE']) === elementoNombre);
             if (!filas.length) return `<strong>${elementoNombre}</strong><br>Sin datos`;
             const g = filas.reduce((a, b) => a['VOTOS'] > b['VOTOS'] ? a : b);
-            return `<strong>${elementoNombre}</strong><br>Ganador: ${g['PARNOMBRE']}<br>Votos: ${g['VOTOS'].toLocaleString()}`;
+            return `<strong>${elementoNombre}</strong><br>Ganador: ${g['PARNOMBRE']}<br>Votos: ${g['VOTOS'].toLocaleString('es-CO')}`;
         } else if (tipoVista === 'partido_heat') {
             if (!partidoSeleccionado) return `<strong>${elementoNombre}</strong><br>Seleccione un partido`;
             const filas = currentPartidoData.filter(row => normalizarNombre(row['MUNNOMBRE']) === elementoNombre);
             const row = filas.find(f => f['PARNOMBRE'] === partidoSeleccionado);
             if (!row) return `<strong>${elementoNombre}</strong><br>${partidoSeleccionado}: 0 votos`;
             return porcentajeActivo
-                ? `<strong>${elementoNombre}</strong><br>${partidoSeleccionado}: ${row['PORCENTAJE'].toFixed(1)}% (${row['VOTOS'].toLocaleString()} votos)`
-                : `<strong>${elementoNombre}</strong><br>${partidoSeleccionado}: ${row['VOTOS'].toLocaleString()} votos`;
+                ? `<strong>${elementoNombre}</strong><br>${partidoSeleccionado}: ${fmtPct(row['PORCENTAJE'], 1)} (${row['VOTOS'].toLocaleString('es-CO')} votos)`
+                : `<strong>${elementoNombre}</strong><br>${partidoSeleccionado}: ${row['VOTOS'].toLocaleString('es-CO')} votos`;
         } else if (tipoVista === 'partido_desviacion') {
             if (!partidoSeleccionado) return `<strong>${elementoNombre}</strong><br>Seleccione un partido`;
             const filas = currentPartidoData.filter(row => normalizarNombre(row['MUNNOMBRE']) === elementoNombre);
@@ -72,7 +73,7 @@ function getTooltipText(elementoNombre, esProvincia, tipoVista, partidoSeleccion
             const localPct = row ? row['PORCENTAJE'] : 0;
             const promedioDep = calcularPromedioDepartamental(partidoSeleccionado);
             const desviacion = localPct - promedioDep;
-            return `<strong>${elementoNombre}</strong><br>${partidoSeleccionado}: ${localPct.toFixed(1)}% local<br>Promedio departamental: ${promedioDep.toFixed(1)}%<br>Desviación: ${desviacion >= 0 ? '+' : ''}${desviacion.toFixed(1)} pts`;
+            return `<strong>${elementoNombre}</strong><br>${partidoSeleccionado}: ${fmtPct(localPct, 1)} local<br>Promedio departamental: ${fmtPct(promedioDep, 1)}<br>Desviación: ${fmtPts(desviacion)}`;
         } else if (tipoVista === 'candidato_heat') {
             if (!candidatoSeleccionado) return `<strong>${elementoNombre}</strong><br>Seleccione un candidato`;
             const filas = currentCandidatoData.filter(row => normalizarNombre(row['MUNNOMBRE']) === elementoNombre);
@@ -80,15 +81,16 @@ function getTooltipText(elementoNombre, esProvincia, tipoVista, partidoSeleccion
             if (!row) return `<strong>${elementoNombre}</strong><br>${candidatoSeleccionado}: 0 votos`;
             if (porcentajeActivo) {
                 const total = filas.reduce((s, f) => s + f['VOTOS'], 0);
-                const pct = total > 0 ? (row['VOTOS'] / total * 100).toFixed(1) : 0;
-                return `<strong>${elementoNombre}</strong><br>${candidatoSeleccionado}: ${pct}% (${row['VOTOS'].toLocaleString()} votos)`;
+                const pct = total > 0 ? row['VOTOS'] / total * 100 : 0;
+                return `<strong>${elementoNombre}</strong><br>${candidatoSeleccionado}: ${fmtPct(pct)} (${row['VOTOS'].toLocaleString('es-CO')} votos)`;
             }
-            return `<strong>${elementoNombre}</strong><br>${candidatoSeleccionado}: ${row['VOTOS'].toLocaleString()} votos`;
+            return `<strong>${elementoNombre}</strong><br>${candidatoSeleccionado}: ${row['VOTOS'].toLocaleString('es-CO')} votos`;
         } else if (tipoVista === 'candidato_ganador') {
             const g = candidatoGanadorPorMunicipio[elementoNombre];
             if (!g) return `<strong>${elementoNombre}</strong><br>Sin datos`;
             if (candidatoFiltro && g['CANNOMBRE'] !== candidatoFiltro) return `<strong>${elementoNombre}</strong><br>Sin candidato filtrado`;
-            return `<strong>${elementoNombre}</strong><br>Candidato ganador: ${g['CANNOMBRE']}<br>Votos: ${g['VOTOS'].toLocaleString()}`;
+            if (esFilaDeLista(g)) return `<strong>${elementoNombre}</strong><br>Más votada: lista cerrada de ${g['PARNOMBRE']}<br>Votos: ${g['VOTOS'].toLocaleString('es-CO')}`;
+            return `<strong>${elementoNombre}</strong><br>Candidato ganador: ${g['CANNOMBRE']}<br>Votos: ${g['VOTOS'].toLocaleString('es-CO')}`;
         } else if (tipoVista === 'candidato_ganador_por_partido') {
             if (!partidoGanadorSeleccionado) return `<strong>${elementoNombre}</strong><br>Seleccione un partido`;
             const g = ganadorPorPartidoPorMunicipio[partidoGanadorSeleccionado]?.[elementoNombre];
@@ -96,7 +98,7 @@ function getTooltipText(elementoNombre, esProvincia, tipoVista, partidoSeleccion
             const notaFiltro = candidatoGanadorFiltro
                 ? (g['CANNOMBRE'] === candidatoGanadorFiltro ? '<br><strong>✓ Candidato seleccionado</strong>' : '<br><em>No es el candidato seleccionado</em>')
                 : '';
-            return `<strong>${elementoNombre}</strong><br>Candidato ganador de ${partidoGanadorSeleccionado}: ${g['CANNOMBRE']}<br>Votos: ${g['VOTOS'].toLocaleString()}${notaFiltro}`;
+            return `<strong>${elementoNombre}</strong><br>Candidato ganador de ${partidoGanadorSeleccionado}: ${g['CANNOMBRE']}<br>Votos: ${g['VOTOS'].toLocaleString('es-CO')}${notaFiltro}`;
         } else if (tipoVista === 'cabeza_a_cabeza') {
             if (!cabezaAElegidos.length) return `<strong>${elementoNombre}</strong><br>Elige hasta 4 candidatos o listas para comparar`;
             const campoNombre = cabezaAModoLista ? 'PARNOMBRE' : 'CANNOMBRE';
@@ -104,7 +106,7 @@ function getTooltipText(elementoNombre, esProvincia, tipoVista, partidoSeleccion
             const filasMun = dataset ? dataset.filter(row => normalizarNombre(row['MUNNOMBRE']) === elementoNombre) : [];
             const g = ganadorEntreElegidos(filasMun, cabezaAElegidos, campoNombre);
             if (!g) return `<strong>${elementoNombre}</strong><br>Ninguno de los elegidos tuvo votos aquí`;
-            return `<strong>${elementoNombre}</strong><br>Ganador entre los elegidos: ${g[campoNombre]}<br>Votos: ${g['VOTOS'].toLocaleString()}`;
+            return `<strong>${elementoNombre}</strong><br>Ganador entre los elegidos: ${g[campoNombre]}<br>Votos: ${g['VOTOS'].toLocaleString('es-CO')}`;
         }
     }
     // Tooltips para modos calor y margen
@@ -115,7 +117,7 @@ function getTooltipText(elementoNombre, esProvincia, tipoVista, partidoSeleccion
         if (!filas.length) return `<strong>${elementoNombre}</strong><br>Sin datos`;
         const g = filas.reduce((a, b) => a['VOTOS'] > b['VOTOS'] ? a : b);
         return porcentajeActivo
-            ? `<strong>${elementoNombre}</strong><br>Ganador: <b>${g['PARNOMBRE']}</b><br>Dominio: ${(g['PORCENTAJE'] || 0).toFixed(1)}% del voto`
+            ? `<strong>${elementoNombre}</strong><br>Ganador: <b>${g['PARNOMBRE']}</b><br>Dominio: ${fmtPct((g['PORCENTAJE'] || 0), 1)} del voto`
             : `<strong>${elementoNombre}</strong><br>Ganador: <b>${g['PARNOMBRE']}</b><br>Votos: ${g['VOTOS'].toLocaleString('es-CO')}`;
     }
     if (tipoVista === 'margen') {
@@ -125,8 +127,8 @@ function getTooltipText(elementoNombre, esProvincia, tipoVista, partidoSeleccion
         if (filas.length < 2) return `<strong>${elementoNombre}</strong><br>Sin datos suficientes`;
         const ord = [...filas].sort((a, b) => b['VOTOS'] - a['VOTOS']);
         const total = ord[0]['TOTAL_VOTOS'] || ord.reduce((s, r) => s + r['VOTOS'], 0);
-        const margenPct = total ? ((ord[0]['VOTOS'] - ord[1]['VOTOS']) / total * 100).toFixed(1) : 0;
-        return `<strong>${elementoNombre}</strong><br>1°: ${ord[0]['PARNOMBRE']} (${ord[0]['VOTOS'].toLocaleString()})<br>2°: ${ord[1]['PARNOMBRE']} (${ord[1]['VOTOS'].toLocaleString()})<br>Margen: ${margenPct}%`;
+        const margenPct = total ? (ord[0]['VOTOS'] - ord[1]['VOTOS']) / total * 100 : 0;
+        return `<strong>${elementoNombre}</strong><br>1°: ${ord[0]['PARNOMBRE']} (${ord[0]['VOTOS'].toLocaleString('es-CO')})<br>2°: ${ord[1]['PARNOMBRE']} (${ord[1]['VOTOS'].toLocaleString('es-CO')})<br>Margen: ${fmtPct(margenPct)}`;
     }
 
     return `<strong>${elementoNombre}</strong><br>Sin datos`;
@@ -458,7 +460,7 @@ function actualizarMapaActor(votosPorMunicipio, colorBase, porcentajePorMunicipi
             const mun = normalizarNombre(nombreRaw);
             const votos = votosPorMunicipio[mun] || 0;
             const pct = porcentajePorMunicipio?.[mun];
-            const pctTexto = (votos && pct !== undefined) ? ` (${pct.toFixed(1)}%)` : '';
+            const pctTexto = (votos && pct !== undefined) ? ` (${fmtPct(pct)})` : '';
             layer.bindTooltip(`<strong>${nombreRaw}</strong><br>${votos.toLocaleString('es-CO')} votos${pctTexto}`, { sticky: true });
         }
     }).addTo(mapActor);
@@ -489,7 +491,7 @@ function actualizarMapaCompetitividad(promedioPorMunicipio) {
             const nombreRaw = feature.properties.MPIO_CNMBR;
             if (!nombreRaw) return;
             const margen = promedioPorMunicipio[normalizarNombre(nombreRaw)];
-            const texto = margen === undefined ? 'Sin datos suficientes' : `Margen promedio: ${(margen * 100).toFixed(1)}%`;
+            const texto = margen === undefined ? 'Sin datos suficientes' : `Margen promedio: ${fmtPct(margen * 100)}`;
             layer.bindTooltip(`<strong>${nombreRaw}</strong><br>${texto}`, { sticky: true });
         }
     }).addTo(mapCompetitividad);
@@ -551,7 +553,7 @@ function actualizarMapaComparar(modo) {
             if (esEnp) {
                 const valor = enpValores[mun];
                 const anio = modo === 'enpA' ? anioA : anioB;
-                const texto = valor != null ? `ENP ${anio}: ${valor.toFixed(2)}` : `Sin datos suficientes (${anio})`;
+                const texto = valor != null ? `ENP ${anio}: ${fmtNum(valor, 2)}` : `Sin datos suficientes (${anio})`;
                 layer.bindTooltip(`<strong>${nombreRaw}</strong><br>${texto}`, { sticky: true });
                 return;
             }
@@ -561,7 +563,7 @@ function actualizarMapaComparar(modo) {
                 return;
             }
             const margen = margenB[mun];
-            const margenTxt = margen != null ? `${margen.toFixed(1)}%` : 'N/D';
+            const margenTxt = margen != null ? fmtPct(margen) : 'N/D';
             layer.bindTooltip(
                 `<strong>${nombreRaw}</strong><br>` +
                 `${anioA}: ${c.ganadorA.partido} (${c.ganadorA.votos.toLocaleString('es-CO')} votos)<br>` +
@@ -623,12 +625,12 @@ function dibujarMapaComparacion(datos, titulo, map) {
             if (!nombreRaw) return;
             const nombre = normalizarNombre(nombreRaw);
             const votos = datos[nombre] || 0;
-            layer.bindTooltip(`<strong>${nombreRaw}</strong><br>${titulo}: ${votos.toLocaleString()} votos`, { sticky: true });
+            layer.bindTooltip(`<strong>${nombreRaw}</strong><br>${titulo}: ${votos.toLocaleString('es-CO')} votos`, { sticky: true });
             layer.on('click', () => {
                 const vA = comparacionDatosA ? comparacionDatosA[nombre] || 0 : 0;
                 const vB = comparacionDatosB ? comparacionDatosB[nombre] || 0 : 0;
                 document.getElementById('detalle-compare').innerHTML =
-                    `<h4>${nombreRaw}</h4><p><strong>${comparacionValorA}</strong>: ${vA.toLocaleString()} votos</p><p><strong>${comparacionValorB}</strong>: ${vB.toLocaleString()} votos</p>`;
+                    `<h4>${nombreRaw}</h4><p><strong>${comparacionValorA}</strong>: ${vA.toLocaleString('es-CO')} votos</p><p><strong>${comparacionValorB}</strong>: ${vB.toLocaleString('es-CO')} votos</p>`;
             });
         }
     }).addTo(map);
