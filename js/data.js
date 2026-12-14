@@ -420,8 +420,14 @@ async function _cargarDatosImpl(anio, corporacion, miCarga) {
             if (!candidatoPartidoMap.has(n)) candidatoPartidoMap.set(n, row['_partidoNorm']);
         });
 
+        // Las filas de "plancha" (voto solo por la lista) no son personas: no
+        // pueden ganar en los modos por candidato. Antes contaban, y en Cámara
+        // 2026 22 de 123 municipios (80 en Senado 2026) salían "ganados" por un
+        // voto de lista. Ver esFilaDeLista().
+        const filasPersona = currentCandidatoData.filter(row => !esFilaDeLista(row, corporacion));
+
         ganadorPorPartidoPorMunicipio = {};
-        currentCandidatoData.forEach(row => {
+        filasPersona.forEach(row => {
             const partido = row['_partidoNorm'];
             if (!partido) return;
             const mun = normalizarNombre(row['MUNNOMBRE']);
@@ -432,7 +438,7 @@ async function _cargarDatosImpl(anio, corporacion, miCarga) {
 
         candidatoGanadorPorMunicipio = {};
         const candidatosPorMun = {};
-        currentCandidatoData.forEach(row => {
+        filasPersona.forEach(row => {
             const mun = normalizarNombre(row['MUNNOMBRE']);
             if (!candidatosPorMun[mun]) candidatosPorMun[mun] = [];
             candidatosPorMun[mun].push(row);
