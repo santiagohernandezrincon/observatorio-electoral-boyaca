@@ -748,6 +748,9 @@ def _procesar_generico_mesa(ruta, anio, cargo_raw, cols, etiqueta):
 
     df['VOTOS']     = pd.to_numeric(df[cols['votos']], errors='coerce').fillna(0).astype(int)
     df['MUNNOMBRE'] = df[cols['munnombre']].astype(str).str.strip().str.upper()
+    # El crudo 2022 (Cámara y Senado) trae la Ñ dañada en origen: 'BRICE?O'.
+    # Sin esto Briceño no cruza con los demás años (Vista Comparar, trayectorias).
+    df['MUNNOMBRE'] = df['MUNNOMBRE'].replace({'BRICE?O': 'BRICEÑO'})
     # Reusa formatear_nombre() para Title Case + manejo de 'RETIRADO', igual
     # que el resto del pipeline -- aqui no hay apellidos separados que unir.
     df['CANNOMBRE'] = df[cols['cannombre']].apply(

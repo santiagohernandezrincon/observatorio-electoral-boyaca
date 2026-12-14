@@ -152,7 +152,7 @@ async function actualizarTrayectoriaPartido() {
     }
     if (showPct) {
         datasets.push({
-            label: '% votos válidos',
+            label: '% de votos a listas',
             data: serie.map(s => parseFloat(s.pct.toFixed(2))),
             yAxisID: 'y-pct',
             borderColor: color,
@@ -182,7 +182,7 @@ async function actualizarTrayectoriaPartido() {
             position: showVotos ? 'right' : 'left',
             beginAtZero: true,
             max: 100,
-            title: { display: true, text: '% votos válidos' },
+            title: { display: true, text: '% de votos a listas' },
             ticks: { callback: v => v + '%' },
             grid: { drawOnChartArea: !showVotos }
         };
