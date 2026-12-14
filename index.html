@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="style.css?v=20261214b" />
+  <link rel="stylesheet" href="style.css?v=20261214c" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
@@ -751,10 +751,10 @@
 
     <h3>De dónde salen los datos</h3>
     <ul>
-      <li><b>2010–2018:</b> portal de datos del <a href="https://cedae.registraduria.gov.co/datos-para-la-democracia/resultados-electorales/explora-datos" target="_blank" rel="noopener">CEDAE de la Registraduría</a> (fuente probable).</li>
+      <li><b>2010–2018:</b> <a href="https://cedae.registraduria.gov.co/datos-para-la-democracia/resultados-electorales/descarga-datos" target="_blank" rel="noopener">descarga de datos del CEDAE de la Registraduría</a>. Confirmado: el archivo de Concejo 2011 descargado de nuevo es idéntico al usado.</li>
       <li><b>2019–2023:</b> <a href="https://observatorio.registraduria.gov.co/views/electoral/historicos-resultados.php" target="_blank" rel="noopener">visor de histórico de resultados</a> del Observatorio de la Registraduría, archivos mesa a mesa (fuente probable).</li>
       <li><b>2026 y plebiscito 2016:</b> resultados mesa a mesa de la Registraduría.</li>
-      <li><b>Puestos:</b> ubicación, censo y mesas de la <a href="https://wapp.registraduria.gov.co/electoral/2026/congreso-de-la-republica/IMG/pdf/Divipole_definitiva_%20Elecciones_Congreso_2026_GEO_CITREP_Exterior_L_V_v5.pdf" target="_blank" rel="noopener">DIVIPOLE de Congreso 2026</a> (corte 30/01/2026). El censo extraído suma 1.045.700 personas y 3.282 mesas, igual que el boletín oficial de Cámara por Boyacá.</li>
+      <li><b>Puestos:</b> ubicación, censo y mesas de la <a href="https://wapp.registraduria.gov.co/electoral/2026/congreso-de-la-republica/IMG/pdf/Divipole_definitiva_%20Elecciones_Congreso_2026_GEO_CITREP_Exterior_L_V_v5.pdf" target="_blank" rel="noopener">DIVIPOLE de Congreso 2026</a> (corte 30/01/2026) y de la <a href="https://www.registraduria.gov.co/IMG/pdf/divipole_definitiva_2026.pdf" target="_blank" rel="noopener">DIVIPOLE de Presidencia 2026</a> (corte 26/04/2026). Sus censos suman 1.045.700 y 1.039.293 personas, igual que los boletines oficiales de Boyacá.</li>
     </ul>
     <p class="met__nota">Cada archivo crudo tiene su huella SHA-256 en <code>data/raw/MANIFEST.csv</code>, para que cualquiera pueda comprobar que trabaja con los mismos datos.</p>
 
@@ -769,7 +769,7 @@
     <h3>Qué tener en cuenta</h3>
     <ul>
       <li>Los porcentajes se calculan sobre los votos a candidatos y listas, <b>sin el voto en blanco</b>. Los porcentajes oficiales se calculan sobre votos válidos, que sí lo incluyen, así que pueden diferir un poco.</li>
-      <li>La <b>participación por puesto</b> solo se muestra para Congreso 2026, porque es la elección a la que corresponde el censo de la DIVIPOLE.</li>
+      <li>La <b>participación por puesto</b> solo se muestra para Congreso y Presidencia 2026, las elecciones con DIVIPOLE disponible. En dos puestos diminutos votan unas pocas personas más que las inscritas; lo más probable es el voto de jurados, que pueden votar en la mesa donde sirven.</li>
       <li>Un código de puesto puede cambiar de sede entre elecciones. Cuando el nombre del puesto no coincide con el de 2026, el panel lo advierte.</li>
       <li>Las cifras son de escrutinio y pueden diferir levemente de los boletines de preconteo.</li>
     </ul>
@@ -794,20 +794,20 @@
 
 <!-- ?v=… evita que el navegador mezcle HTML nuevo con JS/CSS viejo tras publicar
      (GitHub Pages los guarda 10 min). Al cambiar js/ o style.css, súbelo. -->
-<script src="js/colores_partido.js?v=20261214b"></script>
-<script src="js/candidatos_partido.js?v=20261214b"></script>
-<script src="js/alias_identidad.js?v=20261214b"></script>
-<script src="js/globals.js?v=20261214b"></script>
-<script src="js/exportar.js?v=20261214b"></script>
-<script src="js/data.js?v=20261214b"></script>
-<script src="js/map.js?v=20261214b"></script>
-<script src="js/charts.js?v=20261214b"></script>
-<script src="js/ui.js?v=20261214b"></script>
-<script src="js/resumen.js?v=20261214b"></script>
-<script src="js/puestos.js?v=20261214b"></script>
-<script src="js/estado_url.js?v=20261214b"></script>
-<script src="js/metodologia.js?v=20261214b"></script>
-<script src="js/vistas_por_defecto.js?v=20261214b"></script>
+<script src="js/colores_partido.js?v=20261214c"></script>
+<script src="js/candidatos_partido.js?v=20261214c"></script>
+<script src="js/alias_identidad.js?v=20261214c"></script>
+<script src="js/globals.js?v=20261214c"></script>
+<script src="js/exportar.js?v=20261214c"></script>
+<script src="js/data.js?v=20261214c"></script>
+<script src="js/map.js?v=20261214c"></script>
+<script src="js/charts.js?v=20261214c"></script>
+<script src="js/ui.js?v=20261214c"></script>
+<script src="js/resumen.js?v=20261214c"></script>
+<script src="js/puestos.js?v=20261214c"></script>
+<script src="js/estado_url.js?v=20261214c"></script>
+<script src="js/metodologia.js?v=20261214c"></script>
+<script src="js/vistas_por_defecto.js?v=20261214c"></script>
 
 <!-- View switching: script independiente, no depende del handler async de ui.js -->
 <script>

@@ -19,10 +19,10 @@ nombre. Un código puede cambiar de sede entre elecciones; cuando el nombre
 del puesto en esa elección se parece poco al de la DIVIPOLE 2026 se marca
 `sede` con la similitud (0-1) para que la interfaz avise.
 
-Censo: la DIVIPOLE 2026 tiene corte 30/01/2026 y solo vale para Congreso
-2026. Aplicado a la presidencial 2026 da puestos con más del 100 % de
-participación (el censo de mayo/junio era otro), así que la participación
-se calcula solo donde `censo_valido` es True.
+Censo: cada elección usa la DIVIPOLE de esa elección (Congreso 2026, corte
+30/01/2026; Presidencia 2026, corte 26/04/2026). Cuando hay censo, cada
+puesto lleva `cen` y la elección `censo_valido` = True; si no, la interfaz
+no calcula participación.
 
 Definiciones (por puesto)
   suf  sufragantes: todas las tarjetas (candidatos, listas, blanco, nulos,
@@ -56,12 +56,23 @@ if hasattr(sys.stdout, 'reconfigure'):
 BASE = Path(__file__).resolve().parent.parent
 RAW = BASE / 'data' / 'raw'
 OUT = BASE / 'data' / 'puestos'
-DIVIPOLE = OUT / 'divipole_2026_boyaca.csv'
+DIVIPOLE = OUT / 'divipole_2026_boyaca.csv'                 # ubicación base (Congreso 2026)
+DIVIPOLE_PRESIDENCIA = OUT / 'divipole_2026_presidencia_boyaca.csv'
 
 CARGO = {'alcaldia': 'alcalde', 'gobernacion': 'gobernador', 'asamblea': 'asamblea', 'concejo': 'concejo',
          'camara': 'camara', 'senado': 'senado', 'presidencia_1v': 'presidencia_1v', 'presidencia_2v': 'presidencia_2v'}
-CENSO_VALIDO = {('2026', 'camara'), ('2026', 'senado')}
-FUENTE_CENSO = 'DIVIPOLE Congreso 2026, Registraduría (corte 30/01/2026)'
+# Censo por puesto de cada elección: solo donde hay una DIVIPOLE de esa elección.
+# Con el censo de Congreso, la presidencial daba puestos muy por encima del
+# 100 %; con el suyo (corte 26/04/2026) cuadra con el boletín oficial.
+CENSO_POR_ELECCION = {
+    ('2026', 'camara'): 'congreso', ('2026', 'senado'): 'congreso',
+    ('2026', 'presidencia_1v'): 'presidencia', ('2026', 'presidencia_2v'): 'presidencia',
+}
+FUENTES_CENSO = {
+    'congreso': 'DIVIPOLE Congreso 2026, corte 30/01/2026',
+    'presidencia': 'DIVIPOLE Presidencia 2026, corte 26/04/2026',
+}
+FUENTE_CENSO = FUENTES_CENSO['congreso']
 TOP_CANDIDATOS = 10
 # En cargos de un solo elegido se guardan todos los candidatos: la interfaz
 # arma el resultado del puesto a partir de ellos (el partido sale del
@@ -143,15 +154,28 @@ def es_plancha(row):
     return norm(row.CANNOMBRE).replace(' ', '') == norm(row.PARNOMBRE).replace(' ', '')
 
 
-def procesar(ruta, anio, cargo, dv):
+def censos():
+    out = {}
+    for tipo, ruta in [('congreso', DIVIPOLE), ('presidencia', DIVIPOLE_PRESIDENCIA)]:
+        if ruta.exists():
+            d = pd.read_csv(ruta, sep=';', dtype=str)
+            out[tipo] = dict(zip(d.MUN + '-' + d.ZONA + '-' + d.PUESTO, d.CENSO.astype(int)))
+    return out
+
+
+def procesar(ruta, anio, cargo, dv, censos_por_tipo=None):
     d = cargar_mesa(ruta)
     plebiscito = cargo == 'plebiscito'
     d['ESP'] = d.CANNOMBRE.map(tipo_especial)
     dvn = dict(zip(dv.COD, dv.PUESNOMBRE))
 
+    tipo_censo = CENSO_POR_ELECCION.get((anio, cargo))
+    censo = (censos_por_tipo or {}).get(tipo_censo) if tipo_censo else None
     puestos, sin_ubicacion = {}, []
     for cod, g in d.groupby('COD', sort=True):
         reg = {'n': g.PUESNOMBRE.iloc[0], 'suf': int(g.VOTOS.sum())}
+        if censo and cod in censo:
+            reg['cen'] = censo[cod]
         for k in ['bl', 'nu', 'nm']:
             reg[k] = int(g.loc[g.ESP == k, 'VOTOS'].sum())
         validos = g[g.ESP.isna()]
@@ -173,8 +197,8 @@ def procesar(ruta, anio, cargo, dv):
 
     salida = {
         'anio': anio, 'cargo': cargo,
-        'censo_valido': (anio, cargo) in CENSO_VALIDO,
-        'fuente_censo': FUENTE_CENSO if (anio, cargo) in CENSO_VALIDO else None,
+        'censo_valido': bool(censo),
+        'fuente_censo': FUENTES_CENSO[tipo_censo] if censo else None,
         'fuente_resultados': f'data/raw/{ruta.name}',
         'sin_ubicacion': sin_ubicacion,
         'puestos': puestos,
@@ -218,11 +242,17 @@ def main():
             tareas.append((ruta, anio, CARGO[cargo_raw]))
 
     disponibles = {}
+    cens = censos()
     for ruta, anio, cargo in tareas:
-        salida, destino = procesar(ruta, anio, cargo, dv)
+        salida, destino = procesar(ruta, anio, cargo, dv, cens)
         p = salida['puestos']
         con_ubic = len(p) - len(salida['sin_ubicacion'])
         sede = sum(1 for x in p.values() if 'sede' in x)
+        if salida['censo_valido']:
+            con = [x for x in p.values() if 'cen' in x]
+            part = sum(x['suf'] for x in con) / sum(x['cen'] for x in con)
+            mas100 = sum(1 for x in con if x['suf'] > x['cen'])
+            print(f'    censo {salida["fuente_censo"]}: participación {part:.2%}, puestos >100 %: {mas100}')
         print(f'{destino.name:38} puestos {len(p):3} | ubicados {con_ubic:3} | sede distinta {sede:2} | '
               f'{destino.stat().st_size / 1024:5.0f} KB | {validar_contra_municipal(salida, anio, cargo, mun)}')
         disponibles.setdefault(anio, []).append(cargo)

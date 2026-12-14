@@ -10,7 +10,8 @@
 // demás elecciones la escala "Puestos" queda deshabilitada.
 //
 // La participación solo se calcula donde el censo de la DIVIPOLE aplica
-// (Congreso 2026, campo censo_valido); en el resto se muestran solo votos.
+// (Congreso y Presidencia 2026, cada una con su propia DIVIPOLE: campo
+// censo_valido y `cen` por puesto); en el resto se muestran solo votos.
 
 const PUESTOS_BASE = 'data/puestos/';
 const CARGOS_UNINOMINALES_PUESTO = new Set(['alcalde', 'gobernador', 'presidencia_1v', 'presidencia_2v']);
@@ -137,6 +138,11 @@ async function datosAnteriores(anio, cargo) {
     return cargarResultadosPuesto(prev[0], prev[1]);
 }
 
+// Censo del puesto para ESTA elección (cada elección trae el de su DIVIPOLE)
+function censoDe(reg, datos) {
+    return datos.censo_valido && reg.cen ? reg.cen : null;
+}
+
 function colorParticipacion(p) {
     let i = 0;
     while (i < PART_CORTES.length && p >= PART_CORTES[i]) i++;
@@ -206,7 +212,7 @@ function renderControlPuestos(datos, aviso, extra = {}) {
         leyenda = `<div class="pz-nota">Color: ${unidad} · tamaño: votantes</div>`;
     } else if (puestosModoColor === 'participacion') {
         leyenda = leyendaPuntos(PART_COLORES, etiquetasCortes(PART_CORTES, x => fmtPct(x * 100, 0))) +
-            `<div class="pz-nota">Votantes ÷ censo DIVIPOLE 2026 · tamaño: personas que no votaron</div>`;
+            `<div class="pz-nota">Votantes ÷ censo de la ${datos.fuente_censo} · tamaño: personas que no votaron</div>`;
     } else if (puestosModoColor === 'partido') {
         const c = colorPartido(puestosPartido);
         leyenda = leyendaPuntos(PARTIDO_OPACIDAD.map(() => c), etiquetasCortes(PARTIDO_CORTES, x => fmtPct(x * 100, 0)), PARTIDO_OPACIDAD) +
@@ -222,7 +228,7 @@ function renderControlPuestos(datos, aviso, extra = {}) {
         <button type="button" data-pz="ganador" class="${puestosModoColor === 'ganador' ? 'on' : ''}">Ganador</button>
         <button type="button" data-pz="partido" class="${puestosModoColor === 'partido' ? 'on' : ''}" ${datos.cargo === 'plebiscito' ? 'disabled' : ''}>Partido</button>
         <button type="button" data-pz="cambio" class="${puestosModoColor === 'cambio' ? 'on' : ''}" ${hayPrev ? `title="Frente a ${prev[0]}"` : 'disabled title="No hay una elección anterior comparable con datos por puesto"'}>Cambio</button>
-        <button type="button" data-pz="participacion" class="${puestosModoColor === 'participacion' ? 'on' : ''}" ${censo ? '' : 'disabled title="El censo por puesto solo está disponible para Congreso 2026"'}>Particip.</button>
+        <button type="button" data-pz="participacion" class="${puestosModoColor === 'participacion' ? 'on' : ''}" ${censo ? '' : 'disabled title="Solo hay censo por puesto para Congreso y Presidencia 2026"'}>Particip.</button>
       </div>
       ${conPartido ? `<select class="pz-partido" aria-label="Partido">${partidos.slice(0, 25).map(([p]) =>
           `<option value="${p.replace(/"/g, '&quot;')}" ${p === puestosPartido ? 'selected' : ''}>${p}</option>`).join('')}</select>` : ''}
@@ -297,7 +303,8 @@ async function dibujarCapaPuestos() {
         if (!info) return;
         const { ops, total } = resultadoPuesto(reg, anio, cargo, cod);
         const g = ops[0];
-        const part = datos.censo_valido && info.censo ? reg.suf / info.censo : null;
+        const cen = censoDe(reg, datos);
+        const part = cen ? reg.suf / cen : null;
         const lineas = [`<b>${reg.n}</b>`, `<span class="pz-tt-mun">${info.mun}</span>`];
         let color = g ? colorPartido(g.partido) : '#9aa5b1';
         let opacidad = 0.9, borde = '#ffffff', grosor = 1;
@@ -306,7 +313,7 @@ async function dibujarCapaPuestos() {
         if (puestosModoColor === 'participacion' && part !== null) {
             color = colorParticipacion(part);
             borde = '#0B1929'; grosor = 0.6;
-            tam = Math.max(info.censo - reg.suf, 0);
+            tam = Math.max(cen - reg.suf, 0);
             lineas.push(`Participación: ${pct(part)}`, `No votaron: ${fmt(tam)}`);
         } else if (puestosModoColor === 'partido') {
             const x = partidoEnPuesto(reg, anio, cargo, cod, puestosPartido);
@@ -375,7 +382,8 @@ function mostrarDetallePuestoV2(cod, reg, info, datos) {
     const ops = opcionesDelPuesto(reg, anio, cargo);
     const totalOps = ops.reduce((s, o) => s + o.votos, 0);
     const validos = reg.suf - reg.nu - reg.nm;            // incluye el voto en blanco
-    const part = datos.censo_valido && info.censo ? reg.suf / info.censo : null;
+    const cen = censoDe(reg, datos);
+    const part = cen ? reg.suf / cen : null;
     const uninominal = CARGOS_UNINOMINALES_PUESTO.has(cargo);
     const etiquetaOps = cargo === 'plebiscito' ? 'Opción' : uninominal ? 'Candidato' : 'Lista o partido';
 
@@ -385,9 +393,12 @@ function mostrarDetallePuestoV2(cod, reg, info, datos) {
       <div class="dm-resumen">
         <div><span class="dm-num">${fmt(reg.suf)}</span><span class="dm-lbl">votantes</span></div>
         ${part !== null ? `<div><span class="dm-num">${pct(part)}</span><span class="dm-lbl">participación</span></div>
-          <div><span class="dm-num">${fmt(Math.max(info.censo - reg.suf, 0))}</span><span class="dm-lbl">no votaron</span></div>` : ''}
+          <div><span class="dm-num">${fmt(Math.max(cen - reg.suf, 0))}</span><span class="dm-lbl">no votaron</span></div>` : ''}
         <div><span class="dm-num">${fmt(info.mesas)}</span><span class="dm-lbl">mesas (2026)</span></div>
       </div>`;
+    if (part !== null && part > 1) {
+        html += `<p class="pz-alerta">Votaron más personas (${fmt(reg.suf)}) que las inscritas en el censo del puesto (${fmt(cen)}). En puestos tan pequeños lo más probable es el voto de jurados, que pueden votar en la mesa donde sirven aunque estén inscritos en otro lugar.</p>`;
+    }
     html += bloquePartidoEnPuesto(cod, reg, anio, cargo);
     if (reg.sede !== undefined) {
         html += `<p class="pz-alerta">En esta elección el puesto con este código se llamaba <b>${reg.n}</b>. El punto en el mapa es la sede registrada en 2026 (<b>${info.n}</b>) y puede no ser el mismo lugar.</p>`;
@@ -424,7 +435,7 @@ function mostrarDetallePuestoV2(cod, reg, info, datos) {
         <span>Nulos <b>${fmt(reg.nu)}</b></span>
         <span>No marcados <b>${fmt(reg.nm)}</b></span>
       </div>
-      <p class="dm-nota">Censo 2026: ${fmt(info.censo)} (${fmt(info.muj)} mujeres, ${fmt(info.hom)} hombres). ${datos.censo_valido ? '' : 'La participación no se calcula: este censo no corresponde a esta elección.'}<br>Código de puesto ${cod}. Fuente: Registraduría (resultados por mesa y DIVIPOLE 2026).</p>`;
+      <p class="dm-nota">${cen ? `Censo de esta elección: ${fmt(cen)} · ${datos.fuente_censo}.` : `Sin censo por puesto para esta elección; como referencia, el de Congreso 2026 fue ${fmt(info.censo)} (${fmt(info.muj)} mujeres, ${fmt(info.hom)} hombres).`}<br>Código de puesto ${cod}. Fuente: Registraduría (resultados por mesa y DIVIPOLE 2026).</p>`;
     div.innerHTML = html;
     div.querySelector('[data-volver-mun]')?.addEventListener('click', e => {
         abrirMunicipioPorNombre(e.currentTarget.dataset.volverMun);
