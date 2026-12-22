@@ -23,7 +23,8 @@ function leerEstadoActual() {
     const puesto = drawerAbierto && ultimoElementoDetalle?.tipo === 'puesto_v2' ? ultimoElementoDetalle.cod : '';
     const color = escala === 'puestos' && typeof puestosModoColor !== 'undefined' ? puestosModoColor : '';
     const partido = (color === 'partido' || color === 'cambio') ? puestosPartido : '';
-    return { vista, anio: String(currentAnio), cargo: currentCorporacion, modo, escala, color, partido, mun, puesto };
+    const arr = vista === 'arraigo' && typeof arrEstadoURL === 'function' ? arrEstadoURL() : '';
+    return { vista, anio: String(currentAnio), cargo: currentCorporacion, modo, escala, color, partido, mun, puesto, arr };
 }
 
 function escribirEstadoURL() {
@@ -88,6 +89,7 @@ async function restaurarEstadoURL() {
         const escala = params.get('escala');
         if (escala) document.querySelector(`.obs-pill-escala[data-escala="${CSS.escape(escala)}"]`)?.click();
         const vista = params.get('vista');
+        if (params.get('arr') && typeof arrAplicarEstadoURL === 'function') arrAplicarEstadoURL(params.get('arr'));
         if (vista) document.querySelector(`.obs-view-btn[data-view="${CSS.escape(vista)}"]`)?.click();
         const puesto = params.get('puesto');
         if (puesto && escala === 'puestos' && typeof abrirPuestoPorCodigo === 'function') {

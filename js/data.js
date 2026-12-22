@@ -316,6 +316,7 @@ let _indiceCandidatosPartido = null;
 function _normClaveCandidato(s) {
     return String(s).toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim();
 }
+const _memoNormalizePartido = new Map();
 function resolverPartido(partidoRaw, nombreCandidato, anio, cargo) {
     if (nombreCandidato && typeof CANDIDATOS_PARTIDO !== 'undefined') {
         if (!_indiceCandidatosPartido) {
@@ -336,7 +337,12 @@ function resolverPartido(partidoRaw, nombreCandidato, anio, cargo) {
         const v = _indiceCandidatosPartido.get(cu);
         if (v !== undefined) return v;
     }
-    return normalizePartido(String(partidoRaw || ''));
+    // normalizePartido() es pura y cara (recorre alias y palabras clave), y el
+    // mismo texto crudo se repite en miles de filas: se memoriza.
+    const raw = String(partidoRaw || '');
+    let v = _memoNormalizePartido.get(raw);
+    if (v === undefined) { v = normalizePartido(raw); _memoNormalizePartido.set(raw, v); }
+    return v;
 }
 
 // ==================== CARGA PRINCIPAL ====================

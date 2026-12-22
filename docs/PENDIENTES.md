@@ -32,9 +32,14 @@ para retomarla.
 6. **Censo por puesto 2022 y 2023:** no se encontró DIVIPOLE pública; la vía
    sería un derecho de petición a la Registraduría.
 7. **Trayectoria** conserva un estilo claro distinto al resto de vistas.
-8. **Pregunta de producto abierta:** ¿qué haría primero una campaña con el
-   ranking de puestos? Define lo siguiente (fichas por puesto, comparación
-   de candidatos, metas por zona).
+8. **Arraigo — siguientes pasos (decididos por el autor, 2026-12-22):**
+   arraigo por **candidato** (después de partido; si el candidato es nuevo,
+   se lee primero el de su partido); comparación con otras trayectorias más
+   allá del mismo cargo; bajar a nivel de puesto donde haya dos o más ciclos.
+   Grupos políticos (casas) quedan fuera: no están en los datos.
+9. **Móvil:** las vistas de análisis (Actor, Competitividad, Comparar,
+   Series, Arraigo) ocultan su panel en pantallas pequeñas; en móvil solo se
+   ve el mapa. La barra superior también queda apretada con 7 vistas.
 
 ## Colores sin resolver: auditoría julio 2026 (Sesión 4, Tarea 1)
 

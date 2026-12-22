@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="style.css?v=20261214d" />
+  <link rel="stylesheet" href="style.css?v=20261222" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
@@ -250,6 +250,9 @@
         <button class="obs-view-btn" data-view="series">
           <i class="fas fa-route"></i><span>SERIES</span>
         </button>
+        <button class="obs-view-btn" data-view="arraigo">
+          <i class="fas fa-mountain"></i><span>ARRAIGO</span>
+        </button>
       </nav>
     </div>
 
@@ -450,6 +453,42 @@
     </div>
 
     <!-- ─── VISTA 5: COMPARAR ─── -->
+    <!-- ===== VISTA ARRAIGO TERRITORIAL (js/arraigo.js) ===== -->
+    <div class="obs-vista" id="obs-vista-arraigo">
+      <div class="actor-layout">
+        <aside class="actor-panel arr-panel">
+          <button class="actor-panel__toggle" title="Colapsar/expandir">
+            <i class="fas fa-chevron-left"></i>
+          </button>
+          <div class="actor-panel__content">
+            <div class="actor-panel__header">
+              <div class="actor-panel__title">ARRAIGO TERRITORIAL</div>
+              <div class="actor-panel__sub">Dónde un partido rinde por encima de su nivel departamental de forma estable, en un mismo cargo</div>
+            </div>
+            <label class="arr-label" for="arr-cargo">Cargo</label>
+            <select id="arr-cargo" class="obs-ctrl-select"></select>
+            <label class="arr-label" for="arr-partido">Partido</label>
+            <select id="arr-partido" class="obs-ctrl-select"></select>
+            <label class="arr-label" for="arr-comparar">Comparar con otra trayectoria</label>
+            <select id="arr-comparar" class="obs-ctrl-select"></select>
+            <div class="actor-loading" id="arr-cargando" style="display:none">Calculando…</div>
+            <div id="arr-resumen"></div>
+            <div class="actor-section-label">MUNICIPIOS</div>
+            <div class="arr-tabla">
+              <div class="arr-tabla__cab" id="arr-tabla-cab"></div>
+              <div class="arr-tabla__cuerpo" id="arr-tabla"></div>
+            </div>
+            <div class="actor-section-label">DETALLE</div>
+            <div id="arr-detalle"></div>
+            <p class="arr-nota arr-nota--metodo">Cociente de localización = % en el municipio ÷ % en Boyacá, por ciclo. <b>Arraigo estable:</b> sobre su nivel departamental en al menos el 80 % de los ciclos y 1,2 veces ese nivel en promedio. <b>Presencia baja:</b> sobre su nivel en máximo el 20 % de los ciclos y 0,8 o menos en promedio; si otro partido tuvo 30 % o más en al menos el 80 % de esos ciclos, <b>predominio de otra fuerza</b>. Mínimo dos ciclos con dato. ▲▼: sube o cae 10 puntos o más por ciclo. Ver Metodología.</p>
+          </div>
+        </aside>
+        <div class="actor-main">
+          <div id="map-arraigo" class="actor-map"></div>
+        </div>
+      </div>
+    </div>
+
     <div class="obs-vista" id="obs-vista-comparar">
       <div class="actor-layout">
 
@@ -766,6 +805,15 @@
       <li><b>Puestos.</b> Los resultados de cada elección se cruzan con la DIVIPOLE por código de puesto (municipio-zona-puesto). Entre el 98 % y el 100 % de los puestos encuentra pareja, y la suma por puesto es idéntica a la suma por municipio en las 15 elecciones.</li>
     </ul>
 
+    <h3>Arraigo territorial</h3>
+    <ul>
+      <li>La vista <b>Arraigo</b> compara, ciclo por ciclo, el porcentaje de un partido en cada municipio con su porcentaje en todo Boyacá (<b>cociente de localización</b>). Al ser una medida relativa, sirve igual para partidos grandes y pequeños.</li>
+      <li><b>Arraigo estable:</b> por encima de su nivel departamental en al menos el 80 % de los ciclos y, en promedio, 1,2 veces ese nivel. <b>Presencia baja:</b> por encima en máximo el 20 % de los ciclos y 0,8 o menos en promedio. Si además otro partido obtuvo 30 % o más en al menos el 80 % de esos ciclos, <b>predominio de otra fuerza</b>. El resto es <b>presencia variable</b>. Se exigen al menos dos ciclos con dato, y los municipios que suben o caen 10 puntos o más por ciclo se marcan aparte.</li>
+      <li>Un ciclo en el que el partido no compitió en Boyacá no cuenta como cero. En Alcaldía y Concejo, donde cada municipio tiene su propio tarjetón, tampoco cuentan los municipios en los que no presentó candidato o lista.</li>
+      <li>En listas abiertas se muestra la <b>concentración del voto preferente</b>: qué parte de los votos a candidatos de la lista obtuvo el más votado, y el número efectivo de candidatos (1 / Σ p²).</li>
+      <li>La continuidad de un partido depende de la normalización de nombres: renombres y coaliciones se atribuyen al partido que indica la tabla de alias, lo que puede unir o separar trayectorias.</li>
+    </ul>
+
     <h3>Qué tener en cuenta</h3>
     <ul>
       <li>Los porcentajes se calculan sobre los votos a candidatos y listas, <b>sin el voto en blanco</b>. Los porcentajes oficiales se calculan sobre votos válidos, que sí lo incluyen, así que pueden diferir un poco.</li>
@@ -794,20 +842,21 @@
 
 <!-- ?v=… evita que el navegador mezcle HTML nuevo con JS/CSS viejo tras publicar
      (GitHub Pages los guarda 10 min). Al cambiar js/ o style.css, súbelo. -->
-<script src="js/colores_partido.js?v=20261214d"></script>
-<script src="js/candidatos_partido.js?v=20261214d"></script>
-<script src="js/alias_identidad.js?v=20261214d"></script>
-<script src="js/globals.js?v=20261214d"></script>
-<script src="js/exportar.js?v=20261214d"></script>
-<script src="js/data.js?v=20261214d"></script>
-<script src="js/map.js?v=20261214d"></script>
-<script src="js/charts.js?v=20261214d"></script>
-<script src="js/ui.js?v=20261214d"></script>
-<script src="js/resumen.js?v=20261214d"></script>
-<script src="js/puestos.js?v=20261214d"></script>
-<script src="js/estado_url.js?v=20261214d"></script>
-<script src="js/metodologia.js?v=20261214d"></script>
-<script src="js/vistas_por_defecto.js?v=20261214d"></script>
+<script src="js/colores_partido.js?v=20261222"></script>
+<script src="js/candidatos_partido.js?v=20261222"></script>
+<script src="js/alias_identidad.js?v=20261222"></script>
+<script src="js/globals.js?v=20261222"></script>
+<script src="js/exportar.js?v=20261222"></script>
+<script src="js/data.js?v=20261222"></script>
+<script src="js/map.js?v=20261222"></script>
+<script src="js/charts.js?v=20261222"></script>
+<script src="js/ui.js?v=20261222"></script>
+<script src="js/resumen.js?v=20261222"></script>
+<script src="js/arraigo.js?v=20261222"></script>
+<script src="js/puestos.js?v=20261222"></script>
+<script src="js/estado_url.js?v=20261222"></script>
+<script src="js/metodologia.js?v=20261222"></script>
+<script src="js/vistas_por_defecto.js?v=20261222"></script>
 
 <!-- View switching: script independiente, no depende del handler async de ui.js -->
 <script>

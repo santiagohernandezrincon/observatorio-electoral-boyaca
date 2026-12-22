@@ -28,6 +28,7 @@ Todo el proyecto (código, comentarios, commits, interfaz) está en español.
 | `js/map.js`, `js/ui.js`, `js/charts.js` | Mapas, paneles e interacción, gráficos (Chart.js se carga bajo demanda) |
 | `js/puestos.js` | Escala Puestos: modos Ganador, Partido, Cambio y Participación; ranking |
 | `js/resumen.js` | Resumen departamental del panel derecho |
+| `js/arraigo.js` | Vista Arraigo: cociente de localización por ciclo, categorías, concentración del voto preferente, comparación entre cargos |
 | `js/estado_url.js` | Estado en el hash (`#anio=…&cargo=…`). **Todo estado nuevo que deba compartirse se agrega aquí** |
 | `js/colores_partido.js`, `js/candidatos_partido.js`, `js/alias_identidad.js` | Tablas mantenidas **a mano**: colores y alias de partidos, avales por candidato, fusión de nombres |
 | `data/votos_*_municipio_*.csv` | Resultados por municipio que consume el sitio (`;`, UTF-8) |
@@ -53,6 +54,8 @@ Todo el proyecto (código, comentarios, commits, interfaz) está en español.
 - **Partidos**: el texto crudo se normaliza en JS (`resolverPartido` → `normalizePartido`). Un aval nuevo en `CANDIDATOS_PARTIDO` necesita fuente externa verificable, anotada en `docs/PENDIENTES.md`.
 - **Números a la vista** con `fmtNum`/`fmtPct`/`fmtPts` (coma decimal, punto de miles). Valores para CSS o Chart.js siguen siendo números.
 - **Neutralidad**: los ejemplos por defecto se eligen por tamaño (partido más votado, par más reciente), no por preferencia.
+- **Registro académico, no de campaña.** El sitio es portafolio y ejercicio académico: ningún texto de la interfaz se dirige a un actor ("tu partido", "dónde buscar votos", "el voto es de X"). Se describen mediciones (arraigo, concentración, cociente de localización). La lectura estratégica se hace en conversación, no en la herramienta.
+- **Arraigo** (js/arraigo.js): medida relativa (cociente de localización), mismo cargo por defecto; un ciclo sin el partido no es cero; umbrales en `ARR_UMBRAL` y explicados en Metodología. Si cambian, cambia también el texto.
 
 ## Pendientes actuales
 
