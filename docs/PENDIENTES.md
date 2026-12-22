@@ -4,6 +4,38 @@ Notas de continuidad entre sesiones. Cada entrada indica qué falta,
 por qué no se hizo en el momento en que se encontró, y qué se necesita
 para retomarla.
 
+## Prioridades actuales (actualizado 2026-12-22)
+
+1. **Release `crudos-v1`.** Crear en GitHub (Releases → Draft a new release,
+   etiqueta `crudos-v1`) y adjuntar `crudos-boyaca-v1.zip` (28 MB, los 35
+   crudos verificados contra `data/raw/MANIFEST.csv`). Después: correr
+   `python scripts/descargar_crudos.py`, confirmar 35/35, y solo entonces
+   sacar `data/raw/*.csv` del repo (dejar `MANIFEST.csv`) y agregarlos a
+   `.gitignore`. Desde la sesión en la nube no se pudo: GitHub no permite
+   crear Releases en ese tipo de sesión.
+2. **Confirmar la fuente de 2019–2023.** Bajar un CSV mesa a mesa del visor
+   histórico del Observatorio (p. ej. Alcaldía 2023) y comparar su huella con
+   `MANIFEST.csv`. La fuente CEDAE (2010–2018) ya está confirmada con
+   Concejo 2011. El paquete de 2014 del Observatorio es un instalador de
+   Windows, no CSV.
+3. **Crudos que solo están en el computador del autor:** presidencial 2022
+   mesa a mesa (`MMV_NACIONAL_PRESIDENTE_2022_*.csv`, >100 MB, en
+   `.gitignore`), JAL 2023 y consultas 2026 (`data/raw_staging/`). Con ellos
+   esas elecciones tendrían datos por puesto (filtrar a Boyacá antes de
+   versionar).
+4. **Decisión del autor:** en "Ganador (candidato)", ¿la lista cerrada debe
+   competir contra los votos personales de cada candidato (hoy sí)?
+5. **Listas cerradas en circunscripciones especiales:** la regla "sin votos
+   a candidato en Boyacá" es ambigua para listas afro e indígenas con
+   poquísimos votos (p. ej. Partido Indígena Colombiano aparece con filas de
+   ambos tipos). Impacto mínimo en totales.
+6. **Censo por puesto 2022 y 2023:** no se encontró DIVIPOLE pública; la vía
+   sería un derecho de petición a la Registraduría.
+7. **Trayectoria** conserva un estilo claro distinto al resto de vistas.
+8. **Pregunta de producto abierta:** ¿qué haría primero una campaña con el
+   ranking de puestos? Define lo siguiente (fichas por puesto, comparación
+   de candidatos, metas por zona).
+
 ## Colores sin resolver: auditoría julio 2026 (Sesión 4, Tarea 1)
 
 El pendiente viejo de "~5 municipios sin colorear en alcaldías" estaba
