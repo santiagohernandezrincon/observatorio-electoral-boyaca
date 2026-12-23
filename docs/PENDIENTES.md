@@ -64,6 +64,8 @@ pero cada decisión debe estar verificada. Lo revisado:
 | Pres. 2026 | Fajardo | Dignidad y Compromiso | Aval de Dignidad y Compromiso ([Infobae](https://www.infobae.com/colombia/2025/07/20/sergio-fajardo-oficializo-su-candidatura-presidencial-para-2026-contara-con-el-aval-del-partido-dignidad-y-compromiso/)); partido nacido de la fusión de Compromiso Ciudadano y Dignidad ([La FM](https://www.lafm.com.co/politica/sergio-fajardo-y-jorge-robledo-lanzan-su-nuevo-partido-dignidad-y-compromiso)) | Dignidad y Compromiso |
 | Pres. 2026 | Cepeda | Movimiento Político Pacto Histórico | Partido unificado del Pacto | Pacto Histórico (faltaba el alias: el modo Cambio lo trataba como fuerza nueva) |
 
+| Cámara 2022 | Castiblanco y lista | Coalición Partidos de la U - MIRA - Colombia Justa Libres - ASI | La U encabeza el nombre; Castiblanco, su candidato más votado, fue de La U en 2014, 2018 y 2026 (evidencia interna, sin fuente externa) | **Partido de la U** (antes MIRA, por la regla de "primer segmento reconocido", que no entendía el plural) |
+
 **Pendientes:**
 - Granados 2011: confirmar el aval principal (¿La U o Cambio Radical?).
 - Alias `'EN MARCHA': 'Pacto Histórico'` en colores_partido.js: En Marcha estuvo en

@@ -231,6 +231,12 @@ const NORMALIZAR_PARTIDO = {
   'COALICION PARTIDO DE LA U -CAMBIO RADICAL': 'Partido de la U',
   'CHIQUINQUIRA LA U MIRA': 'Partido de la U',
   'PARTIDO DE LA U - PARTIDO MIRA': 'Partido de la U',
+  // Cámara 2022: la coalición lleva a La U en el nombre y su candidato más votado es de La U
+  // (Castiblanco: La U en 2014, 2018 y 2026). La regla "primer segmento reconocido" fallaba
+  // por el plural "PARTIDOS DE LA U" y caía en MIRA. Evidencia interna, sin fuente externa.
+  'COALICIÓN PARTIDOS DE LA U - MIRA - COLOMBIA JUSTA LIBRES - ASI': 'Partido de la U',
+  'COALICION PARTIDOS DE LA U - MIRA - COLOMBIA JUSTA LIBRES - ASI': 'Partido de la U',
+  'Coalición Partidos De La U - Mira - Colombia Justa  Libres - Asi': 'Partido de la U',
 
   // ── CONSERVADOR — variantes coalición ───────────────────────────────
   'PARTIDO CONSERVADOR COLOMBIANO Y EL PARTIDO ASI': 'Partido Conservador Colombiano',

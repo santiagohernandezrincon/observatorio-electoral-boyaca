@@ -878,6 +878,52 @@ function seleccionarCandidatoActor(nombreCanonico) {
   renderCiclosActor();
   aplicarFiltroCicloActor();
   renderTimelineActor(listaCiclos);
+  renderContinuidadActor(filas, listaCiclos);
+}
+
+// Continuidad del voto personal entre apariciones consecutivas. Solo cargos
+// de alcance departamental o nacional: comparar el mapa de una alcaldía (un
+// municipio) con el de la Cámara no dice nada. La coincidencia territorial es
+// la suma, municipio a municipio, del menor de los dos porcentajes que ese
+// municipio aporta al total del candidato (índice de similitud de
+// distribuciones): 100 % si reparte sus votos igual, 0 % si no comparten
+// municipios.
+const CARGOS_ALCANCE_AMPLIO = new Set(['camara', 'senado', 'asamblea', 'gobernador', 'presidencia_1v', 'presidencia_2v']);
+function renderContinuidadActor(filas, listaCiclos) {
+  const wrap = document.getElementById('actor-continuidad-wrap');
+  const cont = document.getElementById('actor-continuidad');
+  if (!wrap || !cont) return;
+  const amplios = listaCiclos.filter(c => CARGOS_ALCANCE_AMPLIO.has(c.corp) && c.corp !== 'presidencia_2v')
+    .sort((a, b) => a.anio - b.anio);
+  if (amplios.length < 2) { wrap.style.display = 'none'; return; }
+  const reparto = c => {
+    const m = new Map();
+    filas.filter(r => r.ANIO === c.anio && r.CORP === c.corp)
+      .forEach(r => { const k = normalizarNombre(r['MUNNOMBRE']); m.set(k, (m.get(k) || 0) + r['VOTOS']); });
+    const tot = [...m.values()].reduce((s, v) => s + v, 0) || 1;
+    m.forEach((v, k) => m.set(k, v / tot));
+    return m;
+  };
+  const etiqueta = c => `${LABELS_CORPORACION_TIMELINE[c.corp] || c.corp} ${c.anio}`;
+  let html = '';
+  for (let i = 1; i < amplios.length; i++) {
+    const a = amplios[i - 1], b = amplios[i];
+    const ra = reparto(a), rb = reparto(b);
+    let coinc = 0;
+    ra.forEach((v, k) => { if (rb.has(k)) coinc += Math.min(v, rb.get(k)); });
+    const cambioVotos = a.votos ? (b.votos - a.votos) / a.votos * 100 : null;
+    const otroPartido = a.partido !== b.partido;
+    html += `<div class="actor-continuidad__fila">
+      <div class="actor-continuidad__par">${etiqueta(a)} → ${etiqueta(b)}</div>
+      <div class="actor-continuidad__datos">
+        <span><b>${fmtPct(coinc * 100, 0)}</b> coincidencia territorial</span>
+        <span><b>${fmtNum(a.votos)} → ${fmtNum(b.votos)}</b>${cambioVotos == null ? '' : ` (${cambioVotos >= 0 ? '+' : '−'}${fmtNum(Math.abs(cambioVotos), 0)} %)`}</span>
+        ${otroPartido ? `<span class="actor-continuidad__partido">Cambió de partido: ${a.partido} → ${b.partido}</span>` : ''}
+      </div>
+    </div>`;
+  }
+  cont.innerHTML = html;
+  wrap.style.display = 'block';
 }
 
 // Etiquetas cortas solo para este gráfico -- el eje Y de la barra horizontal

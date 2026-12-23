@@ -3888,3 +3888,11 @@ html, body {
 }
 /* Trayectoria tiene sus controles en la página: no hay panel que abrir */
 body[data-vista="trayectoria"] .obs-mobile-abrir { display: none !important; }
+
+/* Actor: continuidad entre apariciones */
+.actor-continuidad__fila { padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.07); }
+.actor-continuidad__par { font-size: 0.74rem; font-weight: 700; color: rgba(255,255,255,0.85); margin-bottom: 3px; }
+.actor-continuidad__datos { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 0.72rem; color: rgba(255,255,255,0.6); }
+.actor-continuidad__datos b { color: #fff; }
+.actor-continuidad__partido { flex-basis: 100%; color: var(--gold); }
+.actor-continuidad__nota { margin: 6px 0 12px; font-size: 0.68rem; line-height: 1.4; color: rgba(255,255,255,0.45); }

@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="style.css?v=20261223f" />
+  <link rel="stylesheet" href="style.css?v=20261223g" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
@@ -394,6 +394,12 @@
 
             <div class="actor-section-label">APARICIONES ELECTORALES</div>
             <div class="actor-cycles" id="actor-cycles"></div>
+
+            <div id="actor-continuidad-wrap" style="display:none">
+              <div class="actor-section-label" title="Para cada par de apariciones consecutivas de alcance departamental">CONTINUIDAD ENTRE APARICIONES</div>
+              <div id="actor-continuidad"></div>
+              <p class="actor-continuidad__nota">Coincidencia territorial: qué tanto se parece el reparto de sus votos entre municipios de una elección a la siguiente (100 % = el mismo mapa; 0 % = municipios distintos). Solo se compara entre cargos de alcance departamental o nacional.</p>
+            </div>
 
             <div class="actor-section-label">TOP MUNICIPIOS</div>
             <div class="actor-table-wrap" id="actor-table"></div>
@@ -851,21 +857,21 @@
 
 <!-- ?v=… evita que el navegador mezcle HTML nuevo con JS/CSS viejo tras publicar
      (GitHub Pages los guarda 10 min). Al cambiar js/ o style.css, súbelo. -->
-<script src="js/colores_partido.js?v=20261223f"></script>
-<script src="js/candidatos_partido.js?v=20261223f"></script>
-<script src="js/alias_identidad.js?v=20261223f"></script>
-<script src="js/globals.js?v=20261223f"></script>
-<script src="js/exportar.js?v=20261223f"></script>
-<script src="js/data.js?v=20261223f"></script>
-<script src="js/map.js?v=20261223f"></script>
-<script src="js/charts.js?v=20261223f"></script>
-<script src="js/ui.js?v=20261223f"></script>
-<script src="js/resumen.js?v=20261223f"></script>
-<script src="js/arraigo.js?v=20261223f"></script>
-<script src="js/puestos.js?v=20261223f"></script>
-<script src="js/estado_url.js?v=20261223f"></script>
-<script src="js/metodologia.js?v=20261223f"></script>
-<script src="js/vistas_por_defecto.js?v=20261223f"></script>
+<script src="js/colores_partido.js?v=20261223g"></script>
+<script src="js/candidatos_partido.js?v=20261223g"></script>
+<script src="js/alias_identidad.js?v=20261223g"></script>
+<script src="js/globals.js?v=20261223g"></script>
+<script src="js/exportar.js?v=20261223g"></script>
+<script src="js/data.js?v=20261223g"></script>
+<script src="js/map.js?v=20261223g"></script>
+<script src="js/charts.js?v=20261223g"></script>
+<script src="js/ui.js?v=20261223g"></script>
+<script src="js/resumen.js?v=20261223g"></script>
+<script src="js/arraigo.js?v=20261223g"></script>
+<script src="js/puestos.js?v=20261223g"></script>
+<script src="js/estado_url.js?v=20261223g"></script>
+<script src="js/metodologia.js?v=20261223g"></script>
+<script src="js/vistas_por_defecto.js?v=20261223g"></script>
 
 <!-- View switching: script independiente, no depende del handler async de ui.js -->
 <script>
