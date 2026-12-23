@@ -18,7 +18,7 @@ Resultados oficiales de la **Registraduría Nacional del Estado Civil** para los
 
 ### Fuentes de los crudos
 
-`data/raw/MANIFEST.csv` lista cada archivo con su formato, nivel, número de filas, huella SHA-256 y la fuente identificada. Los crudos vienen en tres formatos:
+Los crudos no viven en el repositorio sino en el Release [`crudos-v1`](https://github.com/santiagohernandezrincon/observatorio-electoral-boyaca/releases/tag/crudos-v1) (zip de 28 MB); `python scripts/descargar_crudos.py` los baja a `data/raw/` y verifica sus huellas. `data/raw/MANIFEST.csv` lista cada archivo con su formato, nivel, número de filas, huella SHA-256 y la fuente identificada. Los crudos vienen en tres formatos:
 
 | Años | Formato | Nivel | Fuente | Estado |
 |---|---|---|---|---|
@@ -48,7 +48,7 @@ y abrir `http://localhost:8000` en el navegador.
 | Carpeta | Contenido |
 |---|---|
 | `data/` | CSV procesados (`votos_partido_municipio_*.csv`, `votos_candidato_municipio_*.csv`) listos para consumir en el front-end |
-| `data/raw/` | Datos crudos antes de procesar, con `MANIFEST.csv` (fuente y huella de cada archivo) |
+| `data/raw/` | Solo `MANIFEST.csv` (fuente y huella de cada crudo); los crudos se bajan del Release con `scripts/descargar_crudos.py` |
 | `data/puestos/` | Puestos de la DIVIPOLE 2026 y resultados por puesto de cada elección con datos por mesa |
 | `geojson/` | Geometría de municipios y provincias de Boyacá |
 | `js/` | Lógica del front-end (carga de datos, mapas Leaflet, gráficos, UI) |

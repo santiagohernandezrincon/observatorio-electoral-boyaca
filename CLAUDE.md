@@ -33,7 +33,7 @@ Todo el proyecto (código, comentarios, commits, interfaz) está en español.
 | `js/colores_partido.js`, `js/candidatos_partido.js`, `js/alias_identidad.js` | Tablas mantenidas **a mano**: colores y alias de partidos, avales por candidato, fusión de nombres |
 | `data/votos_*_municipio_*.csv` | Resultados por municipio que consume el sitio (`;`, UTF-8) |
 | `data/puestos/` | DIVIPOLE extraídas y resultados por puesto (JSON), generados por scripts |
-| `data/raw/` | Crudos y `MANIFEST.csv` (fuente, filas y SHA-256 de cada uno) |
+| `data/raw/` | `MANIFEST.csv` (fuente, filas y SHA-256 de cada crudo). Los crudos están en el Release `crudos-v1`, no en git: `python scripts/descargar_crudos.py` |
 | `scripts/` | Pipeline en Python (ver abajo) |
 | `docs/PENDIENTES.md` | Bitácora de decisiones y pendientes; léela antes de tocar datos |
 

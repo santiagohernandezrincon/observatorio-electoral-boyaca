@@ -4,15 +4,13 @@ Notas de continuidad entre sesiones. Cada entrada indica qué falta,
 por qué no se hizo en el momento en que se encontró, y qué se necesita
 para retomarla.
 
-## Prioridades actuales (actualizado 2026-12-22)
+## Prioridades actuales (actualizado 2026-12-23)
 
-1. **Release `crudos-v1`.** Crear en GitHub (Releases → Draft a new release,
-   etiqueta `crudos-v1`) y adjuntar `crudos-boyaca-v1.zip` (28 MB, los 35
-   crudos verificados contra `data/raw/MANIFEST.csv`). Después: correr
-   `python scripts/descargar_crudos.py`, confirmar 35/35, y solo entonces
-   sacar `data/raw/*.csv` del repo (dejar `MANIFEST.csv`) y agregarlos a
-   `.gitignore`. Desde la sesión en la nube no se pudo: GitHub no permite
-   crear Releases en ese tipo de sesión.
+1. ~~**Release `crudos-v1`.**~~ Hecho el 2026-12-23: el autor lo creó con
+   `crudos-boyaca-v1.zip`; `descargar_crudos.py` bajó y verificó 35/35. Los
+   crudos salieron del repo (`data/raw/*.csv` en `.gitignore`, se conserva
+   `MANIFEST.csv`). Quien clone el repo y necesite los crudos corre
+   `python scripts/descargar_crudos.py`.
 2. **Confirmar la fuente de 2019–2023.** Bajar un CSV mesa a mesa del visor
    histórico del Observatorio (p. ej. Alcaldía 2023) y comparar su huella con
    `MANIFEST.csv`. La fuente CEDAE (2010–2018) ya está confirmada con

@@ -1,3 +1,8 @@
+# Crudos: viven en el Release crudos-v1 (scripts/descargar_crudos.py los baja
+# y verifica contra MANIFEST.csv, que sí se versiona)
+data/raw/*.csv
+!data/raw/MANIFEST.csv
+
 # Archivos raw grandes (>100MB, no permitidos por GitHub)
 data/raw/MMV_NACIONAL_PRESIDENTE_2022_1v.csv
 data/raw/MMV_NACIONAL_PRESIDENTE_2022_2v.csv
