@@ -3886,8 +3886,6 @@ html, body {
   .comparar-modo-mapa { overflow-x: auto; flex-wrap: nowrap; scrollbar-width: none; }
   .comparar-modo-mapa .pill { flex-shrink: 0; }
 }
-/* Trayectoria tiene sus controles en la página: no hay panel que abrir */
-body[data-vista="trayectoria"] .obs-mobile-abrir { display: none !important; }
 
 /* Actor: continuidad entre apariciones */
 .actor-continuidad__fila { padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.07); }
@@ -3896,3 +3894,48 @@ body[data-vista="trayectoria"] .obs-mobile-abrir { display: none !important; }
 .actor-continuidad__datos b { color: #fff; }
 .actor-continuidad__partido { flex-basis: 100%; color: var(--gold); }
 .actor-continuidad__nota { margin: 6px 0 12px; font-size: 0.68rem; line-height: 1.4; color: rgba(255,255,255,0.45); }
+
+/* =================================================================
+   TRAYECTORIA — mismo patrón que Actor y Series (panel oscuro + área)
+   ================================================================= */
+#obs-vista-trayectoria .trajectory-controls {
+  display: flex; flex-direction: column; gap: 0.45rem;
+  background: transparent; border: 0; padding: 0; margin: 0.9rem 0 0.6rem;
+}
+#obs-vista-trayectoria .tray-label {
+  font-size: 0.66rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+  color: rgba(255,255,255,0.5); margin-top: 0.35rem;
+}
+#obs-vista-trayectoria .obs-ctrl-select {
+  width: 100%; background: rgba(255,255,255,0.06); color: #fff;
+  border: 1px solid rgba(255,255,255,0.14); padding: 0.5rem 0.6rem;
+}
+#obs-vista-trayectoria .obs-ctrl-select option { color: #0f172a; }
+#obs-vista-trayectoria .tray-checks { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; margin: 0.5rem 0; }
+#obs-vista-trayectoria .obs-ctrl-label { color: rgba(255,255,255,0.8); font-size: 0.8rem; }
+#obs-vista-trayectoria .obs-btn--primary { background: var(--gold); color: var(--navy); border: 0; margin-top: 0.3rem; }
+#obs-vista-trayectoria .tray-nota { font-size: 0.7rem; line-height: 1.45; color: rgba(255,255,255,0.45); margin: 0.5rem 0 0; }
+.tray-main { display: flex; align-items: center; justify-content: center; padding: 1.5rem; }
+#obs-vista-trayectoria .trajectory-municipio-container {
+  width: 100%; max-width: 980px; height: min(520px, 72vh);
+  background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08);
+  border-radius: var(--radius-md); padding: 0.75rem;
+}
+@media (max-width: 660px) {
+  .tray-main { padding: 0.75rem; }
+  #obs-vista-trayectoria .trajectory-municipio-container { height: 62vh; }
+}
+.tray-main { background: var(--navy); }
+#obs-vista-trayectoria .trajectory-controls, #obs-vista-trayectoria .tray-label { text-align: left; align-items: stretch; }
+#obs-vista-trayectoria .tray-checks { justify-content: flex-start; }
+@media (max-width: 660px) {
+  body.obs-mobile-panel-open .actor-panel,
+  body.obs-mobile-panel-open .obs-panel { width: 92vw; max-width: 420px; }
+}
+/* Arraigo en celular: la categoría se lee por el color (leyenda arriba) */
+@media (max-width: 660px) {
+  .arr-fila small { display: none; }
+}
+.arr-solo-movil { display: none; }
+.arr-tabla__cab b { font-weight: inherit; }
+@media (max-width: 660px) { .arr-solo-ancho { display: none; } .arr-solo-movil { display: inline; } }

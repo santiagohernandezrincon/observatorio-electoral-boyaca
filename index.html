@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="style.css?v=20261223g" />
+  <link rel="stylesheet" href="style.css?v=20261223h" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
@@ -330,34 +330,46 @@
 
     <!-- ─── VISTA 2: TRAYECTORIA ─── -->
     <div class="obs-vista" id="obs-vista-trayectoria">
-      <div class="obs-vista-inner">
-        <div class="obs-vista__header">
-          <h2>TRAYECTORIA ELECTORAL</h2>
-          <p>Evolución histórica de un partido en un territorio · Boyacá 2010–2026</p>
-        </div>
-        <div class="trajectory-controls">
-          <select id="tray-cargo" class="obs-ctrl-select">
-            <option value="">Seleccione cargo</option>
-          </select>
-          <select id="municipio-selector-trayectoria" class="obs-ctrl-select">
-            <option value="">Seleccione municipio</option>
-          </select>
-          <select id="tray-partido" class="obs-ctrl-select">
-            <option value="">Seleccione partido</option>
-          </select>
-          <label class="obs-ctrl-label">
-            <input type="checkbox" id="tray-show-votos" checked> Votos
-          </label>
-          <label class="obs-ctrl-label">
-            <input type="checkbox" id="tray-show-pct" checked> %
-          </label>
-          <button id="btn-actualizar-trayectoria" class="obs-btn obs-btn--primary">
-            <i class="fas fa-play"></i> Ver trayectoria
+      <div class="actor-layout">
+        <aside class="actor-panel">
+          <button class="actor-panel__toggle" title="Colapsar/expandir">
+            <i class="fas fa-chevron-left"></i>
           </button>
-        </div>
-        <div class="trajectory-municipio-container">
-          <canvas id="trajectory-municipio-chart"></canvas>
-        </div>
+          <div class="actor-panel__content">
+            <div class="actor-panel__header">
+              <div class="actor-panel__title">TRAYECTORIA ELECTORAL</div>
+              <div class="actor-panel__sub">Evolución de un partido en un municipio, frente a su porcentaje en todo Boyacá · 2010–2026</div>
+            </div>
+            <div class="trajectory-controls">
+              <label class="tray-label" for="tray-cargo">Cargo</label>
+              <select id="tray-cargo" class="obs-ctrl-select">
+                <option value="">Seleccione cargo</option>
+              </select>
+              <label class="tray-label" for="municipio-selector-trayectoria">Municipio</label>
+              <select id="municipio-selector-trayectoria" class="obs-ctrl-select">
+                <option value="">Seleccione municipio</option>
+              </select>
+              <label class="tray-label" for="tray-partido">Partido</label>
+              <select id="tray-partido" class="obs-ctrl-select">
+                <option value="">Seleccione partido</option>
+              </select>
+              <div class="tray-checks">
+                <label class="obs-ctrl-label"><input type="checkbox" id="tray-show-votos" checked> Votos</label>
+                <label class="obs-ctrl-label"><input type="checkbox" id="tray-show-pct" checked> %</label>
+                <label class="obs-ctrl-label"><input type="checkbox" id="tray-show-depto" checked> % en Boyacá</label>
+              </div>
+              <button id="btn-actualizar-trayectoria" class="obs-btn obs-btn--primary">
+                <i class="fas fa-play"></i> Ver trayectoria
+              </button>
+            </div>
+            <p class="tray-nota">Una elección en la que el partido no se presentó en Boyacá aparece como hueco, no como cero.</p>
+          </div>
+        </aside>
+        <main class="actor-main tray-main">
+          <div class="trajectory-municipio-container">
+            <canvas id="trajectory-municipio-chart"></canvas>
+          </div>
+        </main>
       </div>
     </div>
 
@@ -857,21 +869,21 @@
 
 <!-- ?v=… evita que el navegador mezcle HTML nuevo con JS/CSS viejo tras publicar
      (GitHub Pages los guarda 10 min). Al cambiar js/ o style.css, súbelo. -->
-<script src="js/colores_partido.js?v=20261223g"></script>
-<script src="js/candidatos_partido.js?v=20261223g"></script>
-<script src="js/alias_identidad.js?v=20261223g"></script>
-<script src="js/globals.js?v=20261223g"></script>
-<script src="js/exportar.js?v=20261223g"></script>
-<script src="js/data.js?v=20261223g"></script>
-<script src="js/map.js?v=20261223g"></script>
-<script src="js/charts.js?v=20261223g"></script>
-<script src="js/ui.js?v=20261223g"></script>
-<script src="js/resumen.js?v=20261223g"></script>
-<script src="js/arraigo.js?v=20261223g"></script>
-<script src="js/puestos.js?v=20261223g"></script>
-<script src="js/estado_url.js?v=20261223g"></script>
-<script src="js/metodologia.js?v=20261223g"></script>
-<script src="js/vistas_por_defecto.js?v=20261223g"></script>
+<script src="js/colores_partido.js?v=20261223h"></script>
+<script src="js/candidatos_partido.js?v=20261223h"></script>
+<script src="js/alias_identidad.js?v=20261223h"></script>
+<script src="js/globals.js?v=20261223h"></script>
+<script src="js/exportar.js?v=20261223h"></script>
+<script src="js/data.js?v=20261223h"></script>
+<script src="js/map.js?v=20261223h"></script>
+<script src="js/charts.js?v=20261223h"></script>
+<script src="js/ui.js?v=20261223h"></script>
+<script src="js/resumen.js?v=20261223h"></script>
+<script src="js/arraigo.js?v=20261223h"></script>
+<script src="js/puestos.js?v=20261223h"></script>
+<script src="js/estado_url.js?v=20261223h"></script>
+<script src="js/metodologia.js?v=20261223h"></script>
+<script src="js/vistas_por_defecto.js?v=20261223h"></script>
 
 <!-- View switching: script independiente, no depende del handler async de ui.js -->
 <script>

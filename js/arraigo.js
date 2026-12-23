@@ -396,7 +396,7 @@ function arrRenderTabla() {
     });
     const conLista = !ARR_UNINOMINAL.has(a.cargo);
     const cab = arrEl('arr-tabla-cab');
-    cab.innerHTML = `<span data-orden="mun">Municipio</span><span data-orden="categoria">Categoría</span>
+    cab.innerHTML = `<span data-orden="mun">Municipio</span><span data-orden="categoria"><b class="arr-solo-ancho">Categoría</b><b class="arr-solo-movil">Cat.</b></span>
         <span data-orden="promedio" title="Porcentaje promedio en las elecciones con dato">% medio</span>
         <span data-orden="constancia" title="Elecciones en que su porcentaje superó el de todo Boyacá">Encima</span>
         <span data-orden="tendencia" title="Puntos que gana o pierde por elección, en promedio">Cambio</span>
@@ -411,7 +411,7 @@ function arrRenderTabla() {
     arrEl('arr-tabla').innerHTML = filas.map(f => `
       <button class="arr-fila" data-mun="${f.mun}" style="grid-template-columns:${arrColumnas(conLista, !!b)}">
         <span class="arr-fila__mun">${nombreMun(f.mun)}</span>
-        <span>${chip(f.cat, a.partido)}<small>${ARR_CATEGORIAS[f.cat].nombre}</small>${f.dir ? `<em class="arr-dir arr-dir--${f.dir}" title="${f.dir === 'sube' ? 'Sube' : 'Cae'} 10 puntos o más por ciclo">${f.dir === 'sube' ? '▲' : '▼'}</em>` : ''}</span>
+        <span>${chip(f.cat, a.partido)}<small>${ARR_CATEGORIAS[f.cat].nombre}</small>${f.dir ? `<em class="arr-dir arr-dir--${f.dir}" title="${f.dir === 'sube' ? 'Sube' : 'Cae'} 10 puntos o más por elección">${f.dir === 'sube' ? '▲' : '▼'}</em>` : ''}</span>
         <span>${f.n ? fmtPct(f.promedio * 100) : '–'}</span>
         <span>${f.n ? `${Math.round(f.constancia * f.n)}/${f.n}` : '–'}</span>
         <span>${f.tendencia == null ? '–' : (f.tendencia >= 0 ? '+' : '−') + fmtNum(Math.abs(f.tendencia), 1)}</span>
@@ -422,7 +422,8 @@ function arrRenderTabla() {
 }
 
 function arrColumnas(conLista, conComp) {
-    return ['1.5fr', '1.5fr', '0.8fr', '0.6fr', '0.6fr'].concat(conLista ? ['0.6fr'] : []).concat(conComp ? ['0.5fr'] : []).join(' ');
+    // Columnas de texto flexibles; numéricas con ancho fijo para que sus encabezados no se corten
+    return ['minmax(0,1.4fr)', 'minmax(0,1.2fr)', '48px', '46px', '46px'].concat(conLista ? ['40px'] : []).concat(conComp ? ['34px'] : []).join(' ');
 }
 
 // Mini gráfico: % en el municipio contra % departamental, por ciclo

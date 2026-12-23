@@ -132,7 +132,11 @@ const NORMALIZAR_PARTIDO = {
   'PACTO HISTORICO': 'Pacto Histórico',
   'Pacto Historico': 'Pacto Histórico',
   'PACTO HISTÓRICO COLOMBIA PUEDE': 'Pacto Histórico',
-  'EN MARCHA': 'Pacto Histórico',
+  // En Marcha (Juan Fernando Cristo) cambió de coalición entre elecciones: Centro Esperanza en
+  // 2022, coalición de Amaya (Boyacá Grande) en 2023. Se trata como partido propio, no como Pacto.
+  'EN MARCHA': 'En Marcha',
+  'AGRUPACIÓN POLÍTICA EN MARCHA': 'En Marcha',
+  'AGRUPACION POLITICA EN MARCHA': 'En Marcha',
 
   // POLO DEMOCRÁTICO
   'POLO DEMOCRATICO ALTERNATIVO': 'Polo Democrático Alternativo',
@@ -300,11 +304,8 @@ const NORMALIZAR_PARTIDO = {
   // la version Title Case que usa COLORES_PARTIDO) ─────────────────────
   'NUEVA FUERZA DEMOCRÁTICA': 'Nueva Fuerza Democrática',
 
-  // ── EN MARCHA (Puerto Boyacá, movimiento local propio -- alias directo
-  // en vez de palabrasClave a propósito: ya existe 'EN MARCHA' -> Pacto
-  // Histórico arriba para una coalición nacional distinta; un bucket de
-  // palabrasClave llamado "En Marcha" habría colisionado con esa entrada
-  // porque el fallback compara en mayúsculas) ──────────────────────────
+  // ── EN MARCHA (coaliciones locales de 2023 que el autor asignó a En Marcha;
+  // alias directo en vez de palabrasClave) ──────────────────────────────
   'PUERTO BOYACÁ ES DE TODOS': 'En Marcha',
 
   // CANDIDATOS MENORES 2022
@@ -447,7 +448,7 @@ const NORMALIZAR_PARTIDO = {
   // ── Nuevo Liberalismo ──
   'PARTIDO NUEVO LIBERALISMO': 'Nuevo Liberalismo',
   'Partido Nuevo Liberalismo': 'Nuevo Liberalismo',
-  'CR-NUEVO LIBERALISMO': 'Nuevo Liberalismo',
+  // 'CR-NUEVO LIBERALISMO' → Cambio Radical (ver arriba): aval de CR en coalición con Nuevo Liberalismo (Boyacá 7 Días, 30-01-2026)
 
   // ── Opción Ciudadana / PIN ──
   'PARTIDO OPCION CIUDADANA': 'Opción Ciudadana',
@@ -466,7 +467,7 @@ const NORMALIZAR_PARTIDO = {
   'PACTO HISTORICO COLOMBIA PUEDE': 'Pacto Histórico',
   'COLOMBIA HUMANA - UNION PATRIOTICA': 'Pacto Histórico',
   'MOVIMIENTO POLÍTICO COLOMBIA HUMANA': 'Pacto Histórico',
-  'AGRUPACIÓN POLÍTICA EN MARCHA': 'Pacto Histórico',
+  // 'AGRUPACIÓN POLÍTICA EN MARCHA': ver arriba (En Marcha, partido propio)
   'COALICIÓN PACTO HISTÓRICO': 'Pacto Histórico',
 
   // ── Partido de la U ──

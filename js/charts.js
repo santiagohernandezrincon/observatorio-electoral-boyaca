@@ -104,8 +104,8 @@ async function actualizarTrayectoriaPartido() {
         mostrarError('Seleccione municipio, cargo y partido para continuar.');
         return;
     }
-    if (!showVotos && !showPct) {
-        mostrarError('Active al menos un eje: Votos o %.');
+    if (!showVotos && !showPct && !document.getElementById('tray-show-depto')?.checked) {
+        mostrarError('Active al menos una serie: Votos, % o % en Boyacá.');
         return;
     }
     limpiarError();
@@ -125,11 +125,24 @@ async function actualizarTrayectoriaPartido() {
     const resultados = await Promise.all(anios.map(a => cargarPartidosPorAnioCorp(a, cargo)));
 
     const munNorm = normalizarNombre(municipio);
+    const showDepto = document.getElementById('tray-show-depto')?.checked;
+    // Un año en que el partido no compitió en Boyacá es un hueco (null), no
+    // un cero; si compitió pero no tuvo votos en este municipio, sí es cero.
     const serie = anios.map((anio, i) => {
-        const fila = resultados[i].find(r =>
-            normalizarNombre(r['MUNNOMBRE']) === munNorm && r['PARNOMBRE'] === partido
-        );
-        return { anio, votos: fila ? fila['VOTOS'] : 0, pct: fila ? fila['PORCENTAJE'] : 0 };
+        const filas = resultados[i];
+        const delPartido = filas.filter(r => r['PARNOMBRE'] === partido);
+        const compitio = delPartido.some(r => r['VOTOS'] > 0);
+        const fila = delPartido.find(r => normalizarNombre(r['MUNNOMBRE']) === munNorm);
+        const totDepto = new Map();
+        filas.forEach(r => totDepto.set(normalizarNombre(r['MUNNOMBRE']), r['TOTAL_VOTOS']));
+        const total = [...totDepto.values()].reduce((s, v) => s + (v || 0), 0);
+        const votosDepto = delPartido.reduce((s, r) => s + r['VOTOS'], 0);
+        return {
+            anio,
+            votos: compitio ? (fila ? fila['VOTOS'] : 0) : null,
+            pct: compitio ? (fila ? fila['PORCENTAJE'] : 0) : null,
+            pctDepto: compitio && total ? votosDepto / total * 100 : null
+        };
     });
 
     const ctx = document.getElementById('trajectory-municipio-chart').getContext('2d');
@@ -154,8 +167,8 @@ async function actualizarTrayectoriaPartido() {
     }
     if (showPct) {
         datasets.push({
-            label: '% de votos a listas',
-            data: serie.map(s => parseFloat(s.pct.toFixed(2))),
+            label: '% en el municipio',
+            data: serie.map(s => s.pct == null ? null : parseFloat(s.pct.toFixed(2))),
             yAxisID: 'y-pct',
             borderColor: color,
             backgroundColor: color + '22',
@@ -168,25 +181,43 @@ async function actualizarTrayectoriaPartido() {
         });
     }
 
+    if (showDepto) {
+        datasets.push({
+            label: '% en Boyacá',
+            data: serie.map(s => s.pctDepto == null ? null : parseFloat(s.pctDepto.toFixed(2))),
+            yAxisID: 'y-pct',
+            borderColor: 'rgba(255,255,255,0.55)',
+            backgroundColor: 'rgba(255,255,255,0.1)',
+            borderDash: [2, 3],
+            borderWidth: 1.5,
+            tension: 0.3,
+            pointRadius: 3,
+            pointHoverRadius: 5
+        });
+    }
+    const usaPct = showPct || showDepto;
+    const maxPct = Math.max(0, ...serie.flatMap(s => [showPct ? s.pct : null, showDepto ? s.pctDepto : null]).filter(v => v != null));
+    const TXT = 'rgba(255,255,255,0.65)', GRID = 'rgba(255,255,255,0.08)';
     const scales = {
-        x: { title: { display: true, text: 'Año electoral' } }
+        x: { title: { display: true, text: 'Año electoral', color: TXT }, ticks: { color: TXT }, grid: { color: GRID } }
     };
     if (showVotos) {
         scales['y-votos'] = {
             type: 'linear', position: 'left', beginAtZero: true,
-            title: { display: true, text: 'Votos' },
-            ticks: { callback: v => v.toLocaleString('es-CO') }
+            title: { display: true, text: 'Votos', color: TXT },
+            ticks: { callback: v => v.toLocaleString('es-CO'), color: TXT },
+            grid: { color: GRID }
         };
     }
-    if (showPct) {
+    if (usaPct) {
         scales['y-pct'] = {
             type: 'linear',
             position: showVotos ? 'right' : 'left',
             beginAtZero: true,
-            max: 100,
-            title: { display: true, text: '% de votos a listas' },
-            ticks: { callback: v => fmtNum(v, Number.isInteger(v) ? 0 : 1) + '%' },
-            grid: { drawOnChartArea: !showVotos }
+            max: Math.min(100, Math.max(10, Math.ceil(maxPct * 1.15 / 5) * 5)),
+            title: { display: true, text: '% de votos a candidatos y listas', color: TXT },
+            ticks: { callback: v => fmtNum(v, Number.isInteger(v) ? 0 : 1) + '%', color: TXT },
+            grid: { drawOnChartArea: !showVotos, color: GRID }
         };
     }
 
@@ -197,16 +228,21 @@ async function actualizarTrayectoriaPartido() {
             responsive: true,
             maintainAspectRatio: false,
             interaction: { mode: 'index', intersect: false },
+            spanGaps: false,
             plugins: {
                 title: {
                     display: true,
+                    color: '#fff',
+                    font: { size: 14, weight: '600' },
                     text: `${partido} · ${LABELS_CORPORACION[cargo] || cargo} · ${municipio}`
                 },
+                legend: { labels: { color: TXT } },
                 tooltip: {
                     callbacks: {
-                        label: ctx => ctx.dataset.yAxisID === 'y-votos'
+                        label: ctx => ctx.raw == null ? `${ctx.dataset.label}: no se presentó`
+                            : ctx.dataset.yAxisID === 'y-votos'
                             ? `Votos: ${ctx.raw.toLocaleString('es-CO')}`
-                            : `%: ${fmtPct(ctx.raw)}`
+                            : `${ctx.dataset.label}: ${fmtPct(ctx.raw)}`
                     }
                 }
             },

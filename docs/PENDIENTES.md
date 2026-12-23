@@ -4,46 +4,43 @@ Notas de continuidad entre sesiones. Cada entrada indica qué falta,
 por qué no se hizo en el momento en que se encontró, y qué se necesita
 para retomarla.
 
-## Prioridades actuales (actualizado 2026-12-23)
+## Prioridades actuales (actualizado 2026-12-23, cierre)
 
-0. **Revisar la auditoría de partidos 2010–2018** (sección más abajo): coaliciones sin resolver y etiqueta de Fajardo 2018.
+**Requieren al autor (no se pueden resolver desde la sesión):**
 
-1. ~~**Release `crudos-v1`.**~~ Hecho el 2026-12-23: el autor lo creó con
-   `crudos-boyaca-v1.zip`; `descargar_crudos.py` bajó y verificó 35/35. Los
-   crudos salieron del repo (`data/raw/*.csv` en `.gitignore`, se conserva
-   `MANIFEST.csv`). Quien clone el repo y necesite los crudos corre
-   `python scripts/descargar_crudos.py`.
-2. **Confirmar la fuente de 2019–2023.** Bajar un CSV mesa a mesa del visor
+1. **Censo por puesto 2022 y 2023** (participación por puesto en esas
+   elecciones). Existen: DIVIPOLE Territoriales 2023 con georreferenciación en
+   [datos.gov.co](https://www.datos.gov.co/Participaci-n-ciudadana/Divipole-Elecciones-Territoritoriales-2023-con-geo/mv2e-prx5)
+   y la DIVIPOLE de Congreso 13-03-2022 (PDF de la Registraduría; solo se halló
+   copia en un espejo no oficial). La red de la sesión no permite
+   registraduria.gov.co ni datos.gov.co: el autor debe adjuntarlos o permitir
+   esos dominios.
+2. **Confirmar la fuente de 2019–2023**: bajar un CSV mesa a mesa del visor
    histórico del Observatorio (p. ej. Alcaldía 2023) y comparar su huella con
-   `MANIFEST.csv`. La fuente CEDAE (2010–2018) ya está confirmada con
-   Concejo 2011. El paquete de 2014 del Observatorio es un instalador de
-   Windows, no CSV.
-3. ~~**Crudos que solo están en el computador del autor.**~~ Integrados el
-   2026-12-23: Presidencia 2022 (1.ª y 2.ª), JAL 2019 y 2023 y consultas 2026
-   ya tienen datos por puesto (conciliación con los CSV municipales: diferencia
-   0 en las cinco). Modo Cambio por puesto: Presidencia 2026 vs 2022 y JAL 2023
-   vs 2019. Falta que el autor cree el Release `crudos-v2` con
-   `crudos-boyaca-v2.zip` (472 KB, los 5 archivos); `descargar_crudos.py` ya
-   lo busca.
-4. ~~Resuelto 2026-12-23: interruptor "Incluir listas cerradas", encendido por defecto.~~ **Antes:** en "Ganador (candidato)", ¿la lista cerrada debe
-   competir contra los votos personales de cada candidato (hoy sí)?
-5. **Listas cerradas en circunscripciones especiales:** la regla "sin votos
-   a candidato en Boyacá" es ambigua para listas afro e indígenas con
-   poquísimos votos (p. ej. Partido Indígena Colombiano aparece con filas de
-   ambos tipos). Impacto mínimo en totales.
-6. **Censo por puesto 2022 y 2023:** no se encontró DIVIPOLE pública; la vía
-   sería un derecho de petición a la Registraduría.
-7. **Trayectoria** conserva un estilo claro distinto al resto de vistas.
-8. **Arraigo — siguientes pasos (decididos por el autor, 2026-12-22):**
-   arraigo por **candidato** (después de partido; si el candidato es nuevo,
-   se lee primero el de su partido); comparación con otras trayectorias más
-   allá del mismo cargo; bajar a nivel de puesto donde haya dos o más ciclos.
-   Grupos políticos (casas) quedan fuera: no están en los datos.
-9. ~~**Móvil.**~~ Mejorado 2026-12-23: botón fijo "Filtros y datos" que abre el
-   panel de la vista activa (antes solo el ☰, poco visible), panel por encima
-   de los controles del mapa, barra superior sin el nombre de la elección y
-   con las vistas desplazables, sin desborde horizontal en Comparar. Pendiente:
-   tablas anchas de Arraigo se cortan en columnas a 300 px.
+   `MANIFEST.csv`.
+
+**Límites aceptados (documentados, sin acción):**
+
+3. **Alcaldías 2019 y 2023 con nombre propio de coalición**: la tabla de avales
+   (`candidatos_partido.js`, generada de plantillas del autor) asigna partido a
+   141 de 154 ganadores; la fuente de esas plantillas no está documentada y no
+   hay una fuente pública accesible con los coavales a escala. Se mantienen.
+4. **Listas cerradas en circunscripciones especiales**: la regla puede
+   clasificar como cerradas listas afro e indígenas que son abiertas a nivel
+   nacional; ninguna gana en ningún municipio y la mayor suma 2.288 votos
+   (Cámara 2026). Sin efecto en resultados.
+5. **Arraigo a nivel de puesto**: solo hay dos elecciones por cargo con datos
+   por puesto (2019–2023 locales, 2022–2026 Congreso), así que la constancia
+   sería una señal débil. No se construye.
+
+**Hechos el 2026-12-23** (detalle en las secciones de abajo y en git): Releases
+`crudos-v1` y `crudos-v2` (40/40 verificados); crudos locales integrados por
+puesto; interruptor de listas cerradas; auditoría de partidos 2010–2018;
+coaliciones verificadas; Arraigo con "todas menos una"; continuidad del voto
+personal en Actor (cubre el "arraigo por candidato"); lenguaje sin jerga; móvil;
+Trayectoria con el estilo del resto del sitio, huecos en elecciones sin el
+partido y línea de referencia "% en Boyacá"; En Marcha como partido propio;
+regla duplicada de "CR-Nuevo Liberalismo" resuelta (Cambio Radical).
 
 ## Coaliciones y continuidad: verificación — 2026-12-23
 
@@ -52,7 +49,7 @@ pero cada decisión debe estar verificada. Lo revisado:
 
 | Elección | Candidato | En el tarjetón | Verificado | Se cuenta con |
 |---|---|---|---|---|
-| Gob. 2011 | Granados | Coalición Gobernación de Boyacá | Cambio Radical, Liberal, La U y sector conservador de Pedraza; él venía de la lista de CR a Cámara 2006 ([La Silla Vacía](https://www.lasillavacia.com/?p=31400)). **Aval principal no confirmado** | La U (decisión anterior, **sin fuente**; pendiente) |
+| Gob. 2011 | Granados | Coalición Gobernación de Boyacá | Coalición del Partido Liberal y La U ([CEDAE](https://cmscedae.registraduria.gov.co/uploads/Participacion_electoral_de_Boyaca_en_elecciones_locales_regionales_y_nacionales_1998_2014_bceeade515.pdf), [El Colombiano](https://www.elcolombiano.com/historico/juan_carlos_granados_es_el_nuevo_gobernador_de_boyaca-MYEC_156219)); La Silla Vacía suma a Cambio Radical, de cuya lista venía ([La Silla Vacía](https://www.lasillavacia.com/?p=31400)). Ninguna fuente dice cuál fue el aval principal | La U (decisión del autor) |
 | Gob. 2019 | Barragán | Gran Alianza por Boyacá | Verde y Liberal ([Boyacá 7 Días](https://boyaca7dias.com.co/2019/08/01/8-207-candidatos-inscritos-en-boyaca-especial-de-politica/)) | Alianza Verde |
 | Gob. 2019 | Sánchez Garavito | Juntos #EsMomento | Candidato del Conservador ([Boyacá 7 Días, abril](https://boyaca7dias.com.co/2019/04/17/jonatan-sanchez-con-la-bandera-azul-es-el-candidato-del-partido-conservador-para-la-gobernacion-de-boyaca/)); coaval ASI, CR y CD; 115.000 firmas ([El Tiempo](https://www.eltiempo.com/politica/partidos-politicos/asi-va-la-campana-y-candidatos-por-la-gobernacion-de-boyaca-379732)) | **Partido Conservador** (antes Centro Democrático, corregido) |
 | Gob. 2023 | Amaya | Boyacá Grande | Verde, En Marcha, Verde Oxígeno, Dignidad y Compromiso y Colombia Renaciente ([Consejo de Estado](https://www.consejodeestado.gov.co/news/2024/12.2-Dic-2024.php)) | Alianza Verde |
@@ -66,10 +63,10 @@ pero cada decisión debe estar verificada. Lo revisado:
 
 | Cámara 2022 | Castiblanco y lista | Coalición Partidos de la U - MIRA - Colombia Justa Libres - ASI | La U encabeza el nombre; Castiblanco, su candidato más votado, fue de La U en 2014, 2018 y 2026 (evidencia interna, sin fuente externa) | **Partido de la U** (antes MIRA, por la regla de "primer segmento reconocido", que no entendía el plural) |
 
+| Cámara 2026 | Rojas Barrera y lista | CR-Nuevo Liberalismo | "Cuenta con el aval del Partido Cambio Radical en coalición con el Nuevo Liberalismo" ([Boyacá 7 Días](https://boyaca7dias.com.co/2026/01/30/fabian-rojas-ofrece-su-experiencia-administrativa-en-la-carrera-por-la-camara-de-representantes-por-boyaca/)) | Cambio Radical (había dos reglas contradictorias; ganaba Nuevo Liberalismo) |
+| 2023 (todas) | En Marcha | Agrupación Política En Marcha | Cambió de coalición entre elecciones: Centro Esperanza (2022), coalición de Amaya (2023); confirmado por el autor | **En Marcha** como partido propio (antes Pacto Histórico) |
+
 **Pendientes:**
-- Granados 2011: confirmar el aval principal (¿La U o Cambio Radical?).
-- Alias `'EN MARCHA': 'Pacto Histórico'` en colores_partido.js: En Marcha estuvo en
-  Centro Esperanza (2022) y en la coalición de Amaya (2023). Revisar.
 - Alcaldías 2019 y 2023: 139 y 199 candidaturas con nombre propio de coalición o
   firmas (55 y 66 ganadores). Fuente posible a escala: formularios E-6 de
   inscripción (coavales) o Cuentas Claras del CNE. No verificado que traigan los
