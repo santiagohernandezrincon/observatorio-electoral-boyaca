@@ -18,12 +18,14 @@ para retomarla.
    `MANIFEST.csv`. La fuente CEDAE (2010–2018) ya está confirmada con
    Concejo 2011. El paquete de 2014 del Observatorio es un instalador de
    Windows, no CSV.
-3. **Crudos que solo están en el computador del autor:** presidencial 2022
-   mesa a mesa (`MMV_NACIONAL_PRESIDENTE_2022_*.csv`, >100 MB, en
-   `.gitignore`), JAL 2023 y consultas 2026 (`data/raw_staging/`). Con ellos
-   esas elecciones tendrían datos por puesto (filtrar a Boyacá antes de
-   versionar).
-4. **Decisión del autor:** en "Ganador (candidato)", ¿la lista cerrada debe
+3. ~~**Crudos que solo están en el computador del autor.**~~ Integrados el
+   2026-12-23: Presidencia 2022 (1.ª y 2.ª), JAL 2019 y 2023 y consultas 2026
+   ya tienen datos por puesto (conciliación con los CSV municipales: diferencia
+   0 en las cinco). Modo Cambio por puesto: Presidencia 2026 vs 2022 y JAL 2023
+   vs 2019. Falta que el autor cree el Release `crudos-v2` con
+   `crudos-boyaca-v2.zip` (472 KB, los 5 archivos); `descargar_crudos.py` ya
+   lo busca.
+4. ~~Resuelto 2026-12-23: interruptor "Incluir listas cerradas", encendido por defecto.~~ **Antes:** en "Ganador (candidato)", ¿la lista cerrada debe
    competir contra los votos personales de cada candidato (hoy sí)?
 5. **Listas cerradas en circunscripciones especiales:** la regla "sin votos
    a candidato en Boyacá" es ambigua para listas afro e indígenas con

@@ -41,7 +41,7 @@ y abrir `http://localhost:8000` en el navegador.
 
 **Antes de cada commit** corre `python scripts/validar.py`: revisa nombres de municipio, que los resultados por puesto sumen lo mismo que los municipales, participación por encima del 100 %, el `?v=` y las huellas de los crudos. En [Claude Code](https://code.claude.com/docs/es/overview) corre solo antes de cada commit (`.claude/settings.json`); las reglas del proyecto para Claude están en `CLAUDE.md`.
 
-**Al publicar cambios** en `js/` o `style.css`, cambia el número `?v=` de sus etiquetas en `index.html` (hoy `?v=20261223b`). GitHub Pages guarda esos archivos 10 minutos en el navegador; sin el cambio, un visitante puede recibir el HTML nuevo con el JS viejo.
+**Al publicar cambios** en `js/` o `style.css`, cambia el número `?v=` de sus etiquetas en `index.html` (hoy `?v=20261223c`). GitHub Pages guarda esos archivos 10 minutos en el navegador; sin el cambio, un visitante puede recibir el HTML nuevo con el JS viejo.
 
 ## Estructura de carpetas
 

@@ -60,7 +60,8 @@ DIVIPOLE = OUT / 'divipole_2026_boyaca.csv'                 # ubicación base (C
 DIVIPOLE_PRESIDENCIA = OUT / 'divipole_2026_presidencia_boyaca.csv'
 
 CARGO = {'alcaldia': 'alcalde', 'gobernacion': 'gobernador', 'asamblea': 'asamblea', 'concejo': 'concejo',
-         'camara': 'camara', 'senado': 'senado', 'presidencia_1v': 'presidencia_1v', 'presidencia_2v': 'presidencia_2v'}
+         'camara': 'camara', 'senado': 'senado', 'presidencia_1v': 'presidencia_1v', 'presidencia_2v': 'presidencia_2v',
+         'jal': 'jal', 'consultas': 'consultas'}
 # Censo por puesto de cada elección: solo donde hay una DIVIPOLE de esa elección.
 # Con el censo de Congreso, la presidencial daba puestos muy por encima del
 # 100 %; con el suyo (corte 26/04/2026) cuadra con el boletín oficial.
@@ -182,7 +183,7 @@ def procesar(ruta, anio, cargo, dv, censos_por_tipo=None):
         par = validos.groupby('PARNOMBRE').VOTOS.sum().sort_values(ascending=False)
         reg['par'] = [[p, int(v)] for p, v in par.items() if v > 0]
         if not plebiscito:
-            cand = validos[~validos.apply(es_plancha, axis=1)]
+            cand = validos[~validos.apply(es_plancha, axis=1)] if len(validos) else validos
             cand = cand.groupby(['CANNOMBRE', 'PARNOMBRE']).VOTOS.sum().sort_values(ascending=False)
             reg['can'] = [[formatear_nombre({'nombres': c, 'primer_apellido': '', 'segundo_apellido': ''}), p, int(v)]
                           for (c, p), v in (cand if cargo in UNINOMINALES else cand.head(TOP_CANDIDATOS)).items() if v > 0]

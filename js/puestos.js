@@ -33,6 +33,8 @@ const ELECCION_ANTERIOR = {
     '2026_camara': ['2022', 'camara'], '2026_senado': ['2022', 'senado'],
     '2023_alcalde': ['2019', 'alcalde'], '2023_gobernador': ['2019', 'gobernador'],
     '2023_asamblea': ['2019', 'asamblea'], '2023_concejo': ['2019', 'concejo'],
+    '2023_jal': ['2019', 'jal'],
+    '2026_presidencia_1v': ['2022', 'presidencia_1v'], '2026_presidencia_2v': ['2022', 'presidencia_2v'],
 };
 // Fuerza de un partido: % de los votos a listas/candidatos en el puesto.
 const PARTIDO_CORTES = [0.05, 0.15, 0.30, 0.45];
