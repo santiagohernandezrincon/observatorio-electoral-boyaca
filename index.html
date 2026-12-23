@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="style.css?v=20261223d" />
+  <link rel="stylesheet" href="style.css?v=20261223e" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
@@ -486,7 +486,7 @@
             </div>
             <div class="actor-section-label">DETALLE</div>
             <div id="arr-detalle"></div>
-            <p class="arr-nota arr-nota--metodo"><b>Cómo se lee.</b> En cada elección se divide el porcentaje del partido en el municipio entre su porcentaje en todo Boyacá (cociente de localización): 1 es igual al departamento, 2 es el doble, 0,5 la mitad. Compararlo con Boyacá, y no mirar solo el porcentaje, separa la fuerza local del momento general del partido. <b>Arraigo estable:</b> por encima de Boyacá en al menos el 80 % de las elecciones y, en promedio, 1,2 veces su nivel. <b>Presencia baja:</b> por encima en máximo el 20 % y 0,8 veces o menos; si otro partido tuvo 30 % o más en al menos el 80 % de esas elecciones, <b>predominio de otra fuerza</b>. Mínimo dos elecciones con dato. ▲▼: gana o pierde 10 puntos o más por elección. Ver Metodología.</p>
+            <p class="arr-nota arr-nota--metodo"><b>Cómo se lee.</b> En cada elección se divide el porcentaje del partido en el municipio entre su porcentaje en todo Boyacá (cociente de localización): 1 es igual al departamento, 2 es el doble, 0,5 la mitad. Compararlo con Boyacá, y no mirar solo el porcentaje, separa la fuerza local del momento general del partido. <b>Arraigo estable:</b> por encima de Boyacá en todas las elecciones menos una (en todas, si hay solo 2 o 3) y, en promedio, 1,2 veces su nivel. <b>Presencia baja:</b> por encima en máximo una (en ninguna, si hay 2 o 3) y 0,8 veces o menos; si otro partido tuvo 30 % o más en esas mismas condiciones, <b>predominio de otra fuerza</b>. Mínimo dos elecciones con dato. ▲▼: gana o pierde 10 puntos o más por elección. Ver Metodología.</p>
           </div>
         </aside>
         <div class="actor-main">
@@ -815,7 +815,7 @@
     <h3>Arraigo territorial</h3>
     <ul>
       <li>La vista <b>Arraigo</b> compara, ciclo por ciclo, el porcentaje de un partido en cada municipio con su porcentaje en todo Boyacá (<b>cociente de localización</b>). Al ser una medida relativa, sirve igual para partidos grandes y pequeños.</li>
-      <li><b>Arraigo estable:</b> por encima de su nivel departamental en al menos el 80 % de los ciclos y, en promedio, 1,2 veces ese nivel. <b>Presencia baja:</b> por encima en máximo el 20 % de los ciclos y 0,8 o menos en promedio. Si además otro partido obtuvo 30 % o más en al menos el 80 % de esos ciclos, <b>predominio de otra fuerza</b>. El resto es <b>presencia variable</b>. Se exigen al menos dos ciclos con dato, y los municipios que suben o caen 10 puntos o más por ciclo se marcan aparte.</li>
+      <li><b>Arraigo estable:</b> por encima de su nivel departamental en todas las elecciones menos una (en todas, si solo hay 2 o 3; formalmente, al menos el 75 %) y, en promedio, 1,2 veces ese nivel. <b>Presencia baja:</b> por encima en máximo una elección (en ninguna, si hay 2 o 3; máximo el 25 %) y 0,8 o menos en promedio. Si además otro partido obtuvo 30 % o más en al menos el 75 % de esas elecciones, <b>predominio de otra fuerza</b>. La regla se expresa en elecciones y no en un porcentaje fijo para que un partido con cuatro elecciones no quede con una exigencia más dura que uno con cinco. El resto es <b>presencia variable</b>. Se exigen al menos dos ciclos con dato, y los municipios que suben o caen 10 puntos o más por ciclo se marcan aparte.</li>
       <li>Por ser relativa, la medida muestra dónde un partido conserva su ventaja aunque caiga en todo el departamento, y dónde la pierde aunque crezca. Ejemplo: el Partido Conservador en Cámara pasó de 34 % a 13 % en Boyacá entre 2010 y 2026; en Chinavita siguió por encima del departamento en todas las elecciones (de 90 % a 14 %), en Floresta no (de 87 % a 3 %). El detalle de cada municipio muestra la última elección para distinguir ambos casos.</li>
       <li>Un ciclo en el que el partido no compitió en Boyacá no cuenta como cero. En Alcaldía y Concejo, donde cada municipio tiene su propio tarjetón, tampoco cuentan los municipios en los que no presentó candidato o lista.</li>
       <li>En listas abiertas se muestra la <b>concentración del voto preferente</b>: qué parte de los votos a candidatos de la lista obtuvo el más votado, y el número efectivo de candidatos (1 / Σ p²).</li>
@@ -850,21 +850,21 @@
 
 <!-- ?v=… evita que el navegador mezcle HTML nuevo con JS/CSS viejo tras publicar
      (GitHub Pages los guarda 10 min). Al cambiar js/ o style.css, súbelo. -->
-<script src="js/colores_partido.js?v=20261223d"></script>
-<script src="js/candidatos_partido.js?v=20261223d"></script>
-<script src="js/alias_identidad.js?v=20261223d"></script>
-<script src="js/globals.js?v=20261223d"></script>
-<script src="js/exportar.js?v=20261223d"></script>
-<script src="js/data.js?v=20261223d"></script>
-<script src="js/map.js?v=20261223d"></script>
-<script src="js/charts.js?v=20261223d"></script>
-<script src="js/ui.js?v=20261223d"></script>
-<script src="js/resumen.js?v=20261223d"></script>
-<script src="js/arraigo.js?v=20261223d"></script>
-<script src="js/puestos.js?v=20261223d"></script>
-<script src="js/estado_url.js?v=20261223d"></script>
-<script src="js/metodologia.js?v=20261223d"></script>
-<script src="js/vistas_por_defecto.js?v=20261223d"></script>
+<script src="js/colores_partido.js?v=20261223e"></script>
+<script src="js/candidatos_partido.js?v=20261223e"></script>
+<script src="js/alias_identidad.js?v=20261223e"></script>
+<script src="js/globals.js?v=20261223e"></script>
+<script src="js/exportar.js?v=20261223e"></script>
+<script src="js/data.js?v=20261223e"></script>
+<script src="js/map.js?v=20261223e"></script>
+<script src="js/charts.js?v=20261223e"></script>
+<script src="js/ui.js?v=20261223e"></script>
+<script src="js/resumen.js?v=20261223e"></script>
+<script src="js/arraigo.js?v=20261223e"></script>
+<script src="js/puestos.js?v=20261223e"></script>
+<script src="js/estado_url.js?v=20261223e"></script>
+<script src="js/metodologia.js?v=20261223e"></script>
+<script src="js/vistas_por_defecto.js?v=20261223e"></script>
 
 <!-- View switching: script independiente, no depende del handler async de ui.js -->
 <script>

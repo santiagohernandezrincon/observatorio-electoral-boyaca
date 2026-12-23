@@ -14,10 +14,10 @@
 //   tendencia  pendiente del % entre ciclos (puntos por ciclo, mínimos cuadrados)
 //
 // Categorías (requieren al menos 2 ciclos con dato):
-//   Arraigo estable          constancia ≥ 80 % y CL medio ≥ 1,2
-//   Presencia baja           constancia ≤ 20 % y CL medio ≤ 0,8
+//   Arraigo estable          constancia ≥ 75 % y CL medio ≥ 1,2
+//   Presencia baja           constancia ≤ 25 % y CL medio ≤ 0,8
 //   Predominio de otra fuerza  presencia baja y otro partido con ≥ 30 % en al
-//                            menos el 80 % de los mismos ciclos
+//                            menos el 75 % de los mismos ciclos
 //   Presencia variable       el resto
 //
 // Cuándo un municipio-ciclo cuenta:
@@ -41,7 +41,9 @@
 const ARR_CARGOS = ['camara', 'senado', 'asamblea', 'gobernador', 'alcalde', 'concejo'];
 const ARR_TARJETON_LOCAL = new Set(['alcalde', 'concejo']);
 const ARR_UNINOMINAL = new Set(['alcalde', 'gobernador']);
-const ARR_UMBRAL = { constanciaAlta: 0.8, constanciaBaja: 0.2, clAlto: 1.2, clBajo: 0.8, otraFuerza: 0.30, minCiclos: 2, cambioFuerte: 10 };
+// constanciaAlta 0,75 = todas las elecciones menos una cuando hay 4 o más; todas cuando hay 2 o 3.
+// constanciaBaja 0,25 = como máximo una por encima cuando hay 4 o más; ninguna cuando hay 2 o 3.
+const ARR_UMBRAL = { constanciaAlta: 0.75, constanciaBaja: 0.25, clAlto: 1.2, clBajo: 0.8, otraFuerza: 0.30, minCiclos: 2, cambioFuerte: 10 };
 const ARR_CATEGORIAS = {
     estable:   { nombre: 'Arraigo estable', orden: 0 },
     variable:  { nombre: 'Presencia variable', orden: 1 },
