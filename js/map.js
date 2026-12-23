@@ -31,11 +31,15 @@ function getTooltipText(elementoNombre, esProvincia, tipoVista, partidoSeleccion
             }
             return `<strong>${elementoNombre}</strong><br>${candidatoSeleccionado}: ${row['VOTOS'].toLocaleString('es-CO')} votos`;
         } else if (tipoVista === 'candidato_ganador') {
-            if (!datosProv.candidatos.length) return `<strong>${elementoNombre}</strong><br>Sin datos`;
-            const g = datosProv.candidatos.reduce((a, b) => a['VOTOS'] > b['VOTOS'] ? a : b);
+            const comp = datosProv.candidatos.filter(compiteComoCandidato);
+            if (!comp.length) return `<strong>${elementoNombre}</strong><br>Sin datos`;
+            const g = comp.reduce((a, b) => a['VOTOS'] > b['VOTOS'] ? a : b);
             if (candidatoFiltro && g['CANNOMBRE'] !== candidatoFiltro) return `<strong>${elementoNombre}</strong><br>Sin candidato filtrado`;
             if (esFilaDeLista(g)) return `<strong>${elementoNombre}</strong><br>Más votada: lista cerrada de ${g['PARNOMBRE']}<br>Votos: ${g['VOTOS'].toLocaleString('es-CO')}`;
-            return `<strong>${elementoNombre}</strong><br>Candidato ganador: ${g['CANNOMBRE']}<br>Votos: ${g['VOTOS'].toLocaleString('es-CO')}`;
+            const lc = candidatoGanadorConListas[elementoNombre];
+            const avisoLista = (!incluirListasCerradas && lc && esFilaDeLista(lc))
+                ? `<br><em>La lista cerrada de ${lc['PARNOMBRE']} sacó más votos (${lc['VOTOS'].toLocaleString('es-CO')})</em>` : '';
+            return `<strong>${elementoNombre}</strong><br>Candidato más votado: ${g['CANNOMBRE']}<br>Votos: ${g['VOTOS'].toLocaleString('es-CO')}${avisoLista}`;
         } else if (tipoVista === 'candidato_ganador_por_partido') {
             if (!partidoGanadorSeleccionado) return `<strong>${elementoNombre}</strong><br>Seleccione un partido`;
             const lista = datosProv.candidatos.filter(c => c['PARNOMBRE'] === partidoGanadorSeleccionado);
@@ -90,7 +94,10 @@ function getTooltipText(elementoNombre, esProvincia, tipoVista, partidoSeleccion
             if (!g) return `<strong>${elementoNombre}</strong><br>Sin datos`;
             if (candidatoFiltro && g['CANNOMBRE'] !== candidatoFiltro) return `<strong>${elementoNombre}</strong><br>Sin candidato filtrado`;
             if (esFilaDeLista(g)) return `<strong>${elementoNombre}</strong><br>Más votada: lista cerrada de ${g['PARNOMBRE']}<br>Votos: ${g['VOTOS'].toLocaleString('es-CO')}`;
-            return `<strong>${elementoNombre}</strong><br>Candidato ganador: ${g['CANNOMBRE']}<br>Votos: ${g['VOTOS'].toLocaleString('es-CO')}`;
+            const lc = candidatoGanadorConListas[elementoNombre];
+            const avisoLista = (!incluirListasCerradas && lc && esFilaDeLista(lc))
+                ? `<br><em>La lista cerrada de ${lc['PARNOMBRE']} sacó más votos (${lc['VOTOS'].toLocaleString('es-CO')})</em>` : '';
+            return `<strong>${elementoNombre}</strong><br>Candidato más votado: ${g['CANNOMBRE']}<br>Votos: ${g['VOTOS'].toLocaleString('es-CO')}${avisoLista}`;
         } else if (tipoVista === 'candidato_ganador_por_partido') {
             if (!partidoGanadorSeleccionado) return `<strong>${elementoNombre}</strong><br>Seleccione un partido`;
             const g = ganadorPorPartidoPorMunicipio[partidoGanadorSeleccionado]?.[elementoNombre];
@@ -188,7 +195,9 @@ function getColorParaElemento(nombreElemento, esProvincia, tipoVista, partidoSel
             filas = datosProv.candidatos;
         } else if (tipoVista === 'candidato_ganador') {
             if (!datosProv.candidatos.length) return '#cccccc';
-            const g = datosProv.candidatos.reduce((a, b) => a['VOTOS'] > b['VOTOS'] ? a : b, datosProv.candidatos[0]);
+            const comp = datosProv.candidatos.filter(compiteComoCandidato);
+            if (!comp.length) return '#cccccc';
+            const g = comp.reduce((a, b) => a['VOTOS'] > b['VOTOS'] ? a : b, comp[0]);
             if (!g) return '#cccccc';
             const row = currentPartidoData.find(p => p['PARNOMBRE'] === g['PARNOMBRE']);
             return row ? row.COLOR_BASE : '#95a5a6';

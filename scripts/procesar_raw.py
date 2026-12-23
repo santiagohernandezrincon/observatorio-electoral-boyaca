@@ -70,14 +70,14 @@ NOMBRES_PARTIDO = {
     '2003001':  'Partido Liberal Colombiano',
     '2003002':  'Partido Conservador Colombiano',
     '2005001':  'Partido de la U',
-    '20050001': 'Partido de la U',
+    '20050001': 'Polo Democrático Alternativo',  # corregido 2026-12-23 desde filas de lista de los crudos CEDAE
     '20050002': 'Partido de la U',
     '2005002':  'Cambio Radical',
     '20050003': 'Cambio Radical',
     '2003003':  'Polo Democrático Alternativo',
     '2005003':  'Polo Democrático Alternativo',
     '2009001':  'Partido Verde',
-    '20090001': 'Partido Verde',
+    '20090001': 'Opción Ciudadana',  # corregido 2026-12-23 desde filas de lista de los crudos CEDAE
     '20090002': 'Alianza Verde',
     '2009002':  'Alianza Verde',
     '2010001':  'Partido PIN',
@@ -85,42 +85,42 @@ NOMBRES_PARTIDO = {
     '2003004':  'Movimiento MIRA',
     '20030004': 'Movimiento MIRA',
     '2011001':  'Opción Ciudadana',
-    '20110001': 'Opción Ciudadana',
+    '20110001': 'MIO',  # corregido 2026-12-23 desde filas de lista de los crudos CEDAE
     '2013001':  'Centro Democrático',
     '20130001': 'Centro Democrático',
     '20130002': 'MAIS',
     '2003005':  'Partido ASI',
-    '20140001': 'Colombia Justa Libres',
+    '20140001': 'ORGDE LOS PUEBLOS INDIG DE LA AMAZONIA COL',  # corregido 2026-12-23 desde filas de lista de los crudos CEDAE
     '20150001': 'Coalición de Gobierno',
-    '20180001': 'Colombia Humana',
+    '20180001': 'Coalición Colombia',  # corregido 2026-12-23 desde filas de lista de los crudos CEDAE
     '20180002': 'Partido Liberal Colombiano',
     '20180003': 'Colombia Humana',
-    '20180004': 'Partido Conservador Colombiano',
-    '20180005': 'Cambio Radical',
+    '20180004': 'Promotores Voto en Blanco',  # corregido 2026-12-23 desde filas de lista de los crudos CEDAE
+    '20180005': 'PARTIDO SOMOS',  # corregido 2026-12-23 desde filas de lista de los crudos CEDAE
     '20180006': 'Centro Democrático',
-    '20180007': 'Partido Verde',
-    '20180008': 'Polo Democrático',
-    '20180009': 'FARC',
+    '20180007': 'AUTORIDAD TRADICIONAL CASIYOUREN',  # corregido 2026-12-23 desde filas de lista de los crudos CEDAE
+    '20180008': 'COALICION LISTA DE LA DECENCIA (ASI;UP;MAIS)',  # corregido 2026-12-23 desde filas de lista de los crudos CEDAE
+    '20180009': 'GSC UNION CON FORTALEZA',  # corregido 2026-12-23 desde filas de lista de los crudos CEDAE
     '20050004': 'Partido Liberal Colombiano',
-    '20030001': 'Partido Liberal Colombiano',
+    '20030001': 'Cambio Radical',  # corregido 2026-12-23 desde filas de lista de los crudos CEDAE
     '20030002': 'Partido Conservador Colombiano',
     # Otros códigos observados en diagnóstico
     '18480001': 'Partido Liberal Colombiano',    # Liberal fundado 1848
     '18490002': 'Partido Conservador Colombiano', # Conservador fundado 1849
-    '19930001': 'Movimiento MIRA',
-    '20060003': 'Polo Democrático Alternativo',
+    '19930001': 'MOVIMIENTO APERTURA LIBERAL',  # corregido 2026-12-23 desde filas de lista de los crudos CEDAE
+    '20060003': 'ALIANZA SOCIAL AFROCOLOMBIANA  ASA',  # corregido 2026-12-23 desde filas de lista de los crudos CEDAE
     '20100063': 'Partido PIN',
-    '19910001': 'Partido ASI',
+    '19910001': 'AICO',  # corregido 2026-12-23 desde filas de lista de los crudos CEDAE
     '19910006': 'Partido ASI',
-    '19850001': 'Partido Liberal Colombiano',
-    '19970004': 'Partido Conservador Colombiano',  # Mendieta Poveda 2011
+    '19850001': 'Unión Patriótica',  # corregido 2026-12-23 desde filas de lista de los crudos CEDAE
+    '19970004': 'Opción Ciudadana',  # corregido 2026-12-23 desde filas de lista de los crudos CEDAE
     '20000036': 'Movimiento MIRA',                # MIRA código 2000
-    '20100007': 'Movimiento Ciudadano',            # Aval local Boyacá 2011
+    '20100007': 'ASOCIACION DE AFROCOLOMBIANOS PARA LA VIVIENDA DEPORTE EDU',  # corregido 2026-12-23 desde filas de lista de los crudos CEDAE
     '20110064': 'Coalición Para La Alcaldía de Tópaga', # Aval local Boyacá 2011 (José Oswaldo Castro Tejedor)
     '20110062': 'Independiente',                    # Aval local Boyacá 2011, candidatura por Firmas (Cómbita, Giovanni Díaz Ramos)
     '20110074': 'Independiente',                    # Aval local Boyacá 2011, candidatura por Firmas (Tota, Yury Neill Díaz Aranguren)
     '20110050': 'Coalición',                        # Aval local Boyacá 2011, coalición sin nombre propio confirmado (Oicatá, Ever Niño Cuervo)
-    '20170002': 'Cambio Radical',
+    '20170002': 'MOVIMIENTO TODOS SOMOS COLOMBIA "TSC"',  # corregido 2026-12-23 desde filas de lista de los crudos CEDAE
     # Códigos 2015 gobernación Boyacá
     '20150606': 'Alianza Verde',
     '20150607': 'Cambio Radical',

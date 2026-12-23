@@ -3848,3 +3848,7 @@ html, body {
 .arr-dir { font-style: normal; font-size: 0.58rem; margin-left: 4px; }
 .arr-dir--sube { color: #8cc4ec; }
 .arr-dir--baja { color: #f4a582; }
+
+/* Interruptor "Incluir listas cerradas" */
+.obs-lc { margin-top: 10px; }
+.obs-lc__nota { margin: 4px 0 0; font-size: 11px; line-height: 1.4; color: rgba(255,255,255,0.55); }

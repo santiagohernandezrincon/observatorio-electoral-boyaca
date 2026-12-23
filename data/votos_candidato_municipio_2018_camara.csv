@@ -12,7 +12,7 @@ ALMEIDA;Diana Carolina Pena Ramos;Centro Democrático;12
 ALMEIDA;Gabriela Martinez Romero;Alianza Verde;11
 ALMEIDA;Carlos Julio Velandia Sepulveda;Partido Liberal Colombiano;9
 ALMEIDA;Sulma Clemencia Torres Gallo;Partido Conservador Colombiano;9
-ALMEIDA;Constanza Isabel Ramirez Acevedo;Partido de la U;7
+ALMEIDA;Constanza Isabel Ramirez Acevedo;Cambio Radical;7
 ALMEIDA;Pablo Aristobulo Sierra Leon;Cambio Radical;7
 ALMEIDA;Giovanni Diaz Ramos;Alianza Verde;6
 ALMEIDA;Jose Alberto Moreno Villamil;Partido Conservador Colombiano;6
@@ -30,7 +30,7 @@ ALMEIDA;Partido Cambio Radical;Cambio Radical;3
 ALMEIDA;Partido Centro Democratico;Centro Democrático;3
 ALMEIDA;Gilberto Olarte Villamil;Partido Conservador Colombiano;2
 ALMEIDA;Jairo Pacheco Suarez;Partido Liberal Colombiano;2
-ALMEIDA;Luis Eduardo Rodriguez Perez;Partido de la U;2
+ALMEIDA;Luis Eduardo Rodriguez Perez;Centro Democrático;2
 ALMEIDA;Neyla Ruiz Correa;Alianza Verde;2
 ALMEIDA;Partido Polo Democratico Alternativo;Partido Polo Democratico Alternativo;2
 ALMEIDA;Rosa Elvira Rivera Pulido;MAIS;2
@@ -56,7 +56,7 @@ AQUITANIA;Wilmer Leal Perez;Alianza Verde;577
 AQUITANIA;Nasly Judith Cardozo Londono;Cambio Radical;483
 AQUITANIA;Rodrigo Arturo Rojas Lara;Partido Liberal Colombiano;417
 AQUITANIA;Jairo Enrique Castiblanco Parra;PARTIDO SOCIAL DE UNIDAD NACIONAL  PARTIDO DE LA U;361
-AQUITANIA;Luis Eduardo Rodriguez Perez;Partido de la U;337
+AQUITANIA;Luis Eduardo Rodriguez Perez;Centro Democrático;337
 AQUITANIA;Humphrey Roa Sarmiento;Partido Conservador Colombiano;288
 AQUITANIA;Gustavo Hernan Puentes Diaz;Cambio Radical;264
 AQUITANIA;Cesar Augusto Pachon Achury;MAIS;228
@@ -64,7 +64,7 @@ AQUITANIA;Cristobal Rodriguez Hernandez;PARTIDO SOCIAL DE UNIDAD NACIONAL  PARTI
 AQUITANIA;Partido Cambio Radical;Cambio Radical;159
 AQUITANIA;Hector Angel Ortiz Nunez;Centro Democrático;145
 AQUITANIA;Partido Centro Democratico;Centro Democrático;142
-AQUITANIA;Constanza Isabel Ramirez Acevedo;Partido de la U;105
+AQUITANIA;Constanza Isabel Ramirez Acevedo;Cambio Radical;105
 AQUITANIA;Diana Carolina Pena Ramos;Centro Democrático;74
 AQUITANIA;Nelly Amaya Carvajal;Centro Democrático;66
 AQUITANIA;Neyla Ruiz Correa;Alianza Verde;63
@@ -160,7 +160,7 @@ ARCABUCO;Rodrigo Arturo Rojas Lara;Partido Liberal Colombiano;172
 ARCABUCO;Wilmer Leal Perez;Alianza Verde;160
 ARCABUCO;Gustavo Hernan Puentes Diaz;Cambio Radical;63
 ARCABUCO;Giovanni Diaz Ramos;Alianza Verde;62
-ARCABUCO;Luis Eduardo Rodriguez Perez;Partido de la U;53
+ARCABUCO;Luis Eduardo Rodriguez Perez;Centro Democrático;53
 ARCABUCO;Cesar Augusto Pachon Achury;MAIS;52
 ARCABUCO;Hector Angel Ortiz Nunez;Centro Democrático;46
 ARCABUCO;Partido Liberal Colombiano;Partido Liberal Colombiano;42
@@ -194,7 +194,7 @@ ARCABUCO;Eferson Augusto Otalora Cely;MAIS;7
 ARCABUCO;Fernando Florez Espinosa;Cambio Radical;7
 ARCABUCO;Partido Social De Unidad Nacional  Partido De La U;Partido Social De Unidad Nacional  Partido De La U;7
 ARCABUCO;Rodulfo Ballesteros Alarcon;PARTIDO UNION PATRIOTICA;7
-ARCABUCO;Constanza Isabel Ramirez Acevedo;Partido de la U;6
+ARCABUCO;Constanza Isabel Ramirez Acevedo;Cambio Radical;6
 ARCABUCO;Partido Polo Democratico Alternativo;Partido Polo Democratico Alternativo;6
 ARCABUCO;Claudia Joan Polindara Romero;PARTIDO POLO DEMOCRATICO ALTERNATIVO;5
 ARCABUCO;Miguel Angel Garcia Perez;Partido Liberal Colombiano;5
@@ -242,11 +242,11 @@ BELEN;Pablo Aristobulo Sierra Leon;Cambio Radical;153
 BELEN;Gustavo Hernan Puentes Diaz;Cambio Radical;106
 BELEN;Jairo Enrique Castiblanco Parra;PARTIDO SOCIAL DE UNIDAD NACIONAL  PARTIDO DE LA U;95
 BELEN;Rafael Antonio Rojas Benavides;Centro Democrático;89
-BELEN;Constanza Isabel Ramirez Acevedo;Partido de la U;75
+BELEN;Constanza Isabel Ramirez Acevedo;Cambio Radical;75
 BELEN;Roman Silva Masmela;Alianza Social Independiente;74
 BELEN;Partido Liberal Colombiano;Partido Liberal Colombiano;57
 BELEN;Jose Alberto Moreno Villamil;Partido Conservador Colombiano;56
-BELEN;Luis Eduardo Rodriguez Perez;Partido de la U;41
+BELEN;Luis Eduardo Rodriguez Perez;Centro Democrático;41
 BELEN;Movimiento Alternativo Indigena Y Social  Mais;MAIS;39
 BELEN;Partido Alianza Verde;Alianza Verde;39
 BELEN;Nasly Judith Cardozo Londono;Cambio Radical;38
@@ -354,7 +354,7 @@ BERBEO;Olegario Hernandez Diaz;Partido Conservador Colombiano;2
 BERBEO;Partido Centro Democratico;Centro Democrático;2
 BERBEO;Ana Margarita Velasquez Orjuela;Partido Liberal Colombiano;1
 BERBEO;Claudia Joan Polindara Romero;PARTIDO POLO DEMOCRATICO ALTERNATIVO;1
-BERBEO;Constanza Isabel Ramirez Acevedo;Partido de la U;1
+BERBEO;Constanza Isabel Ramirez Acevedo;Cambio Radical;1
 BERBEO;Gustavo Hernan Puentes Diaz;Cambio Radical;1
 BERBEO;Hector Angel Ortiz Nunez;Centro Democrático;1
 BERBEO;Juan Fernando Jimenez Rodriguez;Alianza Social Independiente;1
@@ -367,7 +367,7 @@ BERBEO;Rafael Antonio Rojas Benavides;Centro Democrático;1
 BERBEO;Rosa Elvira Rivera Pulido;MAIS;1
 BETEITIVA;Rodrigo Arturo Rojas Lara;Partido Liberal Colombiano;237
 BETEITIVA;Wilmer Leal Perez;Alianza Verde;74
-BETEITIVA;Constanza Isabel Ramirez Acevedo;Partido de la U;63
+BETEITIVA;Constanza Isabel Ramirez Acevedo;Cambio Radical;63
 BETEITIVA;Cesar Augusto Pachon Achury;MAIS;53
 BETEITIVA;Neyla Ruiz Correa;Alianza Verde;50
 BETEITIVA;Carlos Julio Velandia Sepulveda;Partido Liberal Colombiano;48
@@ -376,7 +376,7 @@ BETEITIVA;Miguel Angel Garcia Perez;Partido Liberal Colombiano;23
 BETEITIVA;Gustavo Hernan Puentes Diaz;Cambio Radical;21
 BETEITIVA;Humphrey Roa Sarmiento;Partido Conservador Colombiano;21
 BETEITIVA;Partido Liberal Colombiano;Partido Liberal Colombiano;18
-BETEITIVA;Luis Eduardo Rodriguez Perez;Partido de la U;14
+BETEITIVA;Luis Eduardo Rodriguez Perez;Centro Democrático;14
 BETEITIVA;Rafael Antonio Rojas Benavides;Centro Democrático;14
 BETEITIVA;Partido Conservador Colombiano;Partido Conservador Colombiano;12
 BETEITIVA;Partido Alianza Verde;Alianza Verde;10
@@ -443,11 +443,11 @@ BOAVITA;Partido Cambio Radical;Cambio Radical;52
 BOAVITA;Partido Conservador Colombiano;Partido Conservador Colombiano;42
 BOAVITA;Gabriela Martinez Romero;Alianza Verde;40
 BOAVITA;Partido Centro Democratico;Centro Democrático;31
-BOAVITA;Constanza Isabel Ramirez Acevedo;Partido de la U;28
+BOAVITA;Constanza Isabel Ramirez Acevedo;Cambio Radical;28
 BOAVITA;Jose Alberto Moreno Villamil;Partido Conservador Colombiano;28
 BOAVITA;Jairo Enrique Castiblanco Parra;PARTIDO SOCIAL DE UNIDAD NACIONAL  PARTIDO DE LA U;26
 BOAVITA;Diana Carolina Pena Ramos;Centro Democrático;24
-BOAVITA;Luis Eduardo Rodriguez Perez;Partido de la U;21
+BOAVITA;Luis Eduardo Rodriguez Perez;Centro Democrático;21
 BOAVITA;Olegario Hernandez Diaz;Partido Conservador Colombiano;21
 BOAVITA;Giovanni Diaz Ramos;Alianza Verde;19
 BOAVITA;Hector Angel Ortiz Nunez;Centro Democrático;18
@@ -522,7 +522,7 @@ BOYACA;Movimiento Alternativo Indigena Y Social  Mais;MAIS;21
 BOYACA;Nasly Judith Cardozo Londono;Cambio Radical;18
 BOYACA;Alba Patricia Guerrero Ramirez;PARTIDO POLITICO MIRA;17
 BOYACA;Fernando Florez Espinosa;Cambio Radical;17
-BOYACA;Luis Eduardo Rodriguez Perez;Partido de la U;15
+BOYACA;Luis Eduardo Rodriguez Perez;Centro Democrático;15
 BOYACA;Orlando Vargas Arias;PARTIDO SOCIAL DE UNIDAD NACIONAL  PARTIDO DE LA U;15
 BOYACA;Pablo Aristobulo Sierra Leon;Cambio Radical;15
 BOYACA;Partido Social De Unidad Nacional  Partido De La U;Partido Social De Unidad Nacional  Partido De La U;15
@@ -604,7 +604,7 @@ BRICENO;Ana Margarita Velasquez Orjuela;Partido Liberal Colombiano;7
 BRICENO;Gabriela Martinez Romero;Alianza Verde;7
 BRICENO;Diana Carolina Pena Ramos;Centro Democrático;6
 BRICENO;Eferson Augusto Otalora Cely;MAIS;5
-BRICENO;Luis Eduardo Rodriguez Perez;Partido de la U;5
+BRICENO;Luis Eduardo Rodriguez Perez;Centro Democrático;5
 BRICENO;Nini Johana Gutierrez Guerrero;Partido Conservador Colombiano;5
 BRICENO;Olegario Hernandez Diaz;Partido Conservador Colombiano;5
 BRICENO;Partido Social De Unidad Nacional  Partido De La U;Partido Social De Unidad Nacional  Partido De La U;5
@@ -614,7 +614,7 @@ BRICENO;Cesar Augusto Pachon Achury;MAIS;4
 BRICENO;Gustavo Heladio Torres Sanchez;MAIS;4
 BRICENO;Manuel Steven Alvarez Pulido;Centro Democrático;4
 BRICENO;Partido Polo Democratico Alternativo;Partido Polo Democratico Alternativo;4
-BRICENO;Constanza Isabel Ramirez Acevedo;Partido de la U;3
+BRICENO;Constanza Isabel Ramirez Acevedo;Cambio Radical;3
 BRICENO;Elsa Marlen Manrique Pulgar;Partido Liberal Colombiano;3
 BRICENO;Giovanni Diaz Ramos;Alianza Verde;3
 BRICENO;Ingrid Bonelo Cadena;PARTIDO OPCION CIUDADANA;3
@@ -660,7 +660,7 @@ BUENAVISTA;Partido Liberal Colombiano;Partido Liberal Colombiano;21
 BUENAVISTA;Cristobal Rodriguez Hernandez;PARTIDO SOCIAL DE UNIDAD NACIONAL  PARTIDO DE LA U;20
 BUENAVISTA;Humphrey Roa Sarmiento;Partido Conservador Colombiano;19
 BUENAVISTA;Nelly Amaya Carvajal;Centro Democrático;19
-BUENAVISTA;Luis Eduardo Rodriguez Perez;Partido de la U;18
+BUENAVISTA;Luis Eduardo Rodriguez Perez;Centro Democrático;18
 BUENAVISTA;Diana Carolina Pena Ramos;Centro Democrático;16
 BUENAVISTA;Rosa Elvira Rivera Pulido;MAIS;15
 BUENAVISTA;Manuel Steven Alvarez Pulido;Centro Democrático;14
@@ -684,7 +684,7 @@ BUENAVISTA;Consejo Comunitario La Mamuncia;Consejo Comunitario La Mamuncia;4
 BUENAVISTA;Movimiento Alternativo Indigena Y Social  Mais;MAIS;4
 BUENAVISTA;Partido Politico Mira;Partido Politico Mira;4
 BUENAVISTA;Sulma Clemencia Torres Gallo;Partido Conservador Colombiano;4
-BUENAVISTA;Constanza Isabel Ramirez Acevedo;Partido de la U;3
+BUENAVISTA;Constanza Isabel Ramirez Acevedo;Cambio Radical;3
 BUENAVISTA;Giovanni Diaz Ramos;Alianza Verde;3
 BUENAVISTA;Jairo Alexander Piza Carreno;Alianza Social Independiente;3
 BUENAVISTA;Miguel Angel Garcia Perez;Partido Liberal Colombiano;3
@@ -730,7 +730,7 @@ BUSBANZA;Wilmer Leal Perez;Alianza Verde;180
 BUSBANZA;Gustavo Hernan Puentes Diaz;Cambio Radical;60
 BUSBANZA;Neyla Ruiz Correa;Alianza Verde;40
 BUSBANZA;Cesar Augusto Pachon Achury;MAIS;23
-BUSBANZA;Constanza Isabel Ramirez Acevedo;Partido de la U;23
+BUSBANZA;Constanza Isabel Ramirez Acevedo;Cambio Radical;23
 BUSBANZA;Cristobal Rodriguez Hernandez;PARTIDO SOCIAL DE UNIDAD NACIONAL  PARTIDO DE LA U;20
 BUSBANZA;Partido Alianza Verde;Alianza Verde;17
 BUSBANZA;Ricardo Andres Rojas Lopez;Alianza Social Independiente;13
@@ -767,7 +767,7 @@ BUSBANZA;Elsa Marlen Manrique Pulgar;Partido Liberal Colombiano;1
 BUSBANZA;German Suarez Bernal;PARTIDO POLO DEMOCRATICO ALTERNATIVO;1
 BUSBANZA;Guillermo Hoffmann Pinilla;PARTIDO UNION PATRIOTICA;1
 BUSBANZA;Jairo Pacheco Suarez;Partido Liberal Colombiano;1
-BUSBANZA;Luis Eduardo Rodriguez Perez;Partido de la U;1
+BUSBANZA;Luis Eduardo Rodriguez Perez;Centro Democrático;1
 BUSBANZA;Maria Cenaida Carreno Blanco;Alianza Social Independiente;1
 BUSBANZA;Partido Alianza Social Independiente;Alianza Social Independiente;1
 BUSBANZA;Partido Cambio Radical;Cambio Radical;1
@@ -789,7 +789,7 @@ CALDAS;Luceidy Yasmith Rodriguez Contreras;MAIS;16
 CALDAS;Partido Alianza Verde;Alianza Verde;16
 CALDAS;Partido Centro Democratico;Centro Democrático;15
 CALDAS;Partido Social De Unidad Nacional  Partido De La U;Partido Social De Unidad Nacional  Partido De La U;15
-CALDAS;Constanza Isabel Ramirez Acevedo;Partido de la U;14
+CALDAS;Constanza Isabel Ramirez Acevedo;Cambio Radical;14
 CALDAS;Partido Conservador Colombiano;Partido Conservador Colombiano;14
 CALDAS;Nasly Judith Cardozo Londono;Cambio Radical;13
 CALDAS;Partido Cambio Radical;Cambio Radical;11
@@ -799,7 +799,7 @@ CALDAS;Jose Luis Suarez Parra;PARTIDO SOCIAL DE UNIDAD NACIONAL  PARTIDO DE LA U
 CALDAS;Pablo Aristobulo Sierra Leon;Cambio Radical;9
 CALDAS;Gilberto Olarte Villamil;Partido Conservador Colombiano;7
 CALDAS;Gustavo Heladio Torres Sanchez;MAIS;7
-CALDAS;Luis Eduardo Rodriguez Perez;Partido de la U;7
+CALDAS;Luis Eduardo Rodriguez Perez;Centro Democrático;7
 CALDAS;Ana Margarita Velasquez Orjuela;Partido Liberal Colombiano;6
 CALDAS;Edwin Fabian Orduz Diaz;Alianza Verde;6
 CALDAS;Elsa Marlen Manrique Pulgar;Partido Liberal Colombiano;6
@@ -857,12 +857,12 @@ CAMPOHERMOSO;Fernando Florez Espinosa;Cambio Radical;16
 CAMPOHERMOSO;Jairo Enrique Castiblanco Parra;PARTIDO SOCIAL DE UNIDAD NACIONAL  PARTIDO DE LA U;14
 CAMPOHERMOSO;Nelly Amaya Carvajal;Centro Democrático;14
 CAMPOHERMOSO;Partido Social De Unidad Nacional  Partido De La U;Partido Social De Unidad Nacional  Partido De La U;14
-CAMPOHERMOSO;Constanza Isabel Ramirez Acevedo;Partido de la U;11
+CAMPOHERMOSO;Constanza Isabel Ramirez Acevedo;Cambio Radical;11
 CAMPOHERMOSO;Partido Conservador Colombiano;Partido Conservador Colombiano;11
 CAMPOHERMOSO;Eferson Augusto Otalora Cely;MAIS;10
 CAMPOHERMOSO;Partido Cambio Radical;Cambio Radical;10
 CAMPOHERMOSO;Jose Alberto Moreno Villamil;Partido Conservador Colombiano;9
-CAMPOHERMOSO;Luis Eduardo Rodriguez Perez;Partido de la U;9
+CAMPOHERMOSO;Luis Eduardo Rodriguez Perez;Centro Democrático;9
 CAMPOHERMOSO;Cesar Augusto Pachon Achury;MAIS;8
 CAMPOHERMOSO;Gabriela Martinez Romero;Alianza Verde;8
 CAMPOHERMOSO;Partido Liberal Colombiano;Partido Liberal Colombiano;8
@@ -910,9 +910,9 @@ CERINZA;Rodrigo Arturo Rojas Lara;Partido Liberal Colombiano;273
 CERINZA;Wilmer Leal Perez;Alianza Verde;197
 CERINZA;Gustavo Hernan Puentes Diaz;Cambio Radical;187
 CERINZA;Cesar Augusto Pachon Achury;MAIS;127
-CERINZA;Constanza Isabel Ramirez Acevedo;Partido de la U;70
+CERINZA;Constanza Isabel Ramirez Acevedo;Cambio Radical;70
 CERINZA;Neyla Ruiz Correa;Alianza Verde;53
-CERINZA;Luis Eduardo Rodriguez Perez;Partido de la U;46
+CERINZA;Luis Eduardo Rodriguez Perez;Centro Democrático;46
 CERINZA;Partido Social De Unidad Nacional  Partido De La U;Partido Social De Unidad Nacional  Partido De La U;43
 CERINZA;Jairo Enrique Castiblanco Parra;PARTIDO SOCIAL DE UNIDAD NACIONAL  PARTIDO DE LA U;41
 CERINZA;Partido Alianza Verde;Alianza Verde;40
@@ -994,7 +994,7 @@ CERINZA;Hernan Banguero Andrade;CONSEJO COMUNITARIO LA MAMUNCIA;0
 CHINAVITA;Humphrey Roa Sarmiento;Partido Conservador Colombiano;398
 CHINAVITA;Wilmer Leal Perez;Alianza Verde;220
 CHINAVITA;Rafael Antonio Rojas Benavides;Centro Democrático;85
-CHINAVITA;Constanza Isabel Ramirez Acevedo;Partido de la U;71
+CHINAVITA;Constanza Isabel Ramirez Acevedo;Cambio Radical;71
 CHINAVITA;Partido Conservador Colombiano;Partido Conservador Colombiano;42
 CHINAVITA;Partido Centro Democratico;Centro Democrático;31
 CHINAVITA;Cesar Augusto Pachon Achury;MAIS;26
@@ -1024,7 +1024,7 @@ CHINAVITA;Cielo Esmeralda Diaz Becerra;PARTIDO UNION PATRIOTICA;2
 CHINAVITA;Fernando Florez Espinosa;Cambio Radical;2
 CHINAVITA;Gabriela Martinez Romero;Alianza Verde;2
 CHINAVITA;Jairo Alonso Patino Balaguera;Cambio Radical;2
-CHINAVITA;Luis Eduardo Rodriguez Perez;Partido de la U;2
+CHINAVITA;Luis Eduardo Rodriguez Perez;Centro Democrático;2
 CHINAVITA;Manuel Steven Alvarez Pulido;Centro Democrático;2
 CHINAVITA;Movimiento Alternativo Indigena Y Social  Mais;MAIS;2
 CHINAVITA;Nelly Amaya Carvajal;Centro Democrático;2
@@ -1068,10 +1068,10 @@ CHIQUINQUIRA;Gustavo Hernan Puentes Diaz;Cambio Radical;453
 CHIQUINQUIRA;Jose Luis Suarez Parra;PARTIDO SOCIAL DE UNIDAD NACIONAL  PARTIDO DE LA U;444
 CHIQUINQUIRA;Martha Patricia Villalobos Ramirez;PARTIDO POLITICO MIRA;433
 CHIQUINQUIRA;Partido Centro Democratico;Centro Democrático;369
-CHIQUINQUIRA;Constanza Isabel Ramirez Acevedo;Partido de la U;285
+CHIQUINQUIRA;Constanza Isabel Ramirez Acevedo;Cambio Radical;285
 CHIQUINQUIRA;Diana Carolina Pena Ramos;Centro Democrático;249
 CHIQUINQUIRA;Cristobal Rodriguez Hernandez;PARTIDO SOCIAL DE UNIDAD NACIONAL  PARTIDO DE LA U;230
-CHIQUINQUIRA;Luis Eduardo Rodriguez Perez;Partido de la U;221
+CHIQUINQUIRA;Luis Eduardo Rodriguez Perez;Centro Democrático;221
 CHIQUINQUIRA;Gabriela Martinez Romero;Alianza Verde;205
 CHIQUINQUIRA;Partido Conservador Colombiano;Partido Conservador Colombiano;178
 CHIQUINQUIRA;Partido Alianza Verde;Alianza Verde;166
@@ -1192,7 +1192,7 @@ CHIQUIZA;Giovanni Diaz Ramos;Alianza Verde;61
 CHIQUIZA;Carlos Julio Velandia Sepulveda;Partido Liberal Colombiano;42
 CHIQUIZA;Partido Alianza Verde;Alianza Verde;28
 CHIQUIZA;Movimiento Alternativo Indigena Y Social  Mais;MAIS;18
-CHIQUIZA;Luis Eduardo Rodriguez Perez;Partido de la U;15
+CHIQUIZA;Luis Eduardo Rodriguez Perez;Centro Democrático;15
 CHIQUIZA;Gabriela Martinez Romero;Alianza Verde;13
 CHIQUIZA;Pablo Aristobulo Sierra Leon;Cambio Radical;10
 CHIQUIZA;Partido Cambio Radical;Cambio Radical;10
@@ -1232,7 +1232,7 @@ CHIQUIZA;Consejo Comunitario De Las Baras;Consejo Comunitario De Las Baras;1
 CHIQUIZA;Consejo Comunitario La Mamuncia;Consejo Comunitario La Mamuncia;1
 CHIQUIZA;Consejo Comunitario Ma Kankamana De San Basilio De Palenque;Consejo Comunitario Ma Kankamana De San Basilio De Palenque;1
 CHIQUIZA;Consejo Comunitario Mayor De Certegui;Consejo Comunitario Mayor De Certegui;1
-CHIQUIZA;Constanza Isabel Ramirez Acevedo;Partido de la U;1
+CHIQUIZA;Constanza Isabel Ramirez Acevedo;Cambio Radical;1
 CHIQUIZA;Corporacion Poder Ciudadano;Corporacion Poder Ciudadano;1
 CHIQUIZA;Diana Carolina Suarez Munoz;PARTIDO POLITICO MIRA;1
 CHIQUIZA;Diana Marcela Aguilar Morales;Alianza Social Independiente;1
@@ -1254,7 +1254,7 @@ CHISCAS;Rodrigo Arturo Rojas Lara;Partido Liberal Colombiano;136
 CHISCAS;Jairo Enrique Castiblanco Parra;PARTIDO SOCIAL DE UNIDAD NACIONAL  PARTIDO DE LA U;115
 CHISCAS;Partido Centro Democratico;Centro Democrático;52
 CHISCAS;Humphrey Roa Sarmiento;Partido Conservador Colombiano;45
-CHISCAS;Luis Eduardo Rodriguez Perez;Partido de la U;45
+CHISCAS;Luis Eduardo Rodriguez Perez;Centro Democrático;45
 CHISCAS;Partido Alianza Verde;Alianza Verde;40
 CHISCAS;Partido Liberal Colombiano;Partido Liberal Colombiano;40
 CHISCAS;Carlos Julio Velandia Sepulveda;Partido Liberal Colombiano;31
@@ -1263,7 +1263,7 @@ CHISCAS;Cristobal Rodriguez Hernandez;PARTIDO SOCIAL DE UNIDAD NACIONAL  PARTIDO
 CHISCAS;Diana Carolina Pena Ramos;Centro Democrático;24
 CHISCAS;Gustavo Hernan Puentes Diaz;Cambio Radical;22
 CHISCAS;Orlando Vargas Arias;PARTIDO SOCIAL DE UNIDAD NACIONAL  PARTIDO DE LA U;20
-CHISCAS;Constanza Isabel Ramirez Acevedo;Partido de la U;16
+CHISCAS;Constanza Isabel Ramirez Acevedo;Cambio Radical;16
 CHISCAS;Gabriela Martinez Romero;Alianza Verde;15
 CHISCAS;Miguel Angel Garcia Perez;Partido Liberal Colombiano;15
 CHISCAS;Neyla Ruiz Correa;Alianza Verde;13
@@ -1316,7 +1316,7 @@ CHISCAS;Hernan Banguero Andrade;CONSEJO COMUNITARIO LA MAMUNCIA;0
 CHITA;Gustavo Hernan Puentes Diaz;Cambio Radical;300
 CHITA;Wilmer Leal Perez;Alianza Verde;274
 CHITA;Partido Centro Democratico;Centro Democrático;180
-CHITA;Luis Eduardo Rodriguez Perez;Partido de la U;178
+CHITA;Luis Eduardo Rodriguez Perez;Centro Democrático;178
 CHITA;Jairo Enrique Castiblanco Parra;PARTIDO SOCIAL DE UNIDAD NACIONAL  PARTIDO DE LA U;140
 CHITA;Hector Angel Ortiz Nunez;Centro Democrático;139
 CHITA;Carlos Julio Velandia Sepulveda;Partido Liberal Colombiano;87
@@ -1324,7 +1324,7 @@ CHITA;Cristobal Rodriguez Hernandez;PARTIDO SOCIAL DE UNIDAD NACIONAL  PARTIDO D
 CHITA;Nelly Amaya Carvajal;Centro Democrático;68
 CHITA;Partido Alianza Verde;Alianza Verde;59
 CHITA;Partido Cambio Radical;Cambio Radical;54
-CHITA;Constanza Isabel Ramirez Acevedo;Partido de la U;46
+CHITA;Constanza Isabel Ramirez Acevedo;Cambio Radical;46
 CHITA;Diana Carolina Pena Ramos;Centro Democrático;39
 CHITA;Olegario Hernandez Diaz;Partido Conservador Colombiano;33
 CHITA;Edwin Fabian Orduz Diaz;Alianza Verde;30
@@ -1410,13 +1410,13 @@ CHITARAQUE;Nelly Amaya Carvajal;Centro Democrático;42
 CHITARAQUE;Partido Cambio Radical;Cambio Radical;39
 CHITARAQUE;Partido Alianza Verde;Alianza Verde;38
 CHITARAQUE;Pablo Aristobulo Sierra Leon;Cambio Radical;32
-CHITARAQUE;Luis Eduardo Rodriguez Perez;Partido de la U;31
+CHITARAQUE;Luis Eduardo Rodriguez Perez;Centro Democrático;31
 CHITARAQUE;Partido Social De Unidad Nacional  Partido De La U;Partido Social De Unidad Nacional  Partido De La U;30
 CHITARAQUE;Humphrey Roa Sarmiento;Partido Conservador Colombiano;28
 CHITARAQUE;Nasly Judith Cardozo Londono;Cambio Radical;28
 CHITARAQUE;Carlos Julio Velandia Sepulveda;Partido Liberal Colombiano;21
 CHITARAQUE;Olegario Hernandez Diaz;Partido Conservador Colombiano;19
-CHITARAQUE;Constanza Isabel Ramirez Acevedo;Partido de la U;18
+CHITARAQUE;Constanza Isabel Ramirez Acevedo;Cambio Radical;18
 CHITARAQUE;Partido Conservador Colombiano;Partido Conservador Colombiano;18
 CHITARAQUE;Cesar Augusto Pachon Achury;MAIS;14
 CHITARAQUE;Giovanni Diaz Ramos;Alianza Verde;13
@@ -1491,7 +1491,7 @@ CHIVATA;Gustavo Hernan Puentes Diaz;Cambio Radical;25
 CHIVATA;Humphrey Roa Sarmiento;Partido Conservador Colombiano;24
 CHIVATA;Movimiento Alternativo Indigena Y Social  Mais;MAIS;17
 CHIVATA;Nasly Judith Cardozo Londono;Cambio Radical;14
-CHIVATA;Luis Eduardo Rodriguez Perez;Partido de la U;13
+CHIVATA;Luis Eduardo Rodriguez Perez;Centro Democrático;13
 CHIVATA;Neyla Ruiz Correa;Alianza Verde;13
 CHIVATA;Luceidy Yasmith Rodriguez Contreras;MAIS;11
 CHIVATA;Apuleyo Sanabria Vergara;Alianza Verde;10
@@ -1515,7 +1515,7 @@ CHIVATA;Partido Social De Unidad Nacional  Partido De La U;Partido Social De Uni
 CHIVATA;Rafael Antonio Rojas Benavides;Centro Democrático;4
 CHIVATA;Rosa Elvira Rivera Pulido;MAIS;4
 CHIVATA;Arelis Maria Uriana Guariyu;MAIS;3
-CHIVATA;Constanza Isabel Ramirez Acevedo;Partido de la U;3
+CHIVATA;Constanza Isabel Ramirez Acevedo;Cambio Radical;3
 CHIVATA;Diana Carolina Pena Ramos;Centro Democrático;3
 CHIVATA;Partido Opcion Ciudadana;Partido Opcion Ciudadana;3
 CHIVATA;Partido Politico Mira;Partido Politico Mira;3
@@ -1568,7 +1568,7 @@ CHIVOR;Cesar Augusto Pachon Achury;MAIS;8
 CHIVOR;Carlos Julio Velandia Sepulveda;Partido Liberal Colombiano;7
 CHIVOR;Cristobal Rodriguez Hernandez;PARTIDO SOCIAL DE UNIDAD NACIONAL  PARTIDO DE LA U;7
 CHIVOR;Giovanni Diaz Ramos;Alianza Verde;6
-CHIVOR;Constanza Isabel Ramirez Acevedo;Partido de la U;5
+CHIVOR;Constanza Isabel Ramirez Acevedo;Cambio Radical;5
 CHIVOR;German Suarez Bernal;PARTIDO POLO DEMOCRATICO ALTERNATIVO;5
 CHIVOR;Jose Alberto Moreno Villamil;Partido Conservador Colombiano;5
 CHIVOR;Luz Fany Zambrano Soraca;PARTIDO SOCIAL DE UNIDAD NACIONAL  PARTIDO DE LA U;5
@@ -1614,7 +1614,7 @@ CIENEGA;Hector Angel Ortiz Nunez;Centro Democrático;190
 CIENEGA;Gustavo Hernan Puentes Diaz;Cambio Radical;85
 CIENEGA;Partido Opcion Ciudadana;Partido Opcion Ciudadana;64
 CIENEGA;Cristobal Rodriguez Hernandez;PARTIDO SOCIAL DE UNIDAD NACIONAL  PARTIDO DE LA U;59
-CIENEGA;Luis Eduardo Rodriguez Perez;Partido de la U;43
+CIENEGA;Luis Eduardo Rodriguez Perez;Centro Democrático;43
 CIENEGA;Partido Centro Democratico;Centro Democrático;38
 CIENEGA;Jose Alberto Moreno Villamil;Partido Conservador Colombiano;31
 CIENEGA;Nasly Judith Cardozo Londono;Cambio Radical;30
@@ -1629,7 +1629,7 @@ CIENEGA;Ingrid Bonelo Cadena;PARTIDO OPCION CIUDADANA;19
 CIENEGA;Movimiento Alternativo Indigena Y Social  Mais;MAIS;17
 CIENEGA;Luz Amanda Camargo Vargas;PARTIDO OPCION CIUDADANA;15
 CIENEGA;Orlando Vargas Arias;PARTIDO SOCIAL DE UNIDAD NACIONAL  PARTIDO DE LA U;14
-CIENEGA;Constanza Isabel Ramirez Acevedo;Partido de la U;13
+CIENEGA;Constanza Isabel Ramirez Acevedo;Cambio Radical;13
 CIENEGA;Fernando Florez Espinosa;Cambio Radical;12
 CIENEGA;Partido Social De Unidad Nacional  Partido De La U;Partido Social De Unidad Nacional  Partido De La U;12
 CIENEGA;Diana Carolina Pena Ramos;Centro Democrático;10
@@ -1709,7 +1709,7 @@ COMBITA;Gabriela Martinez Romero;Alianza Verde;73
 COMBITA;Fernando Florez Espinosa;Cambio Radical;58
 COMBITA;Hector Angel Ortiz Nunez;Centro Democrático;57
 COMBITA;Neyla Ruiz Correa;Alianza Verde;53
-COMBITA;Luis Eduardo Rodriguez Perez;Partido de la U;44
+COMBITA;Luis Eduardo Rodriguez Perez;Centro Democrático;44
 COMBITA;Luceidy Yasmith Rodriguez Contreras;MAIS;41
 COMBITA;Partido Liberal Colombiano;Partido Liberal Colombiano;40
 COMBITA;Luz Amanda Camargo Vargas;PARTIDO OPCION CIUDADANA;35
@@ -1717,7 +1717,7 @@ COMBITA;Humphrey Roa Sarmiento;Partido Conservador Colombiano;31
 COMBITA;Jose Alberto Moreno Villamil;Partido Conservador Colombiano;31
 COMBITA;Pablo Aristobulo Sierra Leon;Cambio Radical;30
 COMBITA;Edwin Fabian Orduz Diaz;Alianza Verde;29
-COMBITA;Constanza Isabel Ramirez Acevedo;Partido de la U;28
+COMBITA;Constanza Isabel Ramirez Acevedo;Cambio Radical;28
 COMBITA;Apuleyo Sanabria Vergara;Alianza Verde;26
 COMBITA;Partido Centro Democratico;Centro Democrático;25
 COMBITA;Diana Carolina Pena Ramos;Centro Democrático;24
@@ -1793,7 +1793,7 @@ COPER;Cristobal Rodriguez Hernandez;PARTIDO SOCIAL DE UNIDAD NACIONAL  PARTIDO D
 COPER;Jose Alberto Moreno Villamil;Partido Conservador Colombiano;66
 COPER;Partido Centro Democratico;Centro Democrático;43
 COPER;Luceidy Yasmith Rodriguez Contreras;MAIS;36
-COPER;Luis Eduardo Rodriguez Perez;Partido de la U;31
+COPER;Luis Eduardo Rodriguez Perez;Centro Democrático;31
 COPER;Partido Liberal Colombiano;Partido Liberal Colombiano;28
 COPER;Gustavo Hernan Puentes Diaz;Cambio Radical;27
 COPER;Nasly Judith Cardozo Londono;Cambio Radical;23
@@ -1841,7 +1841,7 @@ COPER;Alba Patricia Guerrero Ramirez;PARTIDO POLITICO MIRA;1
 COPER;Armando Buitrago Acevedo;PARTIDO OPCION CIUDADANA;1
 COPER;Aso Afroc De Asentamien Ancestral Municipio De San Pedro Afrosanpedro;Aso Afroc De Asentamien Ancestral Municipio De San Pedro Afrosanpedro;1
 COPER;Claudia Joan Polindara Romero;PARTIDO POLO DEMOCRATICO ALTERNATIVO;1
-COPER;Constanza Isabel Ramirez Acevedo;Partido de la U;1
+COPER;Constanza Isabel Ramirez Acevedo;Cambio Radical;1
 COPER;Diego Norberto Perez Rodriguez;PARTIDO POLITICO MIRA;1
 COPER;Francisco Javier Angulo Estacio;CONSEJO COMUNITARIO TABLON SALADO;1
 COPER;Fund Afrocolombiana Liberal De Desarrollo Social (Afrocodes);Fund Afrocolombiana Liberal De Desarrollo Social (Afrocodes);1
@@ -1860,7 +1860,7 @@ CORRALES;Wilmer Leal Perez;Alianza Verde;102
 CORRALES;Jairo Enrique Castiblanco Parra;PARTIDO SOCIAL DE UNIDAD NACIONAL  PARTIDO DE LA U;76
 CORRALES;Rafael Antonio Rojas Benavides;Centro Democrático;37
 CORRALES;Carlos Julio Velandia Sepulveda;Partido Liberal Colombiano;35
-CORRALES;Constanza Isabel Ramirez Acevedo;Partido de la U;31
+CORRALES;Constanza Isabel Ramirez Acevedo;Cambio Radical;31
 CORRALES;Neyla Ruiz Correa;Alianza Verde;31
 CORRALES;Giovanni Diaz Ramos;Alianza Verde;26
 CORRALES;Miguel Angel Garcia Perez;Partido Liberal Colombiano;18
@@ -1893,7 +1893,7 @@ CORRALES;Rosa Elvira Rivera Pulido;MAIS;4
 CORRALES;Anselmo Ortiz Patino;MAIS;3
 CORRALES;Gilberto Olarte Villamil;Partido Conservador Colombiano;3
 CORRALES;Jose Luis Suarez Parra;PARTIDO SOCIAL DE UNIDAD NACIONAL  PARTIDO DE LA U;3
-CORRALES;Luis Eduardo Rodriguez Perez;Partido de la U;3
+CORRALES;Luis Eduardo Rodriguez Perez;Centro Democrático;3
 CORRALES;Partido Opcion Ciudadana;Partido Opcion Ciudadana;3
 CORRALES;Partido Polo Democratico Alternativo;Partido Polo Democratico Alternativo;3
 CORRALES;Ana Margarita Velasquez Orjuela;Partido Liberal Colombiano;2
@@ -1924,7 +1924,7 @@ COVARACHIA;Humphrey Roa Sarmiento;Partido Conservador Colombiano;206
 COVARACHIA;Wilmer Leal Perez;Alianza Verde;169
 COVARACHIA;Rodrigo Arturo Rojas Lara;Partido Liberal Colombiano;96
 COVARACHIA;Partido Centro Democratico;Centro Democrático;54
-COVARACHIA;Constanza Isabel Ramirez Acevedo;Partido de la U;48
+COVARACHIA;Constanza Isabel Ramirez Acevedo;Cambio Radical;48
 COVARACHIA;Diana Carolina Pena Ramos;Centro Democrático;47
 COVARACHIA;Cristobal Rodriguez Hernandez;PARTIDO SOCIAL DE UNIDAD NACIONAL  PARTIDO DE LA U;44
 COVARACHIA;Rafael Antonio Rojas Benavides;Centro Democrático;43
@@ -1944,7 +1944,7 @@ COVARACHIA;Manuel Steven Alvarez Pulido;Centro Democrático;10
 COVARACHIA;Fernando Florez Espinosa;Cambio Radical;9
 COVARACHIA;Partido Social De Unidad Nacional  Partido De La U;Partido Social De Unidad Nacional  Partido De La U;8
 COVARACHIA;Apuleyo Sanabria Vergara;Alianza Verde;7
-COVARACHIA;Luis Eduardo Rodriguez Perez;Partido de la U;7
+COVARACHIA;Luis Eduardo Rodriguez Perez;Centro Democrático;7
 COVARACHIA;Olegario Hernandez Diaz;Partido Conservador Colombiano;7
 COVARACHIA;Cesar Augusto Pachon Achury;MAIS;6
 COVARACHIA;Claudia Joan Polindara Romero;PARTIDO POLO DEMOCRATICO ALTERNATIVO;6
@@ -1998,7 +1998,7 @@ CUBARA;Diana Carolina Pena Ramos;Centro Democrático;32
 CUBARA;Juvenal Arrieta Gonzalez;MAIS;30
 CUBARA;Ana Margarita Velasquez Orjuela;Partido Liberal Colombiano;27
 CUBARA;Partido Cambio Radical;Cambio Radical;27
-CUBARA;Constanza Isabel Ramirez Acevedo;Partido de la U;26
+CUBARA;Constanza Isabel Ramirez Acevedo;Cambio Radical;26
 CUBARA;Partido Alianza Verde;Alianza Verde;25
 CUBARA;Elsa Marlen Manrique Pulgar;Partido Liberal Colombiano;21
 CUBARA;Apuleyo Sanabria Vergara;Alianza Verde;19
@@ -2042,7 +2042,7 @@ CUBARA;Gustavo Heladio Torres Sanchez;MAIS;2
 CUBARA;Humberto Alfaro Munoz;PARTIDO POLO DEMOCRATICO ALTERNATIVO;2
 CUBARA;Ingrid Bonelo Cadena;PARTIDO OPCION CIUDADANA;2
 CUBARA;Kusuto Magende Cokumalu De Luruaco;Kusuto Magende Cokumalu De Luruaco;2
-CUBARA;Luis Eduardo Rodriguez Perez;Partido de la U;2
+CUBARA;Luis Eduardo Rodriguez Perez;Centro Democrático;2
 CUBARA;Partido Alianza Social Independiente;Alianza Social Independiente;2
 CUBARA;Partido Opcion Ciudadana;Partido Opcion Ciudadana;2
 CUBARA;Partido Union Patriotica;Partido Union Patriotica;2
@@ -2068,7 +2068,7 @@ CUCAITA;Jairo Pacheco Suarez;Partido Liberal Colombiano;152
 CUCAITA;Wilmer Leal Perez;Alianza Verde;112
 CUCAITA;Jairo Enrique Castiblanco Parra;PARTIDO SOCIAL DE UNIDAD NACIONAL  PARTIDO DE LA U;63
 CUCAITA;Movimiento Alternativo Indigena Y Social  Mais;MAIS;57
-CUCAITA;Luis Eduardo Rodriguez Perez;Partido de la U;33
+CUCAITA;Luis Eduardo Rodriguez Perez;Centro Democrático;33
 CUCAITA;Rodrigo Arturo Rojas Lara;Partido Liberal Colombiano;25
 CUCAITA;Carlos Julio Velandia Sepulveda;Partido Liberal Colombiano;22
 CUCAITA;Giovanni Diaz Ramos;Alianza Verde;22
@@ -2076,7 +2076,7 @@ CUCAITA;Hector Angel Ortiz Nunez;Centro Democrático;22
 CUCAITA;Rosa Elvira Rivera Pulido;MAIS;21
 CUCAITA;Partido Centro Democratico;Centro Democrático;18
 CUCAITA;Jose Alberto Moreno Villamil;Partido Conservador Colombiano;15
-CUCAITA;Constanza Isabel Ramirez Acevedo;Partido de la U;14
+CUCAITA;Constanza Isabel Ramirez Acevedo;Cambio Radical;14
 CUCAITA;Jairo Alonso Patino Balaguera;Cambio Radical;14
 CUCAITA;Luceidy Yasmith Rodriguez Contreras;MAIS;14
 CUCAITA;Luz Fany Zambrano Soraca;PARTIDO SOCIAL DE UNIDAD NACIONAL  PARTIDO DE LA U;14
@@ -2148,7 +2148,7 @@ CUITIVA;Carlos Julio Velandia Sepulveda;Partido Liberal Colombiano;31
 CUITIVA;Neyla Ruiz Correa;Alianza Verde;31
 CUITIVA;Ricardo Andres Rojas Lopez;Alianza Social Independiente;22
 CUITIVA;Diana Carolina Pena Ramos;Centro Democrático;19
-CUITIVA;Constanza Isabel Ramirez Acevedo;Partido de la U;17
+CUITIVA;Constanza Isabel Ramirez Acevedo;Cambio Radical;17
 CUITIVA;Jairo Enrique Castiblanco Parra;PARTIDO SOCIAL DE UNIDAD NACIONAL  PARTIDO DE LA U;15
 CUITIVA;Partido Conservador Colombiano;Partido Conservador Colombiano;12
 CUITIVA;Partido Alianza Verde;Alianza Verde;10
@@ -2170,7 +2170,7 @@ CUITIVA;Jairo Pacheco Suarez;Partido Liberal Colombiano;4
 CUITIVA;Luz Amanda Camargo Vargas;PARTIDO OPCION CIUDADANA;4
 CUITIVA;Diana Carolina Suarez Munoz;PARTIDO POLITICO MIRA;3
 CUITIVA;Jairo Alonso Patino Balaguera;Cambio Radical;3
-CUITIVA;Luis Eduardo Rodriguez Perez;Partido de la U;3
+CUITIVA;Luis Eduardo Rodriguez Perez;Centro Democrático;3
 CUITIVA;Partido Politico Mira;Partido Politico Mira;3
 CUITIVA;Rosa Elvira Rivera Pulido;MAIS;3
 CUITIVA;Temilda Fernandez Buitrago;PARTIDO SOCIAL DE UNIDAD NACIONAL  PARTIDO DE LA U;3
@@ -2197,9 +2197,9 @@ CUITIVA;Nini Johana Gutierrez Guerrero;Partido Conservador Colombiano;1
 CUITIVA;Pablo Aristobulo Sierra Leon;Cambio Radical;1
 CUITIVA;Rodulfo Ballesteros Alarcon;PARTIDO UNION PATRIOTICA;1
 CUITIVA;Hernan Banguero Andrade;CONSEJO COMUNITARIO LA MAMUNCIA;0
-DUITAMA;Constanza Isabel Ramirez Acevedo;Partido de la U;9741
+DUITAMA;Constanza Isabel Ramirez Acevedo;Cambio Radical;9741
 DUITAMA;Cesar Augusto Pachon Achury;MAIS;2922
-DUITAMA;Luis Eduardo Rodriguez Perez;Partido de la U;2874
+DUITAMA;Luis Eduardo Rodriguez Perez;Centro Democrático;2874
 DUITAMA;Rodrigo Arturo Rojas Lara;Partido Liberal Colombiano;2614
 DUITAMA;Wilmer Leal Perez;Alianza Verde;2156
 DUITAMA;Rafael Antonio Rojas Benavides;Centro Democrático;1550
@@ -2343,13 +2343,13 @@ EL COCUY;Partido Liberal Colombiano;Partido Liberal Colombiano;53
 EL COCUY;Wilmer Leal Perez;Alianza Verde;51
 EL COCUY;Miguel Angel Garcia Perez;Partido Liberal Colombiano;46
 EL COCUY;Nasly Judith Cardozo Londono;Cambio Radical;46
-EL COCUY;Luis Eduardo Rodriguez Perez;Partido de la U;38
+EL COCUY;Luis Eduardo Rodriguez Perez;Centro Democrático;38
 EL COCUY;Jairo Enrique Castiblanco Parra;PARTIDO SOCIAL DE UNIDAD NACIONAL  PARTIDO DE LA U;36
 EL COCUY;Partido Conservador Colombiano;Partido Conservador Colombiano;34
 EL COCUY;Diana Carolina Pena Ramos;Centro Democrático;33
 EL COCUY;Jose Alberto Moreno Villamil;Partido Conservador Colombiano;31
 EL COCUY;Rafael Antonio Rojas Benavides;Centro Democrático;27
-EL COCUY;Constanza Isabel Ramirez Acevedo;Partido de la U;20
+EL COCUY;Constanza Isabel Ramirez Acevedo;Cambio Radical;20
 EL COCUY;Partido Cambio Radical;Cambio Radical;19
 EL COCUY;Carlos Julio Velandia Sepulveda;Partido Liberal Colombiano;18
 EL COCUY;Nelly Amaya Carvajal;Centro Democrático;16
@@ -2417,8 +2417,8 @@ EL ESPINO;Partido Conservador Colombiano;Partido Conservador Colombiano;28
 EL ESPINO;Olegario Hernandez Diaz;Partido Conservador Colombiano;21
 EL ESPINO;Partido Alianza Verde;Alianza Verde;20
 EL ESPINO;Rodrigo Arturo Rojas Lara;Partido Liberal Colombiano;20
-EL ESPINO;Luis Eduardo Rodriguez Perez;Partido de la U;19
-EL ESPINO;Constanza Isabel Ramirez Acevedo;Partido de la U;13
+EL ESPINO;Luis Eduardo Rodriguez Perez;Centro Democrático;19
+EL ESPINO;Constanza Isabel Ramirez Acevedo;Cambio Radical;13
 EL ESPINO;Hector Angel Ortiz Nunez;Centro Democrático;12
 EL ESPINO;Nelly Amaya Carvajal;Centro Democrático;10
 EL ESPINO;Jose Alberto Moreno Villamil;Partido Conservador Colombiano;9
@@ -2474,7 +2474,7 @@ FIRAVITOBA;Wilmer Leal Perez;Alianza Verde;294
 FIRAVITOBA;Cristobal Rodriguez Hernandez;PARTIDO SOCIAL DE UNIDAD NACIONAL  PARTIDO DE LA U;219
 FIRAVITOBA;Cesar Augusto Pachon Achury;MAIS;154
 FIRAVITOBA;Gustavo Hernan Puentes Diaz;Cambio Radical;140
-FIRAVITOBA;Constanza Isabel Ramirez Acevedo;Partido de la U;132
+FIRAVITOBA;Constanza Isabel Ramirez Acevedo;Cambio Radical;132
 FIRAVITOBA;Jairo Enrique Castiblanco Parra;PARTIDO SOCIAL DE UNIDAD NACIONAL  PARTIDO DE LA U;120
 FIRAVITOBA;Humphrey Roa Sarmiento;Partido Conservador Colombiano;71
 FIRAVITOBA;Rodrigo Arturo Rojas Lara;Partido Liberal Colombiano;69
@@ -2489,7 +2489,7 @@ FIRAVITOBA;Partido Centro Democratico;Centro Democrático;27
 FIRAVITOBA;Partido Alianza Verde;Alianza Verde;26
 FIRAVITOBA;Partido Social De Unidad Nacional  Partido De La U;Partido Social De Unidad Nacional  Partido De La U;26
 FIRAVITOBA;Carlos Julio Velandia Sepulveda;Partido Liberal Colombiano;23
-FIRAVITOBA;Luis Eduardo Rodriguez Perez;Partido de la U;23
+FIRAVITOBA;Luis Eduardo Rodriguez Perez;Centro Democrático;23
 FIRAVITOBA;Rafael Antonio Rojas Benavides;Centro Democrático;22
 FIRAVITOBA;Fernando Florez Espinosa;Cambio Radical;20
 FIRAVITOBA;Olegario Hernandez Diaz;Partido Conservador Colombiano;20
@@ -2561,13 +2561,13 @@ FLORESTA;Neyla Ruiz Correa;Alianza Verde;114
 FLORESTA;Edwin Fabian Orduz Diaz;Alianza Verde;43
 FLORESTA;Cesar Augusto Pachon Achury;MAIS;42
 FLORESTA;Partido Alianza Verde;Alianza Verde;41
-FLORESTA;Constanza Isabel Ramirez Acevedo;Partido de la U;35
+FLORESTA;Constanza Isabel Ramirez Acevedo;Cambio Radical;35
 FLORESTA;Partido Cambio Radical;Cambio Radical;26
 FLORESTA;Partido Social De Unidad Nacional  Partido De La U;Partido Social De Unidad Nacional  Partido De La U;26
 FLORESTA;Olegario Hernandez Diaz;Partido Conservador Colombiano;17
 FLORESTA;Partido Centro Democratico;Centro Democrático;17
 FLORESTA;Miguel Angel Garcia Perez;Partido Liberal Colombiano;16
-FLORESTA;Luis Eduardo Rodriguez Perez;Partido de la U;15
+FLORESTA;Luis Eduardo Rodriguez Perez;Centro Democrático;15
 FLORESTA;Carlos Julio Velandia Sepulveda;Partido Liberal Colombiano;13
 FLORESTA;Fernando Florez Espinosa;Cambio Radical;13
 FLORESTA;Diana Carolina Pena Ramos;Centro Democrático;10
@@ -2641,13 +2641,13 @@ GACHANTIVA;Nelly Amaya Carvajal;Centro Democrático;8
 GACHANTIVA;Sulma Clemencia Torres Gallo;Partido Conservador Colombiano;7
 GACHANTIVA;Fernando Florez Espinosa;Cambio Radical;6
 GACHANTIVA;Ana Margarita Velasquez Orjuela;Partido Liberal Colombiano;5
-GACHANTIVA;Constanza Isabel Ramirez Acevedo;Partido de la U;5
+GACHANTIVA;Constanza Isabel Ramirez Acevedo;Cambio Radical;5
 GACHANTIVA;Eferson Augusto Otalora Cely;MAIS;5
 GACHANTIVA;Nini Johana Gutierrez Guerrero;Partido Conservador Colombiano;5
 GACHANTIVA;Olegario Hernandez Diaz;Partido Conservador Colombiano;5
 GACHANTIVA;Cristobal Rodriguez Hernandez;PARTIDO SOCIAL DE UNIDAD NACIONAL  PARTIDO DE LA U;4
 GACHANTIVA;Gilberto Olarte Villamil;Partido Conservador Colombiano;4
-GACHANTIVA;Luis Eduardo Rodriguez Perez;Partido de la U;4
+GACHANTIVA;Luis Eduardo Rodriguez Perez;Centro Democrático;4
 GACHANTIVA;Luz Fany Zambrano Soraca;PARTIDO SOCIAL DE UNIDAD NACIONAL  PARTIDO DE LA U;4
 GACHANTIVA;Manuel Steven Alvarez Pulido;Centro Democrático;4
 GACHANTIVA;Nasly Judith Cardozo Londono;Cambio Radical;4
@@ -2684,7 +2684,7 @@ GAMEZA;Wilmer Leal Perez;Alianza Verde;226
 GAMEZA;Cesar Augusto Pachon Achury;MAIS;197
 GAMEZA;Rodrigo Arturo Rojas Lara;Partido Liberal Colombiano;87
 GAMEZA;Humphrey Roa Sarmiento;Partido Conservador Colombiano;82
-GAMEZA;Constanza Isabel Ramirez Acevedo;Partido de la U;76
+GAMEZA;Constanza Isabel Ramirez Acevedo;Cambio Radical;76
 GAMEZA;Jairo Enrique Castiblanco Parra;PARTIDO SOCIAL DE UNIDAD NACIONAL  PARTIDO DE LA U;72
 GAMEZA;Neyla Ruiz Correa;Alianza Verde;54
 GAMEZA;Carlos Julio Velandia Sepulveda;Partido Liberal Colombiano;47
@@ -2708,7 +2708,7 @@ GAMEZA;Miguel Angel Garcia Perez;Partido Liberal Colombiano;11
 GAMEZA;Diana Carolina Pena Ramos;Centro Democrático;10
 GAMEZA;Elsa Marlen Manrique Pulgar;Partido Liberal Colombiano;9
 GAMEZA;Jairo Pacheco Suarez;Partido Liberal Colombiano;9
-GAMEZA;Luis Eduardo Rodriguez Perez;Partido de la U;9
+GAMEZA;Luis Eduardo Rodriguez Perez;Centro Democrático;9
 GAMEZA;Nasly Judith Cardozo Londono;Cambio Radical;9
 GAMEZA;Pablo Aristobulo Sierra Leon;Cambio Radical;8
 GAMEZA;Rafael Antonio Rojas Benavides;Centro Democrático;8
@@ -2761,7 +2761,7 @@ GARAGOA;Rodrigo Arturo Rojas Lara;Partido Liberal Colombiano;242
 GARAGOA;Nasly Judith Cardozo Londono;Cambio Radical;192
 GARAGOA;Gustavo Hernan Puentes Diaz;Cambio Radical;161
 GARAGOA;Partido Conservador Colombiano;Partido Conservador Colombiano;140
-GARAGOA;Constanza Isabel Ramirez Acevedo;Partido de la U;133
+GARAGOA;Constanza Isabel Ramirez Acevedo;Cambio Radical;133
 GARAGOA;Jairo Enrique Castiblanco Parra;PARTIDO SOCIAL DE UNIDAD NACIONAL  PARTIDO DE LA U;131
 GARAGOA;Partido Alianza Verde;Alianza Verde;111
 GARAGOA;Diana Carolina Pena Ramos;Centro Democrático;107
@@ -2781,7 +2781,7 @@ GARAGOA;Jose Alberto Moreno Villamil;Partido Conservador Colombiano;34
 GARAGOA;Nelly Amaya Carvajal;Centro Democrático;33
 GARAGOA;Rafael Antonio Rojas Benavides;Centro Democrático;33
 GARAGOA;Edwin Fabian Orduz Diaz;Alianza Verde;31
-GARAGOA;Luis Eduardo Rodriguez Perez;Partido de la U;26
+GARAGOA;Luis Eduardo Rodriguez Perez;Centro Democrático;26
 GARAGOA;Partido Social De Unidad Nacional  Partido De La U;Partido Social De Unidad Nacional  Partido De La U;26
 GARAGOA;Apuleyo Sanabria Vergara;Alianza Verde;23
 GARAGOA;Temilda Fernandez Buitrago;PARTIDO SOCIAL DE UNIDAD NACIONAL  PARTIDO DE LA U;23
@@ -2854,7 +2854,7 @@ GARAGOA;"Movimiento Todos Somos Colombia ""Tsc""";"Movimiento Todos Somos Colomb
 GARAGOA;"Org Social De Comunidades Negras ""Nelson Mandela""";"Org Social De Comunidades Negras ""Nelson Mandela""";1
 GARAGOA;Partido Union Patriotica;Partido Union Patriotica;1
 GARAGOA;Hernan Banguero Andrade;CONSEJO COMUNITARIO LA MAMUNCIA;0
-GUACAMAYAS;Luis Eduardo Rodriguez Perez;Partido de la U;394
+GUACAMAYAS;Luis Eduardo Rodriguez Perez;Centro Democrático;394
 GUACAMAYAS;Hector Angel Ortiz Nunez;Centro Democrático;58
 GUACAMAYAS;Partido Centro Democratico;Centro Democrático;44
 GUACAMAYAS;Jose Alberto Moreno Villamil;Partido Conservador Colombiano;37
@@ -2874,7 +2874,7 @@ GUACAMAYAS;Partido Cambio Radical;Cambio Radical;7
 GUACAMAYAS;Carlos Julio Velandia Sepulveda;Partido Liberal Colombiano;6
 GUACAMAYAS;Manuel Steven Alvarez Pulido;Centro Democrático;6
 GUACAMAYAS;Nasly Judith Cardozo Londono;Cambio Radical;6
-GUACAMAYAS;Constanza Isabel Ramirez Acevedo;Partido de la U;5
+GUACAMAYAS;Constanza Isabel Ramirez Acevedo;Cambio Radical;5
 GUACAMAYAS;Cristobal Rodriguez Hernandez;PARTIDO SOCIAL DE UNIDAD NACIONAL  PARTIDO DE LA U;5
 GUACAMAYAS;Orlando Vargas Arias;PARTIDO SOCIAL DE UNIDAD NACIONAL  PARTIDO DE LA U;5
 GUACAMAYAS;Oscar Julian Chaparro Rojas;PARTIDO POLITICO MIRA;5
@@ -2928,7 +2928,7 @@ GUATEQUE;Partido Conservador Colombiano;Partido Conservador Colombiano;46
 GUATEQUE;Rafael Antonio Rojas Benavides;Centro Democrático;42
 GUATEQUE;Sulma Clemencia Torres Gallo;Partido Conservador Colombiano;37
 GUATEQUE;Giovanni Diaz Ramos;Alianza Verde;35
-GUATEQUE;Constanza Isabel Ramirez Acevedo;Partido de la U;27
+GUATEQUE;Constanza Isabel Ramirez Acevedo;Cambio Radical;27
 GUATEQUE;Apuleyo Sanabria Vergara;Alianza Verde;25
 GUATEQUE;Elsa Marlen Manrique Pulgar;Partido Liberal Colombiano;25
 GUATEQUE;Rosa Elvira Rivera Pulido;MAIS;20
@@ -2945,7 +2945,7 @@ GUATEQUE;Jairo Pacheco Suarez;Partido Liberal Colombiano;14
 GUATEQUE;Olegario Hernandez Diaz;Partido Conservador Colombiano;14
 GUATEQUE;Neyla Ruiz Correa;Alianza Verde;13
 GUATEQUE;Temilda Fernandez Buitrago;PARTIDO SOCIAL DE UNIDAD NACIONAL  PARTIDO DE LA U;13
-GUATEQUE;Luis Eduardo Rodriguez Perez;Partido de la U;11
+GUATEQUE;Luis Eduardo Rodriguez Perez;Centro Democrático;11
 GUATEQUE;Consejo Comunitario La Mamuncia;Consejo Comunitario La Mamuncia;9
 GUATEQUE;Edwin Fabian Orduz Diaz;Alianza Verde;9
 GUATEQUE;Eferson Augusto Otalora Cely;MAIS;9
@@ -3014,7 +3014,7 @@ GUAYATA;Diana Carolina Pena Ramos;Centro Democrático;22
 GUAYATA;Carlos Julio Velandia Sepulveda;Partido Liberal Colombiano;18
 GUAYATA;Partido Centro Democratico;Centro Democrático;17
 GUAYATA;Gabriela Martinez Romero;Alianza Verde;16
-GUAYATA;Constanza Isabel Ramirez Acevedo;Partido de la U;12
+GUAYATA;Constanza Isabel Ramirez Acevedo;Cambio Radical;12
 GUAYATA;Jairo Enrique Castiblanco Parra;PARTIDO SOCIAL DE UNIDAD NACIONAL  PARTIDO DE LA U;11
 GUAYATA;Partido Politico Mira;Partido Politico Mira;11
 GUAYATA;Cesar Augusto Pachon Achury;MAIS;10
@@ -3067,7 +3067,7 @@ GUICAN DE LA SIERRA;Gustavo Hernan Puentes Diaz;Cambio Radical;165
 GUICAN DE LA SIERRA;Hector Angel Ortiz Nunez;Centro Democrático;130
 GUICAN DE LA SIERRA;Wilmer Leal Perez;Alianza Verde;127
 GUICAN DE LA SIERRA;Partido Centro Democratico;Centro Democrático;69
-GUICAN DE LA SIERRA;Luis Eduardo Rodriguez Perez;Partido de la U;61
+GUICAN DE LA SIERRA;Luis Eduardo Rodriguez Perez;Centro Democrático;61
 GUICAN DE LA SIERRA;Luceidy Yasmith Rodriguez Contreras;MAIS;40
 GUICAN DE LA SIERRA;Cesar Augusto Pachon Achury;MAIS;39
 GUICAN DE LA SIERRA;Humphrey Roa Sarmiento;Partido Conservador Colombiano;39
@@ -3092,7 +3092,7 @@ GUICAN DE LA SIERRA;Movimiento Alternativo Indigena Y Social  Mais;MAIS;6
 GUICAN DE LA SIERRA;Nasly Judith Cardozo Londono;Cambio Radical;6
 GUICAN DE LA SIERRA;Neyla Ruiz Correa;Alianza Verde;6
 GUICAN DE LA SIERRA;Partido Liberal Colombiano;Partido Liberal Colombiano;5
-GUICAN DE LA SIERRA;Constanza Isabel Ramirez Acevedo;Partido de la U;4
+GUICAN DE LA SIERRA;Constanza Isabel Ramirez Acevedo;Cambio Radical;4
 GUICAN DE LA SIERRA;Cristobal Rodriguez Hernandez;PARTIDO SOCIAL DE UNIDAD NACIONAL  PARTIDO DE LA U;4
 GUICAN DE LA SIERRA;Diego Norberto Perez Rodriguez;PARTIDO POLITICO MIRA;4
 GUICAN DE LA SIERRA;Edwin Fabian Orduz Diaz;Alianza Verde;4
@@ -3143,7 +3143,7 @@ IZA;Partido Alianza Verde;Alianza Verde;23
 IZA;Partido Centro Democratico;Centro Democrático;23
 IZA;Pablo Aristobulo Sierra Leon;Cambio Radical;19
 IZA;Hector Angel Ortiz Nunez;Centro Democrático;18
-IZA;Luis Eduardo Rodriguez Perez;Partido de la U;17
+IZA;Luis Eduardo Rodriguez Perez;Centro Democrático;17
 IZA;Cristobal Rodriguez Hernandez;PARTIDO SOCIAL DE UNIDAD NACIONAL  PARTIDO DE LA U;11
 IZA;Diana Carolina Pena Ramos;Centro Democrático;11
 IZA;Jairo Enrique Castiblanco Parra;PARTIDO SOCIAL DE UNIDAD NACIONAL  PARTIDO DE LA U;11
@@ -3154,7 +3154,7 @@ IZA;Edwin Fabian Orduz Diaz;Alianza Verde;7
 IZA;Luz Fany Zambrano Soraca;PARTIDO SOCIAL DE UNIDAD NACIONAL  PARTIDO DE LA U;7
 IZA;Nelly Amaya Carvajal;Centro Democrático;7
 IZA;Cesar Giovanny Guanumen Pacheco;PARTIDO UNION PATRIOTICA;6
-IZA;Constanza Isabel Ramirez Acevedo;Partido de la U;6
+IZA;Constanza Isabel Ramirez Acevedo;Cambio Radical;6
 IZA;Jairo Alexander Piza Carreno;Alianza Social Independiente;6
 IZA;Miguel Angel Garcia Perez;Partido Liberal Colombiano;6
 IZA;Movimiento Alternativo Indigena Y Social  Mais;MAIS;6
@@ -3230,9 +3230,9 @@ JENESANO;Partido Social De Unidad Nacional  Partido De La U;Partido Social De Un
 JENESANO;Fernando Florez Espinosa;Cambio Radical;13
 JENESANO;Partido Politico Mira;Partido Politico Mira;12
 JENESANO;Jairo Alonso Patino Balaguera;Cambio Radical;11
-JENESANO;Luis Eduardo Rodriguez Perez;Partido de la U;11
+JENESANO;Luis Eduardo Rodriguez Perez;Centro Democrático;11
 JENESANO;Nelly Amaya Carvajal;Centro Democrático;11
-JENESANO;Constanza Isabel Ramirez Acevedo;Partido de la U;10
+JENESANO;Constanza Isabel Ramirez Acevedo;Cambio Radical;10
 JENESANO;Eferson Augusto Otalora Cely;MAIS;10
 JENESANO;Rosa Elvira Rivera Pulido;MAIS;10
 JENESANO;Elsa Marlen Manrique Pulgar;Partido Liberal Colombiano;9
@@ -3304,12 +3304,12 @@ JERICO;Carlos Julio Velandia Sepulveda;Partido Liberal Colombiano;30
 JERICO;Partido Cambio Radical;Cambio Radical;30
 JERICO;Partido Social De Unidad Nacional  Partido De La U;Partido Social De Unidad Nacional  Partido De La U;29
 JERICO;Diana Carolina Pena Ramos;Centro Democrático;25
-JERICO;Luis Eduardo Rodriguez Perez;Partido de la U;24
+JERICO;Luis Eduardo Rodriguez Perez;Centro Democrático;24
 JERICO;Nelly Amaya Carvajal;Centro Democrático;23
 JERICO;Neyla Ruiz Correa;Alianza Verde;22
 JERICO;Edwin Fabian Orduz Diaz;Alianza Verde;21
 JERICO;Partido Conservador Colombiano;Partido Conservador Colombiano;21
-JERICO;Constanza Isabel Ramirez Acevedo;Partido de la U;20
+JERICO;Constanza Isabel Ramirez Acevedo;Cambio Radical;20
 JERICO;Jose Luis Suarez Parra;PARTIDO SOCIAL DE UNIDAD NACIONAL  PARTIDO DE LA U;17
 JERICO;Gabriela Martinez Romero;Alianza Verde;15
 JERICO;Olegario Hernandez Diaz;Partido Conservador Colombiano;14
@@ -3380,7 +3380,7 @@ LA CAPILLA;Hector Angel Ortiz Nunez;Centro Democrático;25
 LA CAPILLA;Jairo Enrique Castiblanco Parra;PARTIDO SOCIAL DE UNIDAD NACIONAL  PARTIDO DE LA U;25
 LA CAPILLA;Rodrigo Arturo Rojas Lara;Partido Liberal Colombiano;25
 LA CAPILLA;Partido Centro Democratico;Centro Democrático;16
-LA CAPILLA;Constanza Isabel Ramirez Acevedo;Partido de la U;15
+LA CAPILLA;Constanza Isabel Ramirez Acevedo;Cambio Radical;15
 LA CAPILLA;Diana Carolina Pena Ramos;Centro Democrático;14
 LA CAPILLA;Neyla Ruiz Correa;Alianza Verde;12
 LA CAPILLA;Edwin Fabian Orduz Diaz;Alianza Verde;11
@@ -3450,8 +3450,8 @@ LA UVITA;Luceidy Yasmith Rodriguez Contreras;MAIS;21
 LA UVITA;Nasly Judith Cardozo Londono;Cambio Radical;21
 LA UVITA;Diana Carolina Pena Ramos;Centro Democrático;18
 LA UVITA;Cesar Augusto Pachon Achury;MAIS;16
-LA UVITA;Luis Eduardo Rodriguez Perez;Partido de la U;15
-LA UVITA;Constanza Isabel Ramirez Acevedo;Partido de la U;14
+LA UVITA;Luis Eduardo Rodriguez Perez;Centro Democrático;15
+LA UVITA;Constanza Isabel Ramirez Acevedo;Cambio Radical;14
 LA UVITA;Nelly Amaya Carvajal;Centro Democrático;14
 LA UVITA;Gabriela Martinez Romero;Alianza Verde;12
 LA UVITA;Edwin Fabian Orduz Diaz;Alianza Verde;11
@@ -3502,7 +3502,7 @@ LA VICTORIA;Cristobal Rodriguez Hernandez;PARTIDO SOCIAL DE UNIDAD NACIONAL  PAR
 LA VICTORIA;Nasly Judith Cardozo Londono;Cambio Radical;19
 LA VICTORIA;Wilmer Leal Perez;Alianza Verde;16
 LA VICTORIA;Gustavo Hernan Puentes Diaz;Cambio Radical;15
-LA VICTORIA;Luis Eduardo Rodriguez Perez;Partido de la U;9
+LA VICTORIA;Luis Eduardo Rodriguez Perez;Centro Democrático;9
 LA VICTORIA;Temilda Fernandez Buitrago;PARTIDO SOCIAL DE UNIDAD NACIONAL  PARTIDO DE LA U;9
 LA VICTORIA;Partido Cambio Radical;Cambio Radical;8
 LA VICTORIA;Partido Social De Unidad Nacional  Partido De La U;Partido Social De Unidad Nacional  Partido De La U;8
@@ -3528,7 +3528,7 @@ LA VICTORIA;Rodrigo Arturo Rojas Lara;Partido Liberal Colombiano;2
 LA VICTORIA;Carlos Julio Velandia Sepulveda;Partido Liberal Colombiano;1
 LA VICTORIA;Consejo Comunitario La Mamuncia;Consejo Comunitario La Mamuncia;1
 LA VICTORIA;Consejo Comunitario Mayor De Certegui;Consejo Comunitario Mayor De Certegui;1
-LA VICTORIA;Constanza Isabel Ramirez Acevedo;Partido de la U;1
+LA VICTORIA;Constanza Isabel Ramirez Acevedo;Cambio Radical;1
 LA VICTORIA;Fundacion Laborar Por Colombia Fundalabor;Fundacion Laborar Por Colombia Fundalabor;1
 LA VICTORIA;Gilberto Olarte Villamil;Partido Conservador Colombiano;1
 LA VICTORIA;Giovanni Diaz Ramos;Alianza Verde;1
@@ -3558,7 +3558,7 @@ LABRANZAGRANDE;Partido Centro Democratico;Centro Democrático;5
 LABRANZAGRANDE;Rafael Antonio Rojas Benavides;Centro Democrático;5
 LABRANZAGRANDE;Fernando Florez Espinosa;Cambio Radical;4
 LABRANZAGRANDE;Cesar Augusto Pachon Achury;MAIS;3
-LABRANZAGRANDE;Constanza Isabel Ramirez Acevedo;Partido de la U;3
+LABRANZAGRANDE;Constanza Isabel Ramirez Acevedo;Cambio Radical;3
 LABRANZAGRANDE;Jairo Enrique Castiblanco Parra;PARTIDO SOCIAL DE UNIDAD NACIONAL  PARTIDO DE LA U;3
 LABRANZAGRANDE;Olegario Hernandez Diaz;Partido Conservador Colombiano;3
 LABRANZAGRANDE;Agencia Afrocolombiana Empresa Asociativa De Trabajo Acneat;Agencia Afrocolombiana Empresa Asociativa De Trabajo Acneat;2
@@ -3598,14 +3598,14 @@ MACANAL;Wilmer Leal Perez;Alianza Verde;187
 MACANAL;Pablo Aristobulo Sierra Leon;Cambio Radical;157
 MACANAL;Jairo Enrique Castiblanco Parra;PARTIDO SOCIAL DE UNIDAD NACIONAL  PARTIDO DE LA U;99
 MACANAL;Gustavo Hernan Puentes Diaz;Cambio Radical;74
-MACANAL;Luis Eduardo Rodriguez Perez;Partido de la U;65
+MACANAL;Luis Eduardo Rodriguez Perez;Centro Democrático;65
 MACANAL;Hector Angel Ortiz Nunez;Centro Democrático;62
 MACANAL;Cesar Augusto Pachon Achury;MAIS;60
 MACANAL;Oscar Julian Chaparro Rojas;PARTIDO POLITICO MIRA;49
 MACANAL;Partido Alianza Verde;Alianza Verde;35
 MACANAL;Partido Conservador Colombiano;Partido Conservador Colombiano;35
 MACANAL;Diana Carolina Pena Ramos;Centro Democrático;28
-MACANAL;Constanza Isabel Ramirez Acevedo;Partido de la U;27
+MACANAL;Constanza Isabel Ramirez Acevedo;Cambio Radical;27
 MACANAL;Partido Centro Democratico;Centro Democrático;24
 MACANAL;Partido Cambio Radical;Cambio Radical;22
 MACANAL;Nasly Judith Cardozo Londono;Cambio Radical;20
@@ -3684,11 +3684,11 @@ MARIPI;Apuleyo Sanabria Vergara;Alianza Verde;16
 MARIPI;Cesar Augusto Pachon Achury;MAIS;12
 MARIPI;Diana Carolina Pena Ramos;Centro Democrático;12
 MARIPI;Olegario Hernandez Diaz;Partido Conservador Colombiano;12
-MARIPI;Luis Eduardo Rodriguez Perez;Partido de la U;11
+MARIPI;Luis Eduardo Rodriguez Perez;Centro Democrático;11
 MARIPI;Jairo Pacheco Suarez;Partido Liberal Colombiano;10
 MARIPI;Consejo Comunitario La Mamuncia;Consejo Comunitario La Mamuncia;9
 MARIPI;Rodrigo Arturo Rojas Lara;Partido Liberal Colombiano;9
-MARIPI;Constanza Isabel Ramirez Acevedo;Partido de la U;8
+MARIPI;Constanza Isabel Ramirez Acevedo;Cambio Radical;8
 MARIPI;Jose Luis Suarez Parra;PARTIDO SOCIAL DE UNIDAD NACIONAL  PARTIDO DE LA U;8
 MARIPI;Giovanni Diaz Ramos;Alianza Verde;7
 MARIPI;Luceidy Yasmith Rodriguez Contreras;MAIS;7
@@ -3749,9 +3749,9 @@ MIRAFLORES;Diana Carolina Pena Ramos;Centro Democrático;22
 MIRAFLORES;Giovanni Diaz Ramos;Alianza Verde;22
 MIRAFLORES;Fernando Florez Espinosa;Cambio Radical;16
 MIRAFLORES;Movimiento Alternativo Indigena Y Social  Mais;MAIS;16
-MIRAFLORES;Constanza Isabel Ramirez Acevedo;Partido de la U;15
+MIRAFLORES;Constanza Isabel Ramirez Acevedo;Cambio Radical;15
 MIRAFLORES;Jairo Pacheco Suarez;Partido Liberal Colombiano;13
-MIRAFLORES;Luis Eduardo Rodriguez Perez;Partido de la U;12
+MIRAFLORES;Luis Eduardo Rodriguez Perez;Centro Democrático;12
 MIRAFLORES;Partido Politico Mira;Partido Politico Mira;12
 MIRAFLORES;Ana Margarita Velasquez Orjuela;Partido Liberal Colombiano;11
 MIRAFLORES;Luz Fany Zambrano Soraca;PARTIDO SOCIAL DE UNIDAD NACIONAL  PARTIDO DE LA U;11
@@ -3824,14 +3824,14 @@ MONGUA;Rodrigo Arturo Rojas Lara;Partido Liberal Colombiano;45
 MONGUA;Manuel Steven Alvarez Pulido;Centro Democrático;39
 MONGUA;Nasly Judith Cardozo Londono;Cambio Radical;35
 MONGUA;Partido Alianza Verde;Alianza Verde;34
-MONGUA;Constanza Isabel Ramirez Acevedo;Partido de la U;33
+MONGUA;Constanza Isabel Ramirez Acevedo;Cambio Radical;33
 MONGUA;Nelly Amaya Carvajal;Centro Democrático;25
 MONGUA;Partido Cambio Radical;Cambio Radical;25
 MONGUA;Olegario Hernandez Diaz;Partido Conservador Colombiano;22
 MONGUA;Rosa Elvira Rivera Pulido;MAIS;21
 MONGUA;Edwin Fabian Orduz Diaz;Alianza Verde;15
 MONGUA;Juan Fernando Jimenez Rodriguez;Alianza Social Independiente;15
-MONGUA;Luis Eduardo Rodriguez Perez;Partido de la U;15
+MONGUA;Luis Eduardo Rodriguez Perez;Centro Democrático;15
 MONGUA;Partido Conservador Colombiano;Partido Conservador Colombiano;15
 MONGUA;Apuleyo Sanabria Vergara;Alianza Verde;14
 MONGUA;Luz Amanda Camargo Vargas;PARTIDO OPCION CIUDADANA;13
@@ -3880,7 +3880,7 @@ MONGUA;Uaizsacor;Uaizsacor;1
 MONGUI;Wilmer Leal Perez;Alianza Verde;409
 MONGUI;Cesar Augusto Pachon Achury;MAIS;207
 MONGUI;Fernando Florez Espinosa;Cambio Radical;103
-MONGUI;Luis Eduardo Rodriguez Perez;Partido de la U;88
+MONGUI;Luis Eduardo Rodriguez Perez;Centro Democrático;88
 MONGUI;Neyla Ruiz Correa;Alianza Verde;59
 MONGUI;Rodrigo Arturo Rojas Lara;Partido Liberal Colombiano;52
 MONGUI;Gustavo Hernan Puentes Diaz;Cambio Radical;44
@@ -3889,7 +3889,7 @@ MONGUI;Partido Centro Democratico;Centro Democrático;35
 MONGUI;Humphrey Roa Sarmiento;Partido Conservador Colombiano;33
 MONGUI;Manuel Steven Alvarez Pulido;Centro Democrático;26
 MONGUI;German Suarez Bernal;PARTIDO POLO DEMOCRATICO ALTERNATIVO;22
-MONGUI;Constanza Isabel Ramirez Acevedo;Partido de la U;21
+MONGUI;Constanza Isabel Ramirez Acevedo;Cambio Radical;21
 MONGUI;Partido Alianza Verde;Alianza Verde;21
 MONGUI;Claudia Joan Polindara Romero;PARTIDO POLO DEMOCRATICO ALTERNATIVO;20
 MONGUI;Diana Carolina Pena Ramos;Centro Democrático;18
@@ -3963,7 +3963,7 @@ MONIQUIRA;Partido Centro Democratico;Centro Democrático;185
 MONIQUIRA;Partido Conservador Colombiano;Partido Conservador Colombiano;170
 MONIQUIRA;Diana Carolina Pena Ramos;Centro Democrático;157
 MONIQUIRA;Rodrigo Arturo Rojas Lara;Partido Liberal Colombiano;152
-MONIQUIRA;Luis Eduardo Rodriguez Perez;Partido de la U;109
+MONIQUIRA;Luis Eduardo Rodriguez Perez;Centro Democrático;109
 MONIQUIRA;Partido Alianza Verde;Alianza Verde;96
 MONIQUIRA;Rafael Antonio Rojas Benavides;Centro Democrático;90
 MONIQUIRA;Nelly Amaya Carvajal;Centro Democrático;89
@@ -3973,7 +3973,7 @@ MONIQUIRA;Olegario Hernandez Diaz;Partido Conservador Colombiano;81
 MONIQUIRA;Partido Cambio Radical;Cambio Radical;77
 MONIQUIRA;Partido Social De Unidad Nacional  Partido De La U;Partido Social De Unidad Nacional  Partido De La U;76
 MONIQUIRA;Diego Norberto Perez Rodriguez;PARTIDO POLITICO MIRA;72
-MONIQUIRA;Constanza Isabel Ramirez Acevedo;Partido de la U;58
+MONIQUIRA;Constanza Isabel Ramirez Acevedo;Cambio Radical;58
 MONIQUIRA;Giovanni Diaz Ramos;Alianza Verde;57
 MONIQUIRA;Cristobal Rodriguez Hernandez;PARTIDO SOCIAL DE UNIDAD NACIONAL  PARTIDO DE LA U;56
 MONIQUIRA;Edwin Fabian Orduz Diaz;Alianza Verde;56
@@ -4077,7 +4077,7 @@ MOTAVITA;Partido Cambio Radical;Cambio Radical;16
 MOTAVITA;Movimiento Alternativo Indigena Y Social  Mais;MAIS;15
 MOTAVITA;Diana Carolina Pena Ramos;Centro Democrático;14
 MOTAVITA;Partido Social De Unidad Nacional  Partido De La U;Partido Social De Unidad Nacional  Partido De La U;12
-MOTAVITA;Constanza Isabel Ramirez Acevedo;Partido de la U;11
+MOTAVITA;Constanza Isabel Ramirez Acevedo;Cambio Radical;11
 MOTAVITA;Elsa Marlen Manrique Pulgar;Partido Liberal Colombiano;11
 MOTAVITA;Humphrey Roa Sarmiento;Partido Conservador Colombiano;11
 MOTAVITA;Jose Alberto Moreno Villamil;Partido Conservador Colombiano;10
@@ -4104,7 +4104,7 @@ MOTAVITA;Temilda Fernandez Buitrago;PARTIDO SOCIAL DE UNIDAD NACIONAL  PARTIDO D
 MOTAVITA;Alba Patricia Guerrero Ramirez;PARTIDO POLITICO MIRA;4
 MOTAVITA;Hector Angel Ortiz Nunez;Centro Democrático;4
 MOTAVITA;Ingrid Bonelo Cadena;PARTIDO OPCION CIUDADANA;4
-MOTAVITA;Luis Eduardo Rodriguez Perez;Partido de la U;4
+MOTAVITA;Luis Eduardo Rodriguez Perez;Centro Democrático;4
 MOTAVITA;Martha Patricia Villalobos Ramirez;PARTIDO POLITICO MIRA;4
 MOTAVITA;Partido Polo Democratico Alternativo;Partido Polo Democratico Alternativo;4
 MOTAVITA;Andrea Esperanza Salazar Rojas;PARTIDO POLO DEMOCRATICO ALTERNATIVO;3
@@ -4139,7 +4139,7 @@ MUZO;Jose Alberto Moreno Villamil;Partido Conservador Colombiano;195
 MUZO;Partido Centro Democratico;Centro Democrático;173
 MUZO;Wilmer Leal Perez;Alianza Verde;136
 MUZO;Nasly Judith Cardozo Londono;Cambio Radical;110
-MUZO;Luis Eduardo Rodriguez Perez;Partido de la U;56
+MUZO;Luis Eduardo Rodriguez Perez;Centro Democrático;56
 MUZO;Partido Conservador Colombiano;Partido Conservador Colombiano;42
 MUZO;Diana Carolina Pena Ramos;Centro Democrático;39
 MUZO;Carlos Julio Velandia Sepulveda;Partido Liberal Colombiano;37
@@ -4158,7 +4158,7 @@ MUZO;Sulma Clemencia Torres Gallo;Partido Conservador Colombiano;19
 MUZO;Cesar Augusto Pachon Achury;MAIS;18
 MUZO;Rafael Antonio Rojas Benavides;Centro Democrático;18
 MUZO;Partido Liberal Colombiano;Partido Liberal Colombiano;15
-MUZO;Constanza Isabel Ramirez Acevedo;Partido de la U;13
+MUZO;Constanza Isabel Ramirez Acevedo;Cambio Radical;13
 MUZO;Jose Luis Suarez Parra;PARTIDO SOCIAL DE UNIDAD NACIONAL  PARTIDO DE LA U;13
 MUZO;Consejo Comunitario La Mamuncia;Consejo Comunitario La Mamuncia;12
 MUZO;Jairo Enrique Castiblanco Parra;PARTIDO SOCIAL DE UNIDAD NACIONAL  PARTIDO DE LA U;12
@@ -4228,7 +4228,7 @@ NOBSA;Cesar Augusto Pachon Achury;MAIS;1107
 NOBSA;Wilmer Leal Perez;Alianza Verde;881
 NOBSA;Gustavo Hernan Puentes Diaz;Cambio Radical;571
 NOBSA;Jairo Enrique Castiblanco Parra;PARTIDO SOCIAL DE UNIDAD NACIONAL  PARTIDO DE LA U;435
-NOBSA;Constanza Isabel Ramirez Acevedo;Partido de la U;305
+NOBSA;Constanza Isabel Ramirez Acevedo;Cambio Radical;305
 NOBSA;Humphrey Roa Sarmiento;Partido Conservador Colombiano;250
 NOBSA;Rodrigo Arturo Rojas Lara;Partido Liberal Colombiano;238
 NOBSA;Cristobal Rodriguez Hernandez;PARTIDO SOCIAL DE UNIDAD NACIONAL  PARTIDO DE LA U;194
@@ -4241,7 +4241,7 @@ NOBSA;Neyla Ruiz Correa;Alianza Verde;97
 NOBSA;Movimiento Alternativo Indigena Y Social  Mais;MAIS;84
 NOBSA;Pablo Aristobulo Sierra Leon;Cambio Radical;83
 NOBSA;Luz Fany Zambrano Soraca;PARTIDO SOCIAL DE UNIDAD NACIONAL  PARTIDO DE LA U;79
-NOBSA;Luis Eduardo Rodriguez Perez;Partido de la U;76
+NOBSA;Luis Eduardo Rodriguez Perez;Centro Democrático;76
 NOBSA;Partido Alianza Verde;Alianza Verde;76
 NOBSA;Partido Cambio Radical;Cambio Radical;70
 NOBSA;Fernando Florez Espinosa;Cambio Radical;69
@@ -4324,7 +4324,7 @@ NUEVO COLON;Diana Carolina Suarez Munoz;PARTIDO POLITICO MIRA;87
 NUEVO COLON;Partido Alianza Verde;Alianza Verde;69
 NUEVO COLON;Carlos Julio Velandia Sepulveda;Partido Liberal Colombiano;63
 NUEVO COLON;Gustavo Hernan Puentes Diaz;Cambio Radical;63
-NUEVO COLON;Constanza Isabel Ramirez Acevedo;Partido de la U;56
+NUEVO COLON;Constanza Isabel Ramirez Acevedo;Cambio Radical;56
 NUEVO COLON;Jairo Enrique Castiblanco Parra;PARTIDO SOCIAL DE UNIDAD NACIONAL  PARTIDO DE LA U;49
 NUEVO COLON;Jairo Pacheco Suarez;Partido Liberal Colombiano;37
 NUEVO COLON;Partido Liberal Colombiano;Partido Liberal Colombiano;37
@@ -4343,7 +4343,7 @@ NUEVO COLON;Partido Centro Democratico;Centro Democrático;14
 NUEVO COLON;Neyla Ruiz Correa;Alianza Verde;13
 NUEVO COLON;Humphrey Roa Sarmiento;Partido Conservador Colombiano;12
 NUEVO COLON;Fernando Florez Espinosa;Cambio Radical;11
-NUEVO COLON;Luis Eduardo Rodriguez Perez;Partido de la U;9
+NUEVO COLON;Luis Eduardo Rodriguez Perez;Centro Democrático;9
 NUEVO COLON;Luz Fany Zambrano Soraca;PARTIDO SOCIAL DE UNIDAD NACIONAL  PARTIDO DE LA U;9
 NUEVO COLON;Partido Conservador Colombiano;Partido Conservador Colombiano;9
 NUEVO COLON;Partido Polo Democratico Alternativo;Partido Polo Democratico Alternativo;9
@@ -4406,7 +4406,7 @@ OICATA;Jairo Pacheco Suarez;Partido Liberal Colombiano;47
 OICATA;Edwin Fabian Orduz Diaz;Alianza Verde;39
 OICATA;Jairo Enrique Castiblanco Parra;PARTIDO SOCIAL DE UNIDAD NACIONAL  PARTIDO DE LA U;36
 OICATA;Partido Alianza Verde;Alianza Verde;32
-OICATA;Luis Eduardo Rodriguez Perez;Partido de la U;30
+OICATA;Luis Eduardo Rodriguez Perez;Centro Democrático;30
 OICATA;Nasly Judith Cardozo Londono;Cambio Radical;30
 OICATA;Hector Angel Ortiz Nunez;Centro Democrático;27
 OICATA;Humphrey Roa Sarmiento;Partido Conservador Colombiano;21
@@ -4433,7 +4433,7 @@ OICATA;Partido Cambio Radical;Cambio Radical;9
 OICATA;Partido Liberal Colombiano;Partido Liberal Colombiano;9
 OICATA;Partido Conservador Colombiano;Partido Conservador Colombiano;8
 OICATA;Gustavo Heladio Torres Sanchez;MAIS;7
-OICATA;Constanza Isabel Ramirez Acevedo;Partido de la U;6
+OICATA;Constanza Isabel Ramirez Acevedo;Cambio Radical;6
 OICATA;Jairo Alonso Patino Balaguera;Cambio Radical;6
 OICATA;Manuel Steven Alvarez Pulido;Centro Democrático;5
 OICATA;Nelly Amaya Carvajal;Centro Democrático;5
@@ -4486,7 +4486,7 @@ OTANCHE;Martha Patricia Villalobos Ramirez;PARTIDO POLITICO MIRA;52
 OTANCHE;Rosa Elvira Rivera Pulido;MAIS;51
 OTANCHE;Apuleyo Sanabria Vergara;Alianza Verde;49
 OTANCHE;Gustavo Hernan Puentes Diaz;Cambio Radical;46
-OTANCHE;Luis Eduardo Rodriguez Perez;Partido de la U;45
+OTANCHE;Luis Eduardo Rodriguez Perez;Centro Democrático;45
 OTANCHE;Partido Cambio Radical;Cambio Radical;45
 OTANCHE;Partido Conservador Colombiano;Partido Conservador Colombiano;44
 OTANCHE;Gabriela Martinez Romero;Alianza Verde;37
@@ -4494,7 +4494,7 @@ OTANCHE;Eferson Augusto Otalora Cely;MAIS;34
 OTANCHE;Humphrey Roa Sarmiento;Partido Conservador Colombiano;34
 OTANCHE;Cristobal Rodriguez Hernandez;PARTIDO SOCIAL DE UNIDAD NACIONAL  PARTIDO DE LA U;31
 OTANCHE;Partido Alianza Verde;Alianza Verde;26
-OTANCHE;Constanza Isabel Ramirez Acevedo;Partido de la U;25
+OTANCHE;Constanza Isabel Ramirez Acevedo;Cambio Radical;25
 OTANCHE;Diana Carolina Pena Ramos;Centro Democrático;25
 OTANCHE;Rodrigo Arturo Rojas Lara;Partido Liberal Colombiano;24
 OTANCHE;Cesar Augusto Pachon Achury;MAIS;19
@@ -4561,7 +4561,7 @@ PACHAVITA;Fernando Florez Espinosa;Cambio Radical;36
 PACHAVITA;Partido Alianza Verde;Alianza Verde;32
 PACHAVITA;Partido Conservador Colombiano;Partido Conservador Colombiano;27
 PACHAVITA;Cesar Augusto Pachon Achury;MAIS;17
-PACHAVITA;Constanza Isabel Ramirez Acevedo;Partido de la U;14
+PACHAVITA;Constanza Isabel Ramirez Acevedo;Cambio Radical;14
 PACHAVITA;Partido Centro Democratico;Centro Democrático;13
 PACHAVITA;Diana Carolina Pena Ramos;Centro Democrático;9
 PACHAVITA;Gabriela Martinez Romero;Alianza Verde;8
@@ -4581,7 +4581,7 @@ PACHAVITA;Nasly Judith Cardozo Londono;Cambio Radical;4
 PACHAVITA;Olegario Hernandez Diaz;Partido Conservador Colombiano;4
 PACHAVITA;Partido Social De Unidad Nacional  Partido De La U;Partido Social De Unidad Nacional  Partido De La U;4
 PACHAVITA;Jairo Enrique Castiblanco Parra;PARTIDO SOCIAL DE UNIDAD NACIONAL  PARTIDO DE LA U;3
-PACHAVITA;Luis Eduardo Rodriguez Perez;Partido de la U;3
+PACHAVITA;Luis Eduardo Rodriguez Perez;Centro Democrático;3
 PACHAVITA;Nini Johana Gutierrez Guerrero;Partido Conservador Colombiano;3
 PACHAVITA;Rodrigo Arturo Rojas Lara;Partido Liberal Colombiano;3
 PACHAVITA;Claudia Joan Polindara Romero;PARTIDO POLO DEMOCRATICO ALTERNATIVO;2
@@ -4639,7 +4639,7 @@ PAEZ;Orlando Vargas Arias;PARTIDO SOCIAL DE UNIDAD NACIONAL  PARTIDO DE LA U;8
 PAEZ;Jairo Pacheco Suarez;Partido Liberal Colombiano;7
 PAEZ;Temilda Fernandez Buitrago;PARTIDO SOCIAL DE UNIDAD NACIONAL  PARTIDO DE LA U;7
 PAEZ;Anselmo Ortiz Patino;MAIS;6
-PAEZ;Luis Eduardo Rodriguez Perez;Partido de la U;6
+PAEZ;Luis Eduardo Rodriguez Perez;Centro Democrático;6
 PAEZ;Miguel Angel Garcia Perez;Partido Liberal Colombiano;6
 PAEZ;Movimiento Alternativo Indigena Y Social  Mais;MAIS;6
 PAEZ;Neyla Ruiz Correa;Alianza Verde;6
@@ -4669,7 +4669,7 @@ PAEZ;Rodulfo Ballesteros Alarcon;PARTIDO UNION PATRIOTICA;2
 PAEZ;Rosa Elvira Rivera Pulido;MAIS;2
 PAEZ;Agencia Afrocolombiana Empresa Asociativa De Trabajo Acneat;Agencia Afrocolombiana Empresa Asociativa De Trabajo Acneat;1
 PAEZ;Consejo Comunitario Mayor De Certegui;Consejo Comunitario Mayor De Certegui;1
-PAEZ;Constanza Isabel Ramirez Acevedo;Partido de la U;1
+PAEZ;Constanza Isabel Ramirez Acevedo;Cambio Radical;1
 PAEZ;Corporacion Poder Ciudadano;Corporacion Poder Ciudadano;1
 PAEZ;Diego Norberto Perez Rodriguez;PARTIDO POLITICO MIRA;1
 PAEZ;Fundacion Taita Zipa;Fundacion Taita Zipa;1
@@ -4688,7 +4688,7 @@ PAEZ;Hernan Banguero Andrade;CONSEJO COMUNITARIO LA MAMUNCIA;0
 PAIPA;Wilmer Leal Perez;Alianza Verde;3181
 PAIPA;Rodrigo Arturo Rojas Lara;Partido Liberal Colombiano;951
 PAIPA;Cesar Augusto Pachon Achury;MAIS;710
-PAIPA;Constanza Isabel Ramirez Acevedo;Partido de la U;615
+PAIPA;Constanza Isabel Ramirez Acevedo;Cambio Radical;615
 PAIPA;Luz Amanda Camargo Vargas;PARTIDO OPCION CIUDADANA;603
 PAIPA;Fernando Florez Espinosa;Cambio Radical;347
 PAIPA;Partido Alianza Verde;Alianza Verde;318
@@ -4699,7 +4699,7 @@ PAIPA;Oscar Julian Chaparro Rojas;PARTIDO POLITICO MIRA;265
 PAIPA;Jairo Enrique Castiblanco Parra;PARTIDO SOCIAL DE UNIDAD NACIONAL  PARTIDO DE LA U;244
 PAIPA;Pablo Aristobulo Sierra Leon;Cambio Radical;207
 PAIPA;Humphrey Roa Sarmiento;Partido Conservador Colombiano;167
-PAIPA;Luis Eduardo Rodriguez Perez;Partido de la U;167
+PAIPA;Luis Eduardo Rodriguez Perez;Centro Democrático;167
 PAIPA;Jose Alberto Moreno Villamil;Partido Conservador Colombiano;160
 PAIPA;Nasly Judith Cardozo Londono;Cambio Radical;143
 PAIPA;Neyla Ruiz Correa;Alianza Verde;137
@@ -4816,10 +4816,10 @@ PAJARITO;Humphrey Roa Sarmiento;Partido Conservador Colombiano;15
 PAJARITO;Partido Alianza Verde;Alianza Verde;15
 PAJARITO;Luz Fany Zambrano Soraca;PARTIDO SOCIAL DE UNIDAD NACIONAL  PARTIDO DE LA U;9
 PAJARITO;Nelly Amaya Carvajal;Centro Democrático;9
-PAJARITO;Constanza Isabel Ramirez Acevedo;Partido de la U;8
+PAJARITO;Constanza Isabel Ramirez Acevedo;Cambio Radical;8
 PAJARITO;Carlos Julio Velandia Sepulveda;Partido Liberal Colombiano;6
 PAJARITO;Consejo Comunitario La Mamuncia;Consejo Comunitario La Mamuncia;6
-PAJARITO;Luis Eduardo Rodriguez Perez;Partido de la U;6
+PAJARITO;Luis Eduardo Rodriguez Perez;Centro Democrático;6
 PAJARITO;Neyla Ruiz Correa;Alianza Verde;6
 PAJARITO;Gabriela Martinez Romero;Alianza Verde;5
 PAJARITO;Giovanni Diaz Ramos;Alianza Verde;5
@@ -4869,7 +4869,7 @@ PANQUEBA;Humphrey Roa Sarmiento;Partido Conservador Colombiano;26
 PANQUEBA;Partido Alianza Verde;Alianza Verde;26
 PANQUEBA;Partido Centro Democratico;Centro Democrático;24
 PANQUEBA;Nelly Amaya Carvajal;Centro Democrático;23
-PANQUEBA;Luis Eduardo Rodriguez Perez;Partido de la U;22
+PANQUEBA;Luis Eduardo Rodriguez Perez;Centro Democrático;22
 PANQUEBA;Cesar Augusto Pachon Achury;MAIS;15
 PANQUEBA;Rafael Antonio Rojas Benavides;Centro Democrático;15
 PANQUEBA;Neyla Ruiz Correa;Alianza Verde;13
@@ -4897,7 +4897,7 @@ PANQUEBA;German Suarez Bernal;PARTIDO POLO DEMOCRATICO ALTERNATIVO;2
 PANQUEBA;Giovanni Diaz Ramos;Alianza Verde;2
 PANQUEBA;Ana Margarita Velasquez Orjuela;Partido Liberal Colombiano;1
 PANQUEBA;Carlos Horacio Giraldo Ospina;PARTIDO POLO DEMOCRATICO ALTERNATIVO;1
-PANQUEBA;Constanza Isabel Ramirez Acevedo;Partido de la U;1
+PANQUEBA;Constanza Isabel Ramirez Acevedo;Cambio Radical;1
 PANQUEBA;Diego Norberto Perez Rodriguez;PARTIDO POLITICO MIRA;1
 PANQUEBA;Elsa Marlen Manrique Pulgar;Partido Liberal Colombiano;1
 PANQUEBA;Gilberto Olarte Villamil;Partido Conservador Colombiano;1
@@ -4939,11 +4939,11 @@ PAUNA;Eferson Augusto Otalora Cely;MAIS;17
 PAUNA;Partido Cambio Radical;Cambio Radical;17
 PAUNA;Apuleyo Sanabria Vergara;Alianza Verde;14
 PAUNA;Gustavo Hernan Puentes Diaz;Cambio Radical;14
-PAUNA;Constanza Isabel Ramirez Acevedo;Partido de la U;13
+PAUNA;Constanza Isabel Ramirez Acevedo;Cambio Radical;13
 PAUNA;Cesar Augusto Pachon Achury;MAIS;12
 PAUNA;Giovanni Diaz Ramos;Alianza Verde;12
 PAUNA;Jose Luis Suarez Parra;PARTIDO SOCIAL DE UNIDAD NACIONAL  PARTIDO DE LA U;11
-PAUNA;Luis Eduardo Rodriguez Perez;Partido de la U;11
+PAUNA;Luis Eduardo Rodriguez Perez;Centro Democrático;11
 PAUNA;Partido Social De Unidad Nacional  Partido De La U;Partido Social De Unidad Nacional  Partido De La U;10
 PAUNA;Gilberto Olarte Villamil;Partido Conservador Colombiano;9
 PAUNA;Edwin Fabian Orduz Diaz;Alianza Verde;8
@@ -5011,8 +5011,8 @@ PAYA;Jairo Enrique Castiblanco Parra;PARTIDO SOCIAL DE UNIDAD NACIONAL  PARTIDO 
 PAYA;Gabriela Martinez Romero;Alianza Verde;8
 PAYA;Gustavo Hernan Puentes Diaz;Cambio Radical;8
 PAYA;Carlos Julio Velandia Sepulveda;Partido Liberal Colombiano;7
-PAYA;Constanza Isabel Ramirez Acevedo;Partido de la U;6
-PAYA;Luis Eduardo Rodriguez Perez;Partido de la U;6
+PAYA;Constanza Isabel Ramirez Acevedo;Cambio Radical;6
+PAYA;Luis Eduardo Rodriguez Perez;Centro Democrático;6
 PAYA;Cristobal Rodriguez Hernandez;PARTIDO SOCIAL DE UNIDAD NACIONAL  PARTIDO DE LA U;5
 PAYA;Fernando Florez Espinosa;Cambio Radical;5
 PAYA;Jairo Alexander Piza Carreno;Alianza Social Independiente;5
@@ -5050,9 +5050,9 @@ PAZ DE RIO;Neyla Ruiz Correa;Alianza Verde;50
 PAZ DE RIO;Edwin Fabian Orduz Diaz;Alianza Verde;47
 PAZ DE RIO;Jairo Enrique Castiblanco Parra;PARTIDO SOCIAL DE UNIDAD NACIONAL  PARTIDO DE LA U;45
 PAZ DE RIO;Jose Alberto Moreno Villamil;Partido Conservador Colombiano;41
-PAZ DE RIO;Constanza Isabel Ramirez Acevedo;Partido de la U;35
+PAZ DE RIO;Constanza Isabel Ramirez Acevedo;Cambio Radical;35
 PAZ DE RIO;Miguel Angel Garcia Perez;Partido Liberal Colombiano;33
-PAZ DE RIO;Luis Eduardo Rodriguez Perez;Partido de la U;30
+PAZ DE RIO;Luis Eduardo Rodriguez Perez;Centro Democrático;30
 PAZ DE RIO;Pablo Aristobulo Sierra Leon;Cambio Radical;26
 PAZ DE RIO;Jose Luis Suarez Parra;PARTIDO SOCIAL DE UNIDAD NACIONAL  PARTIDO DE LA U;20
 PAZ DE RIO;Carlos Julio Velandia Sepulveda;Partido Liberal Colombiano;15
@@ -5131,9 +5131,9 @@ PESCA;Rodrigo Arturo Rojas Lara;Partido Liberal Colombiano;203
 PESCA;Humphrey Roa Sarmiento;Partido Conservador Colombiano;161
 PESCA;Neyla Ruiz Correa;Alianza Verde;128
 PESCA;Hector Angel Ortiz Nunez;Centro Democrático;120
-PESCA;Luis Eduardo Rodriguez Perez;Partido de la U;119
+PESCA;Luis Eduardo Rodriguez Perez;Centro Democrático;119
 PESCA;Wilmer Leal Perez;Alianza Verde;84
-PESCA;Constanza Isabel Ramirez Acevedo;Partido de la U;65
+PESCA;Constanza Isabel Ramirez Acevedo;Cambio Radical;65
 PESCA;Nelly Amaya Carvajal;Centro Democrático;51
 PESCA;Giovanni Diaz Ramos;Alianza Verde;50
 PESCA;Nasly Judith Cardozo Londono;Cambio Radical;43
@@ -5220,7 +5220,7 @@ PISBA;Rafael Antonio Rojas Benavides;Centro Democrático;3
 PISBA;Gabriela Martinez Romero;Alianza Verde;2
 PISBA;Giovanni Diaz Ramos;Alianza Verde;2
 PISBA;Humphrey Roa Sarmiento;Partido Conservador Colombiano;2
-PISBA;Constanza Isabel Ramirez Acevedo;Partido de la U;1
+PISBA;Constanza Isabel Ramirez Acevedo;Cambio Radical;1
 PISBA;Cristobal Rodriguez Hernandez;PARTIDO SOCIAL DE UNIDAD NACIONAL  PARTIDO DE LA U;1
 PISBA;Edwin Fabian Orduz Diaz;Alianza Verde;1
 PISBA;Maria Cenaida Carreno Blanco;Alianza Social Independiente;1
@@ -5241,12 +5241,12 @@ PUERTO BOYACA;Partido Cambio Radical;Cambio Radical;469
 PUERTO BOYACA;Diana Carolina Pena Ramos;Centro Democrático;458
 PUERTO BOYACA;Partido Liberal Colombiano;Partido Liberal Colombiano;406
 PUERTO BOYACA;Partido Alianza Verde;Alianza Verde;395
-PUERTO BOYACA;Luis Eduardo Rodriguez Perez;Partido de la U;375
+PUERTO BOYACA;Luis Eduardo Rodriguez Perez;Centro Democrático;375
 PUERTO BOYACA;Jairo Enrique Castiblanco Parra;PARTIDO SOCIAL DE UNIDAD NACIONAL  PARTIDO DE LA U;351
 PUERTO BOYACA;Diego Norberto Perez Rodriguez;PARTIDO POLITICO MIRA;345
 PUERTO BOYACA;Cristobal Rodriguez Hernandez;PARTIDO SOCIAL DE UNIDAD NACIONAL  PARTIDO DE LA U;285
 PUERTO BOYACA;Humphrey Roa Sarmiento;Partido Conservador Colombiano;249
-PUERTO BOYACA;Constanza Isabel Ramirez Acevedo;Partido de la U;223
+PUERTO BOYACA;Constanza Isabel Ramirez Acevedo;Cambio Radical;223
 PUERTO BOYACA;Ingrid Bonelo Cadena;PARTIDO OPCION CIUDADANA;214
 PUERTO BOYACA;German Suarez Bernal;PARTIDO POLO DEMOCRATICO ALTERNATIVO;180
 PUERTO BOYACA;Pablo Aristobulo Sierra Leon;Cambio Radical;178
@@ -5366,7 +5366,7 @@ QUIPAMA;Hector Angel Ortiz Nunez;Centro Democrático;1173
 QUIPAMA;Partido Centro Democratico;Centro Democrático;129
 QUIPAMA;Cristobal Rodriguez Hernandez;PARTIDO SOCIAL DE UNIDAD NACIONAL  PARTIDO DE LA U;82
 QUIPAMA;Wilmer Leal Perez;Alianza Verde;66
-QUIPAMA;Luis Eduardo Rodriguez Perez;Partido de la U;55
+QUIPAMA;Luis Eduardo Rodriguez Perez;Centro Democrático;55
 QUIPAMA;Nasly Judith Cardozo Londono;Cambio Radical;44
 QUIPAMA;Jairo Enrique Castiblanco Parra;PARTIDO SOCIAL DE UNIDAD NACIONAL  PARTIDO DE LA U;38
 QUIPAMA;Apuleyo Sanabria Vergara;Alianza Verde;34
@@ -5404,7 +5404,7 @@ QUIPAMA;Nini Johana Gutierrez Guerrero;Partido Conservador Colombiano;3
 QUIPAMA;Alba Patricia Guerrero Ramirez;PARTIDO POLITICO MIRA;2
 QUIPAMA;Carlos Horacio Giraldo Ospina;PARTIDO POLO DEMOCRATICO ALTERNATIVO;2
 QUIPAMA;Consejo Comunitario La Mamuncia;Consejo Comunitario La Mamuncia;2
-QUIPAMA;Constanza Isabel Ramirez Acevedo;Partido de la U;2
+QUIPAMA;Constanza Isabel Ramirez Acevedo;Cambio Radical;2
 QUIPAMA;Gilberto Olarte Villamil;Partido Conservador Colombiano;2
 QUIPAMA;Humberto Alfaro Munoz;PARTIDO POLO DEMOCRATICO ALTERNATIVO;2
 QUIPAMA;Luz Fany Zambrano Soraca;PARTIDO SOCIAL DE UNIDAD NACIONAL  PARTIDO DE LA U;2
@@ -5444,7 +5444,7 @@ RAMIRIQUI;Jairo Enrique Castiblanco Parra;PARTIDO SOCIAL DE UNIDAD NACIONAL  PAR
 RAMIRIQUI;Partido Alianza Verde;Alianza Verde;60
 RAMIRIQUI;Humphrey Roa Sarmiento;Partido Conservador Colombiano;53
 RAMIRIQUI;Jose Alberto Moreno Villamil;Partido Conservador Colombiano;50
-RAMIRIQUI;Luis Eduardo Rodriguez Perez;Partido de la U;45
+RAMIRIQUI;Luis Eduardo Rodriguez Perez;Centro Democrático;45
 RAMIRIQUI;Nasly Judith Cardozo Londono;Cambio Radical;40
 RAMIRIQUI;Nelly Amaya Carvajal;Centro Democrático;37
 RAMIRIQUI;Partido Centro Democratico;Centro Democrático;37
@@ -5479,7 +5479,7 @@ RAMIRIQUI;Oscar Julian Chaparro Rojas;PARTIDO POLITICO MIRA;9
 RAMIRIQUI;Partido Politico Mira;Partido Politico Mira;9
 RAMIRIQUI;Rafael Antonio Rojas Benavides;Centro Democrático;9
 RAMIRIQUI;Rosa Elvira Rivera Pulido;MAIS;9
-RAMIRIQUI;Constanza Isabel Ramirez Acevedo;Partido de la U;7
+RAMIRIQUI;Constanza Isabel Ramirez Acevedo;Cambio Radical;7
 RAMIRIQUI;Diego Norberto Perez Rodriguez;PARTIDO POLITICO MIRA;7
 RAMIRIQUI;Juvenal Arrieta Gonzalez;MAIS;7
 RAMIRIQUI;Juan Fernando Jimenez Rodriguez;Alianza Social Independiente;6
@@ -5527,7 +5527,7 @@ RAMIRIQUI;"Org Social De Comunidades Negras ""Nelson Mandela""";"Org Social De C
 RAMIRIQUI;Partido Union Patriotica;Partido Union Patriotica;1
 RAMIRIQUI;Rodulfo Ballesteros Alarcon;PARTIDO UNION PATRIOTICA;1
 RAMIRIQUI;Hernan Banguero Andrade;CONSEJO COMUNITARIO LA MAMUNCIA;0
-RAQUIRA;Luis Eduardo Rodriguez Perez;Partido de la U;190
+RAQUIRA;Luis Eduardo Rodriguez Perez;Centro Democrático;190
 RAQUIRA;Jairo Enrique Castiblanco Parra;PARTIDO SOCIAL DE UNIDAD NACIONAL  PARTIDO DE LA U;179
 RAQUIRA;Wilmer Leal Perez;Alianza Verde;158
 RAQUIRA;Humphrey Roa Sarmiento;Partido Conservador Colombiano;85
@@ -5567,7 +5567,7 @@ RAQUIRA;Luz Fany Zambrano Soraca;PARTIDO SOCIAL DE UNIDAD NACIONAL  PARTIDO DE L
 RAQUIRA;Orlando Vargas Arias;PARTIDO SOCIAL DE UNIDAD NACIONAL  PARTIDO DE LA U;9
 RAQUIRA;Apuleyo Sanabria Vergara;Alianza Verde;8
 RAQUIRA;Eferson Augusto Otalora Cely;MAIS;8
-RAQUIRA;Constanza Isabel Ramirez Acevedo;Partido de la U;7
+RAQUIRA;Constanza Isabel Ramirez Acevedo;Cambio Radical;7
 RAQUIRA;Rosa Elvira Rivera Pulido;MAIS;7
 RAQUIRA;Sulma Clemencia Torres Gallo;Partido Conservador Colombiano;7
 RAQUIRA;Anselmo Ortiz Patino;MAIS;6
@@ -5629,13 +5629,13 @@ RONDON;Olegario Hernandez Diaz;Partido Conservador Colombiano;18
 RONDON;Edwin Fabian Orduz Diaz;Alianza Verde;17
 RONDON;Fernando Florez Espinosa;Cambio Radical;10
 RONDON;Partido Conservador Colombiano;Partido Conservador Colombiano;10
-RONDON;Constanza Isabel Ramirez Acevedo;Partido de la U;9
+RONDON;Constanza Isabel Ramirez Acevedo;Cambio Radical;9
 RONDON;Partido Alianza Verde;Alianza Verde;9
 RONDON;Diana Carolina Pena Ramos;Centro Democrático;8
 RONDON;Gabriela Martinez Romero;Alianza Verde;8
 RONDON;Orlando Vargas Arias;PARTIDO SOCIAL DE UNIDAD NACIONAL  PARTIDO DE LA U;8
 RONDON;Partido Social De Unidad Nacional  Partido De La U;Partido Social De Unidad Nacional  Partido De La U;8
-RONDON;Luis Eduardo Rodriguez Perez;Partido de la U;7
+RONDON;Luis Eduardo Rodriguez Perez;Centro Democrático;7
 RONDON;Partido Liberal Colombiano;Partido Liberal Colombiano;6
 RONDON;Movimiento Alternativo Indigena Y Social  Mais;MAIS;5
 RONDON;Neyla Ruiz Correa;Alianza Verde;5
@@ -5673,7 +5673,7 @@ SABOYA;Wilmer Leal Perez;Alianza Verde;744
 SABOYA;Humphrey Roa Sarmiento;Partido Conservador Colombiano;298
 SABOYA;Hector Angel Ortiz Nunez;Centro Democrático;295
 SABOYA;Rodrigo Arturo Rojas Lara;Partido Liberal Colombiano;238
-SABOYA;Luis Eduardo Rodriguez Perez;Partido de la U;215
+SABOYA;Luis Eduardo Rodriguez Perez;Centro Democrático;215
 SABOYA;Jose Alberto Moreno Villamil;Partido Conservador Colombiano;208
 SABOYA;Partido Alianza Verde;Alianza Verde;195
 SABOYA;Jairo Enrique Castiblanco Parra;PARTIDO SOCIAL DE UNIDAD NACIONAL  PARTIDO DE LA U;188
@@ -5697,7 +5697,7 @@ SABOYA;Jairo Pacheco Suarez;Partido Liberal Colombiano;24
 SABOYA;Jose Luis Suarez Parra;PARTIDO SOCIAL DE UNIDAD NACIONAL  PARTIDO DE LA U;24
 SABOYA;Gabriela Martinez Romero;Alianza Verde;21
 SABOYA;Movimiento Alternativo Indigena Y Social  Mais;MAIS;21
-SABOYA;Constanza Isabel Ramirez Acevedo;Partido de la U;20
+SABOYA;Constanza Isabel Ramirez Acevedo;Cambio Radical;20
 SABOYA;Edwin Fabian Orduz Diaz;Alianza Verde;20
 SABOYA;Giovanni Diaz Ramos;Alianza Verde;19
 SABOYA;Partido Cambio Radical;Cambio Radical;19
@@ -5787,7 +5787,7 @@ SACHICA;Partido Social De Unidad Nacional  Partido De La U;Partido Social De Uni
 SACHICA;Partido Politico Mira;Partido Politico Mira;24
 SACHICA;Humphrey Roa Sarmiento;Partido Conservador Colombiano;23
 SACHICA;Gustavo Hernan Puentes Diaz;Cambio Radical;22
-SACHICA;Constanza Isabel Ramirez Acevedo;Partido de la U;20
+SACHICA;Constanza Isabel Ramirez Acevedo;Cambio Radical;20
 SACHICA;Partido Alianza Verde;Alianza Verde;18
 SACHICA;Partido Liberal Colombiano;Partido Liberal Colombiano;18
 SACHICA;Andrea Esperanza Salazar Rojas;PARTIDO POLO DEMOCRATICO ALTERNATIVO;17
@@ -5795,7 +5795,7 @@ SACHICA;Diana Carolina Pena Ramos;Centro Democrático;17
 SACHICA;Partido Centro Democratico;Centro Democrático;17
 SACHICA;Partido Cambio Radical;Cambio Radical;16
 SACHICA;Cristobal Rodriguez Hernandez;PARTIDO SOCIAL DE UNIDAD NACIONAL  PARTIDO DE LA U;15
-SACHICA;Luis Eduardo Rodriguez Perez;Partido de la U;13
+SACHICA;Luis Eduardo Rodriguez Perez;Centro Democrático;13
 SACHICA;Anselmo Ortiz Patino;MAIS;12
 SACHICA;Diego Norberto Perez Rodriguez;PARTIDO POLITICO MIRA;12
 SACHICA;Claudia Joan Polindara Romero;PARTIDO POLO DEMOCRATICO ALTERNATIVO;11
@@ -5886,7 +5886,7 @@ SAMACA;Diana Carolina Pena Ramos;Centro Democrático;17
 SAMACA;Luz Fany Zambrano Soraca;PARTIDO SOCIAL DE UNIDAD NACIONAL  PARTIDO DE LA U;17
 SAMACA;Partido Politico Mira;Partido Politico Mira;17
 SAMACA;Olegario Hernandez Diaz;Partido Conservador Colombiano;16
-SAMACA;Luis Eduardo Rodriguez Perez;Partido de la U;12
+SAMACA;Luis Eduardo Rodriguez Perez;Centro Democrático;12
 SAMACA;Nasly Judith Cardozo Londono;Cambio Radical;12
 SAMACA;Rosa Elvira Rivera Pulido;MAIS;12
 SAMACA;Miguel Angel Garcia Perez;Partido Liberal Colombiano;9
@@ -5904,7 +5904,7 @@ SAMACA;Partido Polo Democratico Alternativo;Partido Polo Democratico Alternativo
 SAMACA;Rafaela Riano Rueda;PARTIDO UNION PATRIOTICA;7
 SAMACA;Abel David Jaramillo Largo;MAIS;6
 SAMACA;Consejo Comunitario La Mamuncia;Consejo Comunitario La Mamuncia;6
-SAMACA;Constanza Isabel Ramirez Acevedo;Partido de la U;6
+SAMACA;Constanza Isabel Ramirez Acevedo;Cambio Radical;6
 SAMACA;German Suarez Bernal;PARTIDO POLO DEMOCRATICO ALTERNATIVO;6
 SAMACA;Humberto Alfaro Munoz;PARTIDO POLO DEMOCRATICO ALTERNATIVO;6
 SAMACA;Jairo Alonso Patino Balaguera;Cambio Radical;6
@@ -5960,7 +5960,7 @@ SAN EDUARDO;Gustavo Hernan Puentes Diaz;Cambio Radical;7
 SAN EDUARDO;Jose Alberto Moreno Villamil;Partido Conservador Colombiano;7
 SAN EDUARDO;Cesar Augusto Pachon Achury;MAIS;4
 SAN EDUARDO;Jairo Pacheco Suarez;Partido Liberal Colombiano;4
-SAN EDUARDO;Luis Eduardo Rodriguez Perez;Partido de la U;4
+SAN EDUARDO;Luis Eduardo Rodriguez Perez;Centro Democrático;4
 SAN EDUARDO;Manuel Steven Alvarez Pulido;Centro Democrático;4
 SAN EDUARDO;Neyla Ruiz Correa;Alianza Verde;4
 SAN EDUARDO;Miguel Angel Garcia Perez;Partido Liberal Colombiano;3
@@ -5969,7 +5969,7 @@ SAN EDUARDO;Nelly Amaya Carvajal;Centro Democrático;3
 SAN EDUARDO;Olegario Hernandez Diaz;Partido Conservador Colombiano;3
 SAN EDUARDO;Ana Margarita Velasquez Orjuela;Partido Liberal Colombiano;2
 SAN EDUARDO;Consejo Comunitario Imbilpi Del Carmen;Consejo Comunitario Imbilpi Del Carmen;2
-SAN EDUARDO;Constanza Isabel Ramirez Acevedo;Partido de la U;2
+SAN EDUARDO;Constanza Isabel Ramirez Acevedo;Cambio Radical;2
 SAN EDUARDO;Diana Carolina Suarez Munoz;PARTIDO POLITICO MIRA;2
 SAN EDUARDO;Giovanni Diaz Ramos;Alianza Verde;2
 SAN EDUARDO;Movimiento Alternativo Indigena Y Social  Mais;MAIS;2
@@ -6011,7 +6011,7 @@ SAN JOSE DE PARE;Partido Cambio Radical;Cambio Radical;17
 SAN JOSE DE PARE;Partido Liberal Colombiano;Partido Liberal Colombiano;17
 SAN JOSE DE PARE;Neyla Ruiz Correa;Alianza Verde;16
 SAN JOSE DE PARE;Edwin Fabian Orduz Diaz;Alianza Verde;15
-SAN JOSE DE PARE;Constanza Isabel Ramirez Acevedo;Partido de la U;13
+SAN JOSE DE PARE;Constanza Isabel Ramirez Acevedo;Cambio Radical;13
 SAN JOSE DE PARE;Carlos Julio Velandia Sepulveda;Partido Liberal Colombiano;12
 SAN JOSE DE PARE;Olegario Hernandez Diaz;Partido Conservador Colombiano;12
 SAN JOSE DE PARE;Luz Fany Zambrano Soraca;PARTIDO SOCIAL DE UNIDAD NACIONAL  PARTIDO DE LA U;10
@@ -6021,7 +6021,7 @@ SAN JOSE DE PARE;Nelly Amaya Carvajal;Centro Democrático;8
 SAN JOSE DE PARE;Partido Conservador Colombiano;Partido Conservador Colombiano;8
 SAN JOSE DE PARE;Elsa Marlen Manrique Pulgar;Partido Liberal Colombiano;7
 SAN JOSE DE PARE;Jairo Pacheco Suarez;Partido Liberal Colombiano;7
-SAN JOSE DE PARE;Luis Eduardo Rodriguez Perez;Partido de la U;6
+SAN JOSE DE PARE;Luis Eduardo Rodriguez Perez;Centro Democrático;6
 SAN JOSE DE PARE;Apuleyo Sanabria Vergara;Alianza Verde;5
 SAN JOSE DE PARE;Jose Luis Suarez Parra;PARTIDO SOCIAL DE UNIDAD NACIONAL  PARTIDO DE LA U;5
 SAN JOSE DE PARE;Partido Politico Mira;Partido Politico Mira;5
@@ -6073,7 +6073,7 @@ SAN LUIS DE GACENO;Pablo Aristobulo Sierra Leon;Cambio Radical;102
 SAN LUIS DE GACENO;Humphrey Roa Sarmiento;Partido Conservador Colombiano;68
 SAN LUIS DE GACENO;Partido Centro Democratico;Centro Democrático;63
 SAN LUIS DE GACENO;Diana Carolina Pena Ramos;Centro Democrático;49
-SAN LUIS DE GACENO;Luis Eduardo Rodriguez Perez;Partido de la U;44
+SAN LUIS DE GACENO;Luis Eduardo Rodriguez Perez;Centro Democrático;44
 SAN LUIS DE GACENO;Nasly Judith Cardozo Londono;Cambio Radical;42
 SAN LUIS DE GACENO;Gustavo Hernan Puentes Diaz;Cambio Radical;33
 SAN LUIS DE GACENO;Carlos Julio Velandia Sepulveda;Partido Liberal Colombiano;27
@@ -6097,7 +6097,7 @@ SAN LUIS DE GACENO;Ana Margarita Velasquez Orjuela;Partido Liberal Colombiano;8
 SAN LUIS DE GACENO;Luz Fany Zambrano Soraca;PARTIDO SOCIAL DE UNIDAD NACIONAL  PARTIDO DE LA U;8
 SAN LUIS DE GACENO;Partido Opcion Ciudadana;Partido Opcion Ciudadana;8
 SAN LUIS DE GACENO;Consejo Comunitario Mayor De Certegui;Consejo Comunitario Mayor De Certegui;7
-SAN LUIS DE GACENO;Constanza Isabel Ramirez Acevedo;Partido de la U;6
+SAN LUIS DE GACENO;Constanza Isabel Ramirez Acevedo;Cambio Radical;6
 SAN LUIS DE GACENO;Jose Luis Suarez Parra;PARTIDO SOCIAL DE UNIDAD NACIONAL  PARTIDO DE LA U;6
 SAN LUIS DE GACENO;Alba Patricia Guerrero Ramirez;PARTIDO POLITICO MIRA;5
 SAN LUIS DE GACENO;Giovanni Diaz Ramos;Alianza Verde;5
@@ -6146,7 +6146,7 @@ SAN MATEO;Cristobal Rodriguez Hernandez;PARTIDO SOCIAL DE UNIDAD NACIONAL  PARTI
 SAN MATEO;Fernando Florez Espinosa;Cambio Radical;46
 SAN MATEO;Pablo Aristobulo Sierra Leon;Cambio Radical;45
 SAN MATEO;Diana Carolina Pena Ramos;Centro Democrático;37
-SAN MATEO;Luis Eduardo Rodriguez Perez;Partido de la U;31
+SAN MATEO;Luis Eduardo Rodriguez Perez;Centro Democrático;31
 SAN MATEO;Nasly Judith Cardozo Londono;Cambio Radical;27
 SAN MATEO;Nelly Amaya Carvajal;Centro Democrático;25
 SAN MATEO;Jairo Enrique Castiblanco Parra;PARTIDO SOCIAL DE UNIDAD NACIONAL  PARTIDO DE LA U;23
@@ -6154,7 +6154,7 @@ SAN MATEO;Partido Alianza Verde;Alianza Verde;22
 SAN MATEO;Rodrigo Arturo Rojas Lara;Partido Liberal Colombiano;20
 SAN MATEO;Olegario Hernandez Diaz;Partido Conservador Colombiano;17
 SAN MATEO;Partido Cambio Radical;Cambio Radical;17
-SAN MATEO;Constanza Isabel Ramirez Acevedo;Partido de la U;16
+SAN MATEO;Constanza Isabel Ramirez Acevedo;Cambio Radical;16
 SAN MATEO;Manuel Steven Alvarez Pulido;Centro Democrático;15
 SAN MATEO;Partido Conservador Colombiano;Partido Conservador Colombiano;15
 SAN MATEO;Jose Alberto Moreno Villamil;Partido Conservador Colombiano;13
@@ -6207,7 +6207,7 @@ SAN MIGUEL DE SEMA;Partido Centro Democratico;Centro Democrático;27
 SAN MIGUEL DE SEMA;Diana Carolina Pena Ramos;Centro Democrático;25
 SAN MIGUEL DE SEMA;Hector Angel Ortiz Nunez;Centro Democrático;23
 SAN MIGUEL DE SEMA;Partido Liberal Colombiano;Partido Liberal Colombiano;23
-SAN MIGUEL DE SEMA;Constanza Isabel Ramirez Acevedo;Partido de la U;19
+SAN MIGUEL DE SEMA;Constanza Isabel Ramirez Acevedo;Cambio Radical;19
 SAN MIGUEL DE SEMA;Carlos Julio Velandia Sepulveda;Partido Liberal Colombiano;18
 SAN MIGUEL DE SEMA;Elsa Marlen Manrique Pulgar;Partido Liberal Colombiano;17
 SAN MIGUEL DE SEMA;Partido Alianza Verde;Alianza Verde;17
@@ -6228,7 +6228,7 @@ SAN MIGUEL DE SEMA;Gabriela Martinez Romero;Alianza Verde;4
 SAN MIGUEL DE SEMA;Gilberto Olarte Villamil;Partido Conservador Colombiano;4
 SAN MIGUEL DE SEMA;Giovanni Diaz Ramos;Alianza Verde;4
 SAN MIGUEL DE SEMA;Juvenal Arrieta Gonzalez;MAIS;4
-SAN MIGUEL DE SEMA;Luis Eduardo Rodriguez Perez;Partido de la U;4
+SAN MIGUEL DE SEMA;Luis Eduardo Rodriguez Perez;Centro Democrático;4
 SAN MIGUEL DE SEMA;Neyla Ruiz Correa;Alianza Verde;4
 SAN MIGUEL DE SEMA;Nini Johana Gutierrez Guerrero;Partido Conservador Colombiano;4
 SAN MIGUEL DE SEMA;Apuleyo Sanabria Vergara;Alianza Verde;3
@@ -6281,7 +6281,7 @@ SAN PABLO DE BORBUR;Nasly Judith Cardozo Londono;Cambio Radical;77
 SAN PABLO DE BORBUR;Jose Alberto Moreno Villamil;Partido Conservador Colombiano;75
 SAN PABLO DE BORBUR;Rodrigo Arturo Rojas Lara;Partido Liberal Colombiano;63
 SAN PABLO DE BORBUR;Gustavo Hernan Puentes Diaz;Cambio Radical;58
-SAN PABLO DE BORBUR;Luis Eduardo Rodriguez Perez;Partido de la U;54
+SAN PABLO DE BORBUR;Luis Eduardo Rodriguez Perez;Centro Democrático;54
 SAN PABLO DE BORBUR;Partido Alianza Verde;Alianza Verde;47
 SAN PABLO DE BORBUR;Cristobal Rodriguez Hernandez;PARTIDO SOCIAL DE UNIDAD NACIONAL  PARTIDO DE LA U;44
 SAN PABLO DE BORBUR;Gabriela Martinez Romero;Alianza Verde;40
@@ -6304,7 +6304,7 @@ SAN PABLO DE BORBUR;Nelly Amaya Carvajal;Centro Democrático;9
 SAN PABLO DE BORBUR;German Suarez Bernal;PARTIDO POLO DEMOCRATICO ALTERNATIVO;8
 SAN PABLO DE BORBUR;Gustavo Heladio Torres Sanchez;MAIS;8
 SAN PABLO DE BORBUR;Ingrid Bonelo Cadena;PARTIDO OPCION CIUDADANA;8
-SAN PABLO DE BORBUR;Constanza Isabel Ramirez Acevedo;Partido de la U;7
+SAN PABLO DE BORBUR;Constanza Isabel Ramirez Acevedo;Cambio Radical;7
 SAN PABLO DE BORBUR;Olegario Hernandez Diaz;Partido Conservador Colombiano;7
 SAN PABLO DE BORBUR;Claudia Joan Polindara Romero;PARTIDO POLO DEMOCRATICO ALTERNATIVO;6
 SAN PABLO DE BORBUR;Gilberto Olarte Villamil;Partido Conservador Colombiano;6
@@ -6366,7 +6366,7 @@ SANTA MARIA;Diana Carolina Pena Ramos;Centro Democrático;27
 SANTA MARIA;Nasly Judith Cardozo Londono;Cambio Radical;21
 SANTA MARIA;German Bernardo Carlosama Lopez;MOVIMIENTO AUTORIDADES INDIGENAS DE COLOMBIA  AICO;17
 SANTA MARIA;Manuel Steven Alvarez Pulido;Centro Democrático;16
-SANTA MARIA;Constanza Isabel Ramirez Acevedo;Partido de la U;14
+SANTA MARIA;Constanza Isabel Ramirez Acevedo;Cambio Radical;14
 SANTA MARIA;Gabriela Martinez Romero;Alianza Verde;14
 SANTA MARIA;Partido Social De Unidad Nacional  Partido De La U;Partido Social De Unidad Nacional  Partido De La U;14
 SANTA MARIA;Partido Liberal Colombiano;Partido Liberal Colombiano;13
@@ -6379,7 +6379,7 @@ SANTA MARIA;Partido Conservador Colombiano;Partido Conservador Colombiano;7
 SANTA MARIA;Cristobal Rodriguez Hernandez;PARTIDO SOCIAL DE UNIDAD NACIONAL  PARTIDO DE LA U;6
 SANTA MARIA;Elsa Marlen Manrique Pulgar;Partido Liberal Colombiano;6
 SANTA MARIA;Gustavo Hernan Puentes Diaz;Cambio Radical;6
-SANTA MARIA;Luis Eduardo Rodriguez Perez;Partido de la U;6
+SANTA MARIA;Luis Eduardo Rodriguez Perez;Centro Democrático;6
 SANTA MARIA;Neyla Ruiz Correa;Alianza Verde;6
 SANTA MARIA;Apuleyo Sanabria Vergara;Alianza Verde;4
 SANTA MARIA;Claudia Joan Polindara Romero;PARTIDO POLO DEMOCRATICO ALTERNATIVO;4
@@ -6427,9 +6427,9 @@ SANTA ROSA DE VITERBO;Wilmer Leal Perez;Alianza Verde;370
 SANTA ROSA DE VITERBO;Rodrigo Arturo Rojas Lara;Partido Liberal Colombiano;365
 SANTA ROSA DE VITERBO;Cesar Augusto Pachon Achury;MAIS;310
 SANTA ROSA DE VITERBO;Humphrey Roa Sarmiento;Partido Conservador Colombiano;296
-SANTA ROSA DE VITERBO;Constanza Isabel Ramirez Acevedo;Partido de la U;255
+SANTA ROSA DE VITERBO;Constanza Isabel Ramirez Acevedo;Cambio Radical;255
 SANTA ROSA DE VITERBO;Gustavo Hernan Puentes Diaz;Cambio Radical;233
-SANTA ROSA DE VITERBO;Luis Eduardo Rodriguez Perez;Partido de la U;220
+SANTA ROSA DE VITERBO;Luis Eduardo Rodriguez Perez;Centro Democrático;220
 SANTA ROSA DE VITERBO;Nasly Judith Cardozo Londono;Cambio Radical;150
 SANTA ROSA DE VITERBO;Hector Angel Ortiz Nunez;Centro Democrático;139
 SANTA ROSA DE VITERBO;Jose Alberto Moreno Villamil;Partido Conservador Colombiano;124
@@ -6538,7 +6538,7 @@ SANTA SOFIA;Luz Fany Zambrano Soraca;PARTIDO SOCIAL DE UNIDAD NACIONAL  PARTIDO 
 SANTA SOFIA;Rosa Elvira Rivera Pulido;MAIS;12
 SANTA SOFIA;Carlos Julio Velandia Sepulveda;Partido Liberal Colombiano;11
 SANTA SOFIA;Gabriela Martinez Romero;Alianza Verde;11
-SANTA SOFIA;Constanza Isabel Ramirez Acevedo;Partido de la U;8
+SANTA SOFIA;Constanza Isabel Ramirez Acevedo;Cambio Radical;8
 SANTA SOFIA;Movimiento Alternativo Indigena Y Social  Mais;MAIS;8
 SANTA SOFIA;Olegario Hernandez Diaz;Partido Conservador Colombiano;8
 SANTA SOFIA;Partido Cambio Radical;Cambio Radical;8
@@ -6547,7 +6547,7 @@ SANTA SOFIA;Nasly Judith Cardozo Londono;Cambio Radical;6
 SANTA SOFIA;Rafael Antonio Rojas Benavides;Centro Democrático;6
 SANTA SOFIA;Apuleyo Sanabria Vergara;Alianza Verde;5
 SANTA SOFIA;Gilberto Olarte Villamil;Partido Conservador Colombiano;5
-SANTA SOFIA;Luis Eduardo Rodriguez Perez;Partido de la U;5
+SANTA SOFIA;Luis Eduardo Rodriguez Perez;Centro Democrático;5
 SANTA SOFIA;Manuel Steven Alvarez Pulido;Centro Democrático;5
 SANTA SOFIA;Sulma Clemencia Torres Gallo;Partido Conservador Colombiano;4
 SANTA SOFIA;Jairo Alonso Patino Balaguera;Cambio Radical;3
@@ -6600,7 +6600,7 @@ SANTANA;Jairo Enrique Castiblanco Parra;PARTIDO SOCIAL DE UNIDAD NACIONAL  PARTI
 SANTANA;Humphrey Roa Sarmiento;Partido Conservador Colombiano;68
 SANTANA;Partido Liberal Colombiano;Partido Liberal Colombiano;67
 SANTANA;Nasly Judith Cardozo Londono;Cambio Radical;65
-SANTANA;Luis Eduardo Rodriguez Perez;Partido de la U;64
+SANTANA;Luis Eduardo Rodriguez Perez;Centro Democrático;64
 SANTANA;Partido Alianza Verde;Alianza Verde;54
 SANTANA;Partido Cambio Radical;Cambio Radical;50
 SANTANA;Apuleyo Sanabria Vergara;Alianza Verde;43
@@ -6608,7 +6608,7 @@ SANTANA;Cesar Augusto Pachon Achury;MAIS;42
 SANTANA;Jose Alberto Moreno Villamil;Partido Conservador Colombiano;42
 SANTANA;Jairo Pacheco Suarez;Partido Liberal Colombiano;34
 SANTANA;Ana Margarita Velasquez Orjuela;Partido Liberal Colombiano;32
-SANTANA;Constanza Isabel Ramirez Acevedo;Partido de la U;31
+SANTANA;Constanza Isabel Ramirez Acevedo;Cambio Radical;31
 SANTANA;Partido Conservador Colombiano;Partido Conservador Colombiano;26
 SANTANA;Gabriela Martinez Romero;Alianza Verde;24
 SANTANA;Rafael Antonio Rojas Benavides;Centro Democrático;21
@@ -6676,14 +6676,14 @@ SANTANA;Rodulfo Ballesteros Alarcon;PARTIDO UNION PATRIOTICA;1
 SANTANA;Hernan Banguero Andrade;CONSEJO COMUNITARIO LA MAMUNCIA;0
 SATIVANORTE;Jose Luis Suarez Parra;PARTIDO SOCIAL DE UNIDAD NACIONAL  PARTIDO DE LA U;214
 SATIVANORTE;Hector Angel Ortiz Nunez;Centro Democrático;167
-SATIVANORTE;Luis Eduardo Rodriguez Perez;Partido de la U;86
+SATIVANORTE;Luis Eduardo Rodriguez Perez;Centro Democrático;86
 SATIVANORTE;Partido Centro Democratico;Centro Democrático;66
 SATIVANORTE;Wilmer Leal Perez;Alianza Verde;32
 SATIVANORTE;Elsa Marlen Manrique Pulgar;Partido Liberal Colombiano;27
 SATIVANORTE;Nasly Judith Cardozo Londono;Cambio Radical;24
 SATIVANORTE;Rodrigo Arturo Rojas Lara;Partido Liberal Colombiano;23
 SATIVANORTE;Cesar Augusto Pachon Achury;MAIS;22
-SATIVANORTE;Constanza Isabel Ramirez Acevedo;Partido de la U;21
+SATIVANORTE;Constanza Isabel Ramirez Acevedo;Cambio Radical;21
 SATIVANORTE;Jairo Enrique Castiblanco Parra;PARTIDO SOCIAL DE UNIDAD NACIONAL  PARTIDO DE LA U;20
 SATIVANORTE;Olegario Hernandez Diaz;Partido Conservador Colombiano;18
 SATIVANORTE;Partido Social De Unidad Nacional  Partido De La U;Partido Social De Unidad Nacional  Partido De La U;16
@@ -6744,13 +6744,13 @@ SATIVASUR;Wilmer Leal Perez;Alianza Verde;63
 SATIVASUR;Cesar Augusto Pachon Achury;MAIS;21
 SATIVASUR;Hector Angel Ortiz Nunez;Centro Democrático;18
 SATIVASUR;Partido Liberal Colombiano;Partido Liberal Colombiano;14
-SATIVASUR;Luis Eduardo Rodriguez Perez;Partido de la U;12
+SATIVASUR;Luis Eduardo Rodriguez Perez;Centro Democrático;12
 SATIVASUR;Rodrigo Arturo Rojas Lara;Partido Liberal Colombiano;11
 SATIVASUR;Jose Alberto Moreno Villamil;Partido Conservador Colombiano;8
 SATIVASUR;Nelly Amaya Carvajal;Centro Democrático;6
 SATIVASUR;Partido Alianza Verde;Alianza Verde;6
 SATIVASUR;Partido Social De Unidad Nacional  Partido De La U;Partido Social De Unidad Nacional  Partido De La U;6
-SATIVASUR;Constanza Isabel Ramirez Acevedo;Partido de la U;5
+SATIVASUR;Constanza Isabel Ramirez Acevedo;Cambio Radical;5
 SATIVASUR;Edwin Fabian Orduz Diaz;Alianza Verde;5
 SATIVASUR;Miguel Angel Garcia Perez;Partido Liberal Colombiano;4
 SATIVASUR;Partido Centro Democratico;Centro Democrático;4
@@ -6794,7 +6794,7 @@ SIACHOQUE;Gabriela Martinez Romero;Alianza Verde;38
 SIACHOQUE;Olegario Hernandez Diaz;Partido Conservador Colombiano;37
 SIACHOQUE;Fernando Florez Espinosa;Cambio Radical;28
 SIACHOQUE;Luceidy Yasmith Rodriguez Contreras;MAIS;27
-SIACHOQUE;Luis Eduardo Rodriguez Perez;Partido de la U;23
+SIACHOQUE;Luis Eduardo Rodriguez Perez;Centro Democrático;23
 SIACHOQUE;Partido Cambio Radical;Cambio Radical;22
 SIACHOQUE;Jose Alberto Moreno Villamil;Partido Conservador Colombiano;21
 SIACHOQUE;Movimiento Alternativo Indigena Y Social  Mais;MAIS;21
@@ -6807,7 +6807,7 @@ SIACHOQUE;Neyla Ruiz Correa;Alianza Verde;15
 SIACHOQUE;Partido Conservador Colombiano;Partido Conservador Colombiano;15
 SIACHOQUE;Cristobal Rodriguez Hernandez;PARTIDO SOCIAL DE UNIDAD NACIONAL  PARTIDO DE LA U;14
 SIACHOQUE;Manuel Steven Alvarez Pulido;Centro Democrático;13
-SIACHOQUE;Constanza Isabel Ramirez Acevedo;Partido de la U;11
+SIACHOQUE;Constanza Isabel Ramirez Acevedo;Cambio Radical;11
 SIACHOQUE;Partido Social De Unidad Nacional  Partido De La U;Partido Social De Unidad Nacional  Partido De La U;10
 SIACHOQUE;Rafael Antonio Rojas Benavides;Centro Democrático;10
 SIACHOQUE;Claudia Joan Polindara Romero;PARTIDO POLO DEMOCRATICO ALTERNATIVO;9
@@ -6869,7 +6869,7 @@ SIACHOQUE;Hernan Banguero Andrade;CONSEJO COMUNITARIO LA MAMUNCIA;0
 SOATA;Rodrigo Arturo Rojas Lara;Partido Liberal Colombiano;646
 SOATA;Hector Angel Ortiz Nunez;Centro Democrático;456
 SOATA;Wilmer Leal Perez;Alianza Verde;318
-SOATA;Luis Eduardo Rodriguez Perez;Partido de la U;211
+SOATA;Luis Eduardo Rodriguez Perez;Centro Democrático;211
 SOATA;Humphrey Roa Sarmiento;Partido Conservador Colombiano;173
 SOATA;Nasly Judith Cardozo Londono;Cambio Radical;170
 SOATA;Partido Centro Democratico;Centro Democrático;149
@@ -6879,7 +6879,7 @@ SOATA;Jose Alberto Moreno Villamil;Partido Conservador Colombiano;69
 SOATA;Jairo Enrique Castiblanco Parra;PARTIDO SOCIAL DE UNIDAD NACIONAL  PARTIDO DE LA U;65
 SOATA;Partido Alianza Verde;Alianza Verde;61
 SOATA;Diana Carolina Pena Ramos;Centro Democrático;58
-SOATA;Constanza Isabel Ramirez Acevedo;Partido de la U;57
+SOATA;Constanza Isabel Ramirez Acevedo;Cambio Radical;57
 SOATA;Cesar Augusto Pachon Achury;MAIS;50
 SOATA;Carlos Julio Velandia Sepulveda;Partido Liberal Colombiano;47
 SOATA;Apuleyo Sanabria Vergara;Alianza Verde;45
@@ -6964,14 +6964,14 @@ SOCHA;Jairo Enrique Castiblanco Parra;PARTIDO SOCIAL DE UNIDAD NACIONAL  PARTIDO
 SOCHA;Partido Alianza Verde;Alianza Verde;61
 SOCHA;Neyla Ruiz Correa;Alianza Verde;59
 SOCHA;Partido Liberal Colombiano;Partido Liberal Colombiano;57
-SOCHA;Luis Eduardo Rodriguez Perez;Partido de la U;50
+SOCHA;Luis Eduardo Rodriguez Perez;Centro Democrático;50
 SOCHA;Jose Alberto Moreno Villamil;Partido Conservador Colombiano;48
 SOCHA;Hector Angel Ortiz Nunez;Centro Democrático;45
 SOCHA;Humphrey Roa Sarmiento;Partido Conservador Colombiano;43
 SOCHA;Rafael Antonio Rojas Benavides;Centro Democrático;42
 SOCHA;Cesar Augusto Pachon Achury;MAIS;31
 SOCHA;Partido Cambio Radical;Cambio Radical;29
-SOCHA;Constanza Isabel Ramirez Acevedo;Partido de la U;28
+SOCHA;Constanza Isabel Ramirez Acevedo;Cambio Radical;28
 SOCHA;Nelly Amaya Carvajal;Centro Democrático;28
 SOCHA;Partido Centro Democratico;Centro Democrático;28
 SOCHA;Elsa Marlen Manrique Pulgar;Partido Liberal Colombiano;27
@@ -7037,7 +7037,7 @@ SOCOTA;Neyla Ruiz Correa;Alianza Verde;218
 SOCOTA;Hector Angel Ortiz Nunez;Centro Democrático;191
 SOCOTA;Wilmer Leal Perez;Alianza Verde;137
 SOCOTA;Jairo Enrique Castiblanco Parra;PARTIDO SOCIAL DE UNIDAD NACIONAL  PARTIDO DE LA U;109
-SOCOTA;Luis Eduardo Rodriguez Perez;Partido de la U;104
+SOCOTA;Luis Eduardo Rodriguez Perez;Centro Democrático;104
 SOCOTA;Partido Centro Democratico;Centro Democrático;90
 SOCOTA;Partido Liberal Colombiano;Partido Liberal Colombiano;74
 SOCOTA;Gustavo Hernan Puentes Diaz;Cambio Radical;56
@@ -7054,7 +7054,7 @@ SOCOTA;Rafael Antonio Rojas Benavides;Centro Democrático;15
 SOCOTA;Edwin Fabian Orduz Diaz;Alianza Verde;12
 SOCOTA;Jairo Pacheco Suarez;Partido Liberal Colombiano;12
 SOCOTA;Partido Conservador Colombiano;Partido Conservador Colombiano;12
-SOCOTA;Constanza Isabel Ramirez Acevedo;Partido de la U;10
+SOCOTA;Constanza Isabel Ramirez Acevedo;Cambio Radical;10
 SOCOTA;Gilberto Olarte Villamil;Partido Conservador Colombiano;10
 SOCOTA;Elsa Marlen Manrique Pulgar;Partido Liberal Colombiano;9
 SOCOTA;Miguel Angel Garcia Perez;Partido Liberal Colombiano;8
@@ -7116,7 +7116,7 @@ SOGAMOSO;Luz Fany Zambrano Soraca;PARTIDO SOCIAL DE UNIDAD NACIONAL  PARTIDO DE 
 SOGAMOSO;Jairo Enrique Castiblanco Parra;PARTIDO SOCIAL DE UNIDAD NACIONAL  PARTIDO DE LA U;1031
 SOGAMOSO;Diego Norberto Perez Rodriguez;PARTIDO POLITICO MIRA;1000
 SOGAMOSO;Manuel Steven Alvarez Pulido;Centro Democrático;935
-SOGAMOSO;Constanza Isabel Ramirez Acevedo;Partido de la U;785
+SOGAMOSO;Constanza Isabel Ramirez Acevedo;Cambio Radical;785
 SOGAMOSO;Neyla Ruiz Correa;Alianza Verde;740
 SOGAMOSO;Partido Centro Democratico;Centro Democrático;680
 SOGAMOSO;Humphrey Roa Sarmiento;Partido Conservador Colombiano;660
@@ -7127,7 +7127,7 @@ SOGAMOSO;Diana Carolina Pena Ramos;Centro Democrático;474
 SOGAMOSO;Movimiento Alternativo Indigena Y Social  Mais;MAIS;431
 SOGAMOSO;Nasly Judith Cardozo Londono;Cambio Radical;363
 SOGAMOSO;Partido Cambio Radical;Cambio Radical;358
-SOGAMOSO;Luis Eduardo Rodriguez Perez;Partido de la U;324
+SOGAMOSO;Luis Eduardo Rodriguez Perez;Centro Democrático;324
 SOGAMOSO;Hector Angel Ortiz Nunez;Centro Democrático;312
 SOGAMOSO;Partido Liberal Colombiano;Partido Liberal Colombiano;307
 SOGAMOSO;Partido Social De Unidad Nacional  Partido De La U;Partido Social De Unidad Nacional  Partido De La U;306
@@ -7257,7 +7257,7 @@ SOMONDOCO;Partido Conservador Colombiano;Partido Conservador Colombiano;21
 SOMONDOCO;Cesar Augusto Pachon Achury;MAIS;13
 SOMONDOCO;Partido Centro Democratico;Centro Democrático;13
 SOMONDOCO;Olegario Hernandez Diaz;Partido Conservador Colombiano;11
-SOMONDOCO;Constanza Isabel Ramirez Acevedo;Partido de la U;9
+SOMONDOCO;Constanza Isabel Ramirez Acevedo;Cambio Radical;9
 SOMONDOCO;Gustavo Hernan Puentes Diaz;Cambio Radical;8
 SOMONDOCO;Nasly Judith Cardozo Londono;Cambio Radical;8
 SOMONDOCO;Pablo Aristobulo Sierra Leon;Cambio Radical;8
@@ -7272,7 +7272,7 @@ SOMONDOCO;Cristobal Rodriguez Hernandez;PARTIDO SOCIAL DE UNIDAD NACIONAL  PARTI
 SOMONDOCO;Diana Carolina Pena Ramos;Centro Democrático;5
 SOMONDOCO;Neyla Ruiz Correa;Alianza Verde;5
 SOMONDOCO;Gilberto Olarte Villamil;Partido Conservador Colombiano;4
-SOMONDOCO;Luis Eduardo Rodriguez Perez;Partido de la U;4
+SOMONDOCO;Luis Eduardo Rodriguez Perez;Centro Democrático;4
 SOMONDOCO;Partido Cambio Radical;Cambio Radical;4
 SOMONDOCO;Ana Margarita Velasquez Orjuela;Partido Liberal Colombiano;3
 SOMONDOCO;Elsa Marlen Manrique Pulgar;Partido Liberal Colombiano;3
@@ -7305,7 +7305,7 @@ SOMONDOCO;Ricardo Andres Rojas Lopez;Alianza Social Independiente;1
 SORA;Jairo Pacheco Suarez;Partido Liberal Colombiano;308
 SORA;Wilmer Leal Perez;Alianza Verde;224
 SORA;Cesar Augusto Pachon Achury;MAIS;193
-SORA;Luis Eduardo Rodriguez Perez;Partido de la U;105
+SORA;Luis Eduardo Rodriguez Perez;Centro Democrático;105
 SORA;Jairo Enrique Castiblanco Parra;PARTIDO SOCIAL DE UNIDAD NACIONAL  PARTIDO DE LA U;101
 SORA;Rodrigo Arturo Rojas Lara;Partido Liberal Colombiano;50
 SORA;Gustavo Hernan Puentes Diaz;Cambio Radical;32
@@ -7358,7 +7358,7 @@ SORA;Arelis Maria Uriana Guariyu;MAIS;1
 SORA;Consejo Comunitario De Las Baras;Consejo Comunitario De Las Baras;1
 SORA;Consejo Comunitario Los Andes;Consejo Comunitario Los Andes;1
 SORA;Consejo Comunitario Mayor De Certegui;Consejo Comunitario Mayor De Certegui;1
-SORA;Constanza Isabel Ramirez Acevedo;Partido de la U;1
+SORA;Constanza Isabel Ramirez Acevedo;Cambio Radical;1
 SORA;Diego Norberto Perez Rodriguez;PARTIDO POLITICO MIRA;1
 SORA;Fundacion Taita Zipa;Fundacion Taita Zipa;1
 SORA;German Bernardo Carlosama Lopez;MOVIMIENTO AUTORIDADES INDIGENAS DE COLOMBIA  AICO;1
@@ -7384,7 +7384,7 @@ SORACA;Partido Alianza Verde;Alianza Verde;95
 SORACA;Jairo Enrique Castiblanco Parra;PARTIDO SOCIAL DE UNIDAD NACIONAL  PARTIDO DE LA U;94
 SORACA;Nelly Amaya Carvajal;Centro Democrático;93
 SORACA;Gabriela Martinez Romero;Alianza Verde;49
-SORACA;Constanza Isabel Ramirez Acevedo;Partido de la U;43
+SORACA;Constanza Isabel Ramirez Acevedo;Cambio Radical;43
 SORACA;Gustavo Hernan Puentes Diaz;Cambio Radical;43
 SORACA;Movimiento Alternativo Indigena Y Social  Mais;MAIS;43
 SORACA;Giovanni Diaz Ramos;Alianza Verde;38
@@ -7400,7 +7400,7 @@ SORACA;Partido Centro Democratico;Centro Democrático;20
 SORACA;Partido Liberal Colombiano;Partido Liberal Colombiano;20
 SORACA;Partido Social De Unidad Nacional  Partido De La U;Partido Social De Unidad Nacional  Partido De La U;19
 SORACA;Humphrey Roa Sarmiento;Partido Conservador Colombiano;18
-SORACA;Luis Eduardo Rodriguez Perez;Partido de la U;17
+SORACA;Luis Eduardo Rodriguez Perez;Centro Democrático;17
 SORACA;Jairo Alonso Patino Balaguera;Cambio Radical;14
 SORACA;Cristobal Rodriguez Hernandez;PARTIDO SOCIAL DE UNIDAD NACIONAL  PARTIDO DE LA U;13
 SORACA;Manuel Steven Alvarez Pulido;Centro Democrático;13
@@ -7474,14 +7474,14 @@ SOTAQUIRA;Edwin Fabian Orduz Diaz;Alianza Verde;44
 SOTAQUIRA;Fernando Florez Espinosa;Cambio Radical;43
 SOTAQUIRA;Partido Liberal Colombiano;Partido Liberal Colombiano;41
 SOTAQUIRA;Nasly Judith Cardozo Londono;Cambio Radical;40
-SOTAQUIRA;Luis Eduardo Rodriguez Perez;Partido de la U;38
+SOTAQUIRA;Luis Eduardo Rodriguez Perez;Centro Democrático;38
 SOTAQUIRA;Eferson Augusto Otalora Cely;MAIS;35
 SOTAQUIRA;Pablo Aristobulo Sierra Leon;Cambio Radical;33
 SOTAQUIRA;Partido Centro Democratico;Centro Democrático;32
 SOTAQUIRA;Carlos Julio Velandia Sepulveda;Partido Liberal Colombiano;31
 SOTAQUIRA;Partido Cambio Radical;Cambio Radical;28
 SOTAQUIRA;Apuleyo Sanabria Vergara;Alianza Verde;26
-SOTAQUIRA;Constanza Isabel Ramirez Acevedo;Partido de la U;26
+SOTAQUIRA;Constanza Isabel Ramirez Acevedo;Cambio Radical;26
 SOTAQUIRA;Neyla Ruiz Correa;Alianza Verde;26
 SOTAQUIRA;Gabriela Martinez Romero;Alianza Verde;19
 SOTAQUIRA;Diana Carolina Pena Ramos;Centro Democrático;18
@@ -7561,12 +7561,12 @@ SUSACON;Diana Carolina Pena Ramos;Centro Democrático;21
 SUSACON;Pablo Aristobulo Sierra Leon;Cambio Radical;21
 SUSACON;Cristobal Rodriguez Hernandez;PARTIDO SOCIAL DE UNIDAD NACIONAL  PARTIDO DE LA U;18
 SUSACON;Elsa Marlen Manrique Pulgar;Partido Liberal Colombiano;17
-SUSACON;Constanza Isabel Ramirez Acevedo;Partido de la U;16
+SUSACON;Constanza Isabel Ramirez Acevedo;Cambio Radical;16
 SUSACON;Jose Alberto Moreno Villamil;Partido Conservador Colombiano;13
 SUSACON;Partido Centro Democratico;Centro Democrático;13
 SUSACON;Olegario Hernandez Diaz;Partido Conservador Colombiano;12
 SUSACON;Sulma Clemencia Torres Gallo;Partido Conservador Colombiano;9
-SUSACON;Luis Eduardo Rodriguez Perez;Partido de la U;8
+SUSACON;Luis Eduardo Rodriguez Perez;Centro Democrático;8
 SUSACON;Partido Cambio Radical;Cambio Radical;8
 SUSACON;Jairo Pacheco Suarez;Partido Liberal Colombiano;7
 SUSACON;Gilberto Olarte Villamil;Partido Conservador Colombiano;6
@@ -7623,10 +7623,10 @@ SUTAMARCHAN;Nasly Judith Cardozo Londono;Cambio Radical;28
 SUTAMARCHAN;Partido Centro Democratico;Centro Democrático;28
 SUTAMARCHAN;Partido Liberal Colombiano;Partido Liberal Colombiano;26
 SUTAMARCHAN;Edwin Fabian Orduz Diaz;Alianza Verde;24
-SUTAMARCHAN;Luis Eduardo Rodriguez Perez;Partido de la U;24
+SUTAMARCHAN;Luis Eduardo Rodriguez Perez;Centro Democrático;24
 SUTAMARCHAN;Apuleyo Sanabria Vergara;Alianza Verde;20
 SUTAMARCHAN;Orlando Vargas Arias;PARTIDO SOCIAL DE UNIDAD NACIONAL  PARTIDO DE LA U;19
-SUTAMARCHAN;Constanza Isabel Ramirez Acevedo;Partido de la U;18
+SUTAMARCHAN;Constanza Isabel Ramirez Acevedo;Cambio Radical;18
 SUTAMARCHAN;Miguel Angel Garcia Perez;Partido Liberal Colombiano;18
 SUTAMARCHAN;Partido Cambio Radical;Cambio Radical;18
 SUTAMARCHAN;Elsa Marlen Manrique Pulgar;Partido Liberal Colombiano;15
@@ -7717,9 +7717,9 @@ SUTATENZA;Neyla Ruiz Correa;Alianza Verde;8
 SUTATENZA;Oscar Julian Chaparro Rojas;PARTIDO POLITICO MIRA;8
 SUTATENZA;Temilda Fernandez Buitrago;PARTIDO SOCIAL DE UNIDAD NACIONAL  PARTIDO DE LA U;8
 SUTATENZA;Alba Patricia Guerrero Ramirez;PARTIDO POLITICO MIRA;7
-SUTATENZA;Constanza Isabel Ramirez Acevedo;Partido de la U;6
+SUTATENZA;Constanza Isabel Ramirez Acevedo;Cambio Radical;6
 SUTATENZA;Gustavo Hernan Puentes Diaz;Cambio Radical;6
-SUTATENZA;Luis Eduardo Rodriguez Perez;Partido de la U;6
+SUTATENZA;Luis Eduardo Rodriguez Perez;Centro Democrático;6
 SUTATENZA;Partido Politico Mira;Partido Politico Mira;6
 SUTATENZA;Fernando Florez Espinosa;Cambio Radical;5
 SUTATENZA;Sulma Clemencia Torres Gallo;Partido Conservador Colombiano;5
@@ -7772,11 +7772,11 @@ TASCO;Carlos Julio Velandia Sepulveda;Partido Liberal Colombiano;89
 TASCO;Diego Norberto Perez Rodriguez;PARTIDO POLITICO MIRA;84
 TASCO;Cesar Augusto Pachon Achury;MAIS;83
 TASCO;Gustavo Hernan Puentes Diaz;Cambio Radical;83
-TASCO;Constanza Isabel Ramirez Acevedo;Partido de la U;53
+TASCO;Constanza Isabel Ramirez Acevedo;Cambio Radical;53
 TASCO;Partido Alianza Verde;Alianza Verde;43
 TASCO;Rafael Antonio Rojas Benavides;Centro Democrático;43
 TASCO;Partido Social De Unidad Nacional  Partido De La U;Partido Social De Unidad Nacional  Partido De La U;30
-TASCO;Luis Eduardo Rodriguez Perez;Partido de la U;25
+TASCO;Luis Eduardo Rodriguez Perez;Centro Democrático;25
 TASCO;Miguel Angel Garcia Perez;Partido Liberal Colombiano;22
 TASCO;Neyla Ruiz Correa;Alianza Verde;22
 TASCO;Partido Centro Democratico;Centro Democrático;22
@@ -7852,7 +7852,7 @@ TENZA;Diana Carolina Pena Ramos;Centro Democrático;16
 TENZA;Gabriela Martinez Romero;Alianza Verde;16
 TENZA;Partido Cambio Radical;Cambio Radical;15
 TENZA;Cesar Augusto Pachon Achury;MAIS;14
-TENZA;Constanza Isabel Ramirez Acevedo;Partido de la U;12
+TENZA;Constanza Isabel Ramirez Acevedo;Cambio Radical;12
 TENZA;Jose Alberto Moreno Villamil;Partido Conservador Colombiano;12
 TENZA;Giovanni Diaz Ramos;Alianza Verde;11
 TENZA;Partido Conservador Colombiano;Partido Conservador Colombiano;10
@@ -7900,7 +7900,7 @@ TENZA;German Suarez Bernal;PARTIDO POLO DEMOCRATICO ALTERNATIVO;1
 TENZA;Gilberto Olarte Villamil;Partido Conservador Colombiano;1
 TENZA;Jairo Alexander Piza Carreno;Alianza Social Independiente;1
 TENZA;Juan Fernando Jimenez Rodriguez;Alianza Social Independiente;1
-TENZA;Luis Eduardo Rodriguez Perez;Partido de la U;1
+TENZA;Luis Eduardo Rodriguez Perez;Centro Democrático;1
 TENZA;Luz Amanda Camargo Vargas;PARTIDO OPCION CIUDADANA;1
 TENZA;Manuel Steven Alvarez Pulido;Centro Democrático;1
 TENZA;Martha Patricia Villalobos Ramirez;PARTIDO POLITICO MIRA;1
@@ -7932,10 +7932,10 @@ TIBANA;Pablo Aristobulo Sierra Leon;Cambio Radical;18
 TIBANA;Jairo Alonso Patino Balaguera;Cambio Radical;17
 TIBANA;Movimiento Alternativo Indigena Y Social  Mais;MAIS;17
 TIBANA;Edwin Fabian Orduz Diaz;Alianza Verde;16
-TIBANA;Constanza Isabel Ramirez Acevedo;Partido de la U;12
+TIBANA;Constanza Isabel Ramirez Acevedo;Cambio Radical;12
 TIBANA;Diana Carolina Pena Ramos;Centro Democrático;12
 TIBANA;Luceidy Yasmith Rodriguez Contreras;MAIS;12
-TIBANA;Luis Eduardo Rodriguez Perez;Partido de la U;12
+TIBANA;Luis Eduardo Rodriguez Perez;Centro Democrático;12
 TIBANA;Apuleyo Sanabria Vergara;Alianza Verde;11
 TIBANA;Temilda Fernandez Buitrago;PARTIDO SOCIAL DE UNIDAD NACIONAL  PARTIDO DE LA U;11
 TIBANA;Humphrey Roa Sarmiento;Partido Conservador Colombiano;8
@@ -7988,12 +7988,12 @@ TIBASOSA;Cesar Augusto Pachon Achury;MAIS;498
 TIBASOSA;Wilmer Leal Perez;Alianza Verde;354
 TIBASOSA;Rodrigo Arturo Rojas Lara;Partido Liberal Colombiano;245
 TIBASOSA;Gustavo Hernan Puentes Diaz;Cambio Radical;197
-TIBASOSA;Constanza Isabel Ramirez Acevedo;Partido de la U;138
+TIBASOSA;Constanza Isabel Ramirez Acevedo;Cambio Radical;138
 TIBASOSA;Jairo Enrique Castiblanco Parra;PARTIDO SOCIAL DE UNIDAD NACIONAL  PARTIDO DE LA U;96
 TIBASOSA;Miguel Angel Garcia Perez;Partido Liberal Colombiano;92
 TIBASOSA;Hector Angel Ortiz Nunez;Centro Democrático;88
 TIBASOSA;Neyla Ruiz Correa;Alianza Verde;82
-TIBASOSA;Luis Eduardo Rodriguez Perez;Partido de la U;81
+TIBASOSA;Luis Eduardo Rodriguez Perez;Centro Democrático;81
 TIBASOSA;Carlos Julio Velandia Sepulveda;Partido Liberal Colombiano;79
 TIBASOSA;Diego Norberto Perez Rodriguez;PARTIDO POLITICO MIRA;73
 TIBASOSA;Humphrey Roa Sarmiento;Partido Conservador Colombiano;70
@@ -8101,7 +8101,7 @@ TINJACA;Gabriela Martinez Romero;Alianza Verde;15
 TINJACA;Pablo Aristobulo Sierra Leon;Cambio Radical;15
 TINJACA;Apuleyo Sanabria Vergara;Alianza Verde;14
 TINJACA;Rodrigo Arturo Rojas Lara;Partido Liberal Colombiano;11
-TINJACA;Luis Eduardo Rodriguez Perez;Partido de la U;10
+TINJACA;Luis Eduardo Rodriguez Perez;Centro Democrático;10
 TINJACA;Rafael Antonio Rojas Benavides;Centro Democrático;10
 TINJACA;Claudia Joan Polindara Romero;PARTIDO POLO DEMOCRATICO ALTERNATIVO;9
 TINJACA;Rosa Elvira Rivera Pulido;MAIS;8
@@ -8124,7 +8124,7 @@ TINJACA;Nini Johana Gutierrez Guerrero;Partido Conservador Colombiano;4
 TINJACA;Partido Polo Democratico Alternativo;Partido Polo Democratico Alternativo;4
 TINJACA;Sulma Clemencia Torres Gallo;Partido Conservador Colombiano;4
 TINJACA;Arelis Maria Uriana Guariyu;MAIS;3
-TINJACA;Constanza Isabel Ramirez Acevedo;Partido de la U;3
+TINJACA;Constanza Isabel Ramirez Acevedo;Cambio Radical;3
 TINJACA;Gilberto Olarte Villamil;Partido Conservador Colombiano;3
 TINJACA;Humberto Alfaro Munoz;PARTIDO POLO DEMOCRATICO ALTERNATIVO;3
 TINJACA;Luz Fany Zambrano Soraca;PARTIDO SOCIAL DE UNIDAD NACIONAL  PARTIDO DE LA U;3
@@ -8170,7 +8170,7 @@ TIPACOQUE;Rodrigo Arturo Rojas Lara;Partido Liberal Colombiano;134
 TIPACOQUE;Wilmer Leal Perez;Alianza Verde;103
 TIPACOQUE;Partido Social De Unidad Nacional  Partido De La U;Partido Social De Unidad Nacional  Partido De La U;73
 TIPACOQUE;Carlos Julio Velandia Sepulveda;Partido Liberal Colombiano;71
-TIPACOQUE;Luis Eduardo Rodriguez Perez;Partido de la U;51
+TIPACOQUE;Luis Eduardo Rodriguez Perez;Centro Democrático;51
 TIPACOQUE;Nasly Judith Cardozo Londono;Cambio Radical;40
 TIPACOQUE;Gustavo Hernan Puentes Diaz;Cambio Radical;36
 TIPACOQUE;Partido Liberal Colombiano;Partido Liberal Colombiano;35
@@ -8196,7 +8196,7 @@ TIPACOQUE;Partido Conservador Colombiano;Partido Conservador Colombiano;6
 TIPACOQUE;Temilda Fernandez Buitrago;PARTIDO SOCIAL DE UNIDAD NACIONAL  PARTIDO DE LA U;6
 TIPACOQUE;Ana Margarita Velasquez Orjuela;Partido Liberal Colombiano;5
 TIPACOQUE;Apuleyo Sanabria Vergara;Alianza Verde;5
-TIPACOQUE;Constanza Isabel Ramirez Acevedo;Partido de la U;5
+TIPACOQUE;Constanza Isabel Ramirez Acevedo;Cambio Radical;5
 TIPACOQUE;Gabriela Martinez Romero;Alianza Verde;5
 TIPACOQUE;German Suarez Bernal;PARTIDO POLO DEMOCRATICO ALTERNATIVO;5
 TIPACOQUE;Manuel Steven Alvarez Pulido;Centro Democrático;5
@@ -8268,11 +8268,11 @@ TOCA;Movimiento Alternativo Indigena Y Social  Mais;MAIS;24
 TOCA;Nasly Judith Cardozo Londono;Cambio Radical;24
 TOCA;Elsa Marlen Manrique Pulgar;Partido Liberal Colombiano;23
 TOCA;Carlos Julio Velandia Sepulveda;Partido Liberal Colombiano;22
-TOCA;Constanza Isabel Ramirez Acevedo;Partido de la U;22
+TOCA;Constanza Isabel Ramirez Acevedo;Cambio Radical;22
 TOCA;Partido Cambio Radical;Cambio Radical;20
 TOCA;Nelly Amaya Carvajal;Centro Democrático;18
 TOCA;Neyla Ruiz Correa;Alianza Verde;18
-TOCA;Luis Eduardo Rodriguez Perez;Partido de la U;17
+TOCA;Luis Eduardo Rodriguez Perez;Centro Democrático;17
 TOCA;Partido Conservador Colombiano;Partido Conservador Colombiano;15
 TOCA;Pablo Aristobulo Sierra Leon;Cambio Radical;14
 TOCA;Hector Angel Ortiz Nunez;Centro Democrático;12
@@ -8355,12 +8355,12 @@ TOGUI;Cristobal Rodriguez Hernandez;PARTIDO SOCIAL DE UNIDAD NACIONAL  PARTIDO D
 TOGUI;Nasly Judith Cardozo Londono;Cambio Radical;23
 TOGUI;Nelly Amaya Carvajal;Centro Democrático;22
 TOGUI;Partido Cambio Radical;Cambio Radical;21
-TOGUI;Luis Eduardo Rodriguez Perez;Partido de la U;18
+TOGUI;Luis Eduardo Rodriguez Perez;Centro Democrático;18
 TOGUI;Partido Alianza Verde;Alianza Verde;17
 TOGUI;Diana Carolina Pena Ramos;Centro Democrático;15
 TOGUI;Jairo Pacheco Suarez;Partido Liberal Colombiano;11
 TOGUI;Rafael Antonio Rojas Benavides;Centro Democrático;11
-TOGUI;Constanza Isabel Ramirez Acevedo;Partido de la U;9
+TOGUI;Constanza Isabel Ramirez Acevedo;Cambio Radical;9
 TOGUI;Giovanni Diaz Ramos;Alianza Verde;9
 TOGUI;Neyla Ruiz Correa;Alianza Verde;9
 TOGUI;Olegario Hernandez Diaz;Partido Conservador Colombiano;9
@@ -8420,7 +8420,7 @@ TOPAGA;Gustavo Hernan Puentes Diaz;Cambio Radical;278
 TOPAGA;Wilmer Leal Perez;Alianza Verde;246
 TOPAGA;Cesar Augusto Pachon Achury;MAIS;151
 TOPAGA;Humphrey Roa Sarmiento;Partido Conservador Colombiano;121
-TOPAGA;Constanza Isabel Ramirez Acevedo;Partido de la U;89
+TOPAGA;Constanza Isabel Ramirez Acevedo;Cambio Radical;89
 TOPAGA;Jairo Enrique Castiblanco Parra;PARTIDO SOCIAL DE UNIDAD NACIONAL  PARTIDO DE LA U;71
 TOPAGA;Fernando Florez Espinosa;Cambio Radical;63
 TOPAGA;Neyla Ruiz Correa;Alianza Verde;48
@@ -8439,7 +8439,7 @@ TOPAGA;Manuel Steven Alvarez Pulido;Centro Democrático;14
 TOPAGA;Partido Centro Democratico;Centro Democrático;14
 TOPAGA;Nasly Judith Cardozo Londono;Cambio Radical;13
 TOPAGA;Luceidy Yasmith Rodriguez Contreras;MAIS;12
-TOPAGA;Luis Eduardo Rodriguez Perez;Partido de la U;11
+TOPAGA;Luis Eduardo Rodriguez Perez;Centro Democrático;11
 TOPAGA;Luz Fany Zambrano Soraca;PARTIDO SOCIAL DE UNIDAD NACIONAL  PARTIDO DE LA U;11
 TOPAGA;Movimiento Alternativo Indigena Y Social  Mais;MAIS;11
 TOPAGA;Giovanni Diaz Ramos;Alianza Verde;10
@@ -8485,7 +8485,7 @@ TOPAGA;Uaizsacor;Uaizsacor;1
 TOPAGA;Wilder Vilchez Vidal;CONSEJO COMUNITARIO VEREDAS UNIDAS UN BIEN COMUN;1
 TOTA;Pablo Aristobulo Sierra Leon;Cambio Radical;200
 TOTA;Wilmer Leal Perez;Alianza Verde;156
-TOTA;Constanza Isabel Ramirez Acevedo;Partido de la U;134
+TOTA;Constanza Isabel Ramirez Acevedo;Cambio Radical;134
 TOTA;Rodrigo Arturo Rojas Lara;Partido Liberal Colombiano;125
 TOTA;Humphrey Roa Sarmiento;Partido Conservador Colombiano;95
 TOTA;Cesar Augusto Pachon Achury;MAIS;85
@@ -8494,7 +8494,7 @@ TOTA;Rafael Antonio Rojas Benavides;Centro Democrático;73
 TOTA;Gustavo Hernan Puentes Diaz;Cambio Radical;64
 TOTA;Carlos Julio Velandia Sepulveda;Partido Liberal Colombiano;56
 TOTA;Partido Cambio Radical;Cambio Radical;45
-TOTA;Luis Eduardo Rodriguez Perez;Partido de la U;43
+TOTA;Luis Eduardo Rodriguez Perez;Centro Democrático;43
 TOTA;Partido Alianza Verde;Alianza Verde;31
 TOTA;Partido Centro Democratico;Centro Democrático;28
 TOTA;Cristobal Rodriguez Hernandez;PARTIDO SOCIAL DE UNIDAD NACIONAL  PARTIDO DE LA U;22
@@ -8566,13 +8566,13 @@ TUNJA;Hector Angel Ortiz Nunez;Centro Democrático;999
 TUNJA;Luceidy Yasmith Rodriguez Contreras;MAIS;966
 TUNJA;Alba Patricia Guerrero Ramirez;PARTIDO POLITICO MIRA;901
 TUNJA;Diana Carolina Pena Ramos;Centro Democrático;892
-TUNJA;Constanza Isabel Ramirez Acevedo;Partido de la U;833
+TUNJA;Constanza Isabel Ramirez Acevedo;Cambio Radical;833
 TUNJA;Partido Centro Democratico;Centro Democrático;805
 TUNJA;Movimiento Alternativo Indigena Y Social  Mais;MAIS;768
 TUNJA;Partido Alianza Verde;Alianza Verde;754
 TUNJA;Ana Margarita Velasquez Orjuela;Partido Liberal Colombiano;631
 TUNJA;Eferson Augusto Otalora Cely;MAIS;598
-TUNJA;Luis Eduardo Rodriguez Perez;Partido de la U;582
+TUNJA;Luis Eduardo Rodriguez Perez;Centro Democrático;582
 TUNJA;Edwin Fabian Orduz Diaz;Alianza Verde;546
 TUNJA;Apuleyo Sanabria Vergara;Alianza Verde;545
 TUNJA;Olegario Hernandez Diaz;Partido Conservador Colombiano;527
@@ -8713,7 +8713,7 @@ TUNUNGUA;Gabriela Martinez Romero;Alianza Verde;4
 TUNUNGUA;Elsa Marlen Manrique Pulgar;Partido Liberal Colombiano;3
 TUNUNGUA;Humphrey Roa Sarmiento;Partido Conservador Colombiano;3
 TUNUNGUA;Jairo Enrique Castiblanco Parra;PARTIDO SOCIAL DE UNIDAD NACIONAL  PARTIDO DE LA U;3
-TUNUNGUA;Luis Eduardo Rodriguez Perez;Partido de la U;3
+TUNUNGUA;Luis Eduardo Rodriguez Perez;Centro Democrático;3
 TUNUNGUA;Nasly Judith Cardozo Londono;Cambio Radical;3
 TUNUNGUA;Pablo Aristobulo Sierra Leon;Cambio Radical;3
 TUNUNGUA;Wilmer Leal Perez;Alianza Verde;3
@@ -8758,7 +8758,7 @@ TURMEQUE;Manuel Steven Alvarez Pulido;Centro Democrático;14
 TURMEQUE;Gabriela Martinez Romero;Alianza Verde;13
 TURMEQUE;Jairo Pacheco Suarez;Partido Liberal Colombiano;12
 TURMEQUE;Partido Politico Mira;Partido Politico Mira;12
-TURMEQUE;Luis Eduardo Rodriguez Perez;Partido de la U;11
+TURMEQUE;Luis Eduardo Rodriguez Perez;Centro Democrático;11
 TURMEQUE;Edwin Fabian Orduz Diaz;Alianza Verde;10
 TURMEQUE;Jairo Enrique Castiblanco Parra;PARTIDO SOCIAL DE UNIDAD NACIONAL  PARTIDO DE LA U;10
 TURMEQUE;Movimiento Alternativo Indigena Y Social  Mais;MAIS;10
@@ -8769,7 +8769,7 @@ TURMEQUE;Fernando Florez Espinosa;Cambio Radical;9
 TURMEQUE;Oscar Julian Chaparro Rojas;PARTIDO POLITICO MIRA;9
 TURMEQUE;Partido Social De Unidad Nacional  Partido De La U;Partido Social De Unidad Nacional  Partido De La U;9
 TURMEQUE;Alba Patricia Guerrero Ramirez;PARTIDO POLITICO MIRA;8
-TURMEQUE;Constanza Isabel Ramirez Acevedo;Partido de la U;8
+TURMEQUE;Constanza Isabel Ramirez Acevedo;Cambio Radical;8
 TURMEQUE;Neyla Ruiz Correa;Alianza Verde;8
 TURMEQUE;Ana Margarita Velasquez Orjuela;Partido Liberal Colombiano;7
 TURMEQUE;Consejo Comunitario La Mamuncia;Consejo Comunitario La Mamuncia;7
@@ -8828,7 +8828,7 @@ TUTA;Gustavo Hernan Puentes Diaz;Cambio Radical;103
 TUTA;Jairo Pacheco Suarez;Partido Liberal Colombiano;93
 TUTA;Humphrey Roa Sarmiento;Partido Conservador Colombiano;63
 TUTA;Hector Angel Ortiz Nunez;Centro Democrático;58
-TUTA;Luis Eduardo Rodriguez Perez;Partido de la U;54
+TUTA;Luis Eduardo Rodriguez Perez;Centro Democrático;54
 TUTA;Jose Alberto Moreno Villamil;Partido Conservador Colombiano;52
 TUTA;Giovanni Diaz Ramos;Alianza Verde;51
 TUTA;Jairo Enrique Castiblanco Parra;PARTIDO SOCIAL DE UNIDAD NACIONAL  PARTIDO DE LA U;48
@@ -8836,7 +8836,7 @@ TUTA;Carlos Julio Velandia Sepulveda;Partido Liberal Colombiano;43
 TUTA;Gabriela Martinez Romero;Alianza Verde;43
 TUTA;Elsa Marlen Manrique Pulgar;Partido Liberal Colombiano;34
 TUTA;Partido Centro Democratico;Centro Democrático;34
-TUTA;Constanza Isabel Ramirez Acevedo;Partido de la U;30
+TUTA;Constanza Isabel Ramirez Acevedo;Cambio Radical;30
 TUTA;Partido Liberal Colombiano;Partido Liberal Colombiano;30
 TUTA;Partido Cambio Radical;Cambio Radical;29
 TUTA;Apuleyo Sanabria Vergara;Alianza Verde;26
@@ -8907,13 +8907,13 @@ TUTAZA;Cesar Augusto Pachon Achury;MAIS;140
 TUTAZA;Carlos Julio Velandia Sepulveda;Partido Liberal Colombiano;28
 TUTAZA;Elsa Marlen Manrique Pulgar;Partido Liberal Colombiano;24
 TUTAZA;Partido Alianza Verde;Alianza Verde;21
-TUTAZA;Constanza Isabel Ramirez Acevedo;Partido de la U;18
+TUTAZA;Constanza Isabel Ramirez Acevedo;Cambio Radical;18
 TUTAZA;Partido Liberal Colombiano;Partido Liberal Colombiano;18
 TUTAZA;Apuleyo Sanabria Vergara;Alianza Verde;11
 TUTAZA;Gabriela Martinez Romero;Alianza Verde;11
 TUTAZA;Jairo Alexander Piza Carreno;Alianza Social Independiente;11
 TUTAZA;Sulma Clemencia Torres Gallo;Partido Conservador Colombiano;11
-TUTAZA;Luis Eduardo Rodriguez Perez;Partido de la U;10
+TUTAZA;Luis Eduardo Rodriguez Perez;Centro Democrático;10
 TUTAZA;Movimiento Alternativo Indigena Y Social  Mais;MAIS;9
 TUTAZA;Partido Social De Unidad Nacional  Partido De La U;Partido Social De Unidad Nacional  Partido De La U;8
 TUTAZA;Rosa Elvira Rivera Pulido;MAIS;8
@@ -8988,7 +8988,7 @@ UMBITA;Fernando Florez Espinosa;Cambio Radical;29
 UMBITA;Rosa Elvira Rivera Pulido;MAIS;26
 UMBITA;Hector Angel Ortiz Nunez;Centro Democrático;24
 UMBITA;Partido Cambio Radical;Cambio Radical;23
-UMBITA;Constanza Isabel Ramirez Acevedo;Partido de la U;22
+UMBITA;Constanza Isabel Ramirez Acevedo;Cambio Radical;22
 UMBITA;Gustavo Hernan Puentes Diaz;Cambio Radical;20
 UMBITA;Jairo Enrique Castiblanco Parra;PARTIDO SOCIAL DE UNIDAD NACIONAL  PARTIDO DE LA U;20
 UMBITA;Jose Alberto Moreno Villamil;Partido Conservador Colombiano;19
@@ -8999,7 +8999,7 @@ UMBITA;German Bernardo Carlosama Lopez;MOVIMIENTO AUTORIDADES INDIGENAS DE COLOM
 UMBITA;Claudia Joan Polindara Romero;PARTIDO POLO DEMOCRATICO ALTERNATIVO;11
 UMBITA;Luceidy Yasmith Rodriguez Contreras;MAIS;11
 UMBITA;Edwin Fabian Orduz Diaz;Alianza Verde;9
-UMBITA;Luis Eduardo Rodriguez Perez;Partido de la U;9
+UMBITA;Luis Eduardo Rodriguez Perez;Centro Democrático;9
 UMBITA;Manuel Steven Alvarez Pulido;Centro Democrático;7
 UMBITA;Olegario Hernandez Diaz;Partido Conservador Colombiano;7
 UMBITA;Partido Social De Unidad Nacional  Partido De La U;Partido Social De Unidad Nacional  Partido De La U;7
@@ -9060,7 +9060,7 @@ VENTAQUEMADA;Hector Angel Ortiz Nunez;Centro Democrático;121
 VENTAQUEMADA;Carlos Julio Velandia Sepulveda;Partido Liberal Colombiano;119
 VENTAQUEMADA;Movimiento Alternativo Indigena Y Social  Mais;MAIS;104
 VENTAQUEMADA;Partido Conservador Colombiano;Partido Conservador Colombiano;69
-VENTAQUEMADA;Luis Eduardo Rodriguez Perez;Partido de la U;63
+VENTAQUEMADA;Luis Eduardo Rodriguez Perez;Centro Democrático;63
 VENTAQUEMADA;Sulma Clemencia Torres Gallo;Partido Conservador Colombiano;62
 VENTAQUEMADA;Partido Alianza Verde;Alianza Verde;51
 VENTAQUEMADA;Gustavo Hernan Puentes Diaz;Cambio Radical;50
@@ -9092,7 +9092,7 @@ VENTAQUEMADA;Elsa Marlen Manrique Pulgar;Partido Liberal Colombiano;17
 VENTAQUEMADA;Nini Johana Gutierrez Guerrero;Partido Conservador Colombiano;16
 VENTAQUEMADA;Eferson Augusto Otalora Cely;MAIS;15
 VENTAQUEMADA;Partido Alianza Social Independiente;Alianza Social Independiente;15
-VENTAQUEMADA;Constanza Isabel Ramirez Acevedo;Partido de la U;14
+VENTAQUEMADA;Constanza Isabel Ramirez Acevedo;Cambio Radical;14
 VENTAQUEMADA;Giovanni Diaz Ramos;Alianza Verde;14
 VENTAQUEMADA;Juan Fernando Jimenez Rodriguez;Alianza Social Independiente;14
 VENTAQUEMADA;Manuel Steven Alvarez Pulido;Centro Democrático;13
@@ -9166,8 +9166,8 @@ VILLA DE LEYVA;Diana Carolina Pena Ramos;Centro Democrático;159
 VILLA DE LEYVA;Partido Alianza Verde;Alianza Verde;137
 VILLA DE LEYVA;Pablo Aristobulo Sierra Leon;Cambio Radical;103
 VILLA DE LEYVA;Claudia Joan Polindara Romero;PARTIDO POLO DEMOCRATICO ALTERNATIVO;98
-VILLA DE LEYVA;Constanza Isabel Ramirez Acevedo;Partido de la U;77
-VILLA DE LEYVA;Luis Eduardo Rodriguez Perez;Partido de la U;77
+VILLA DE LEYVA;Constanza Isabel Ramirez Acevedo;Cambio Radical;77
+VILLA DE LEYVA;Luis Eduardo Rodriguez Perez;Centro Democrático;77
 VILLA DE LEYVA;Carlos Julio Velandia Sepulveda;Partido Liberal Colombiano;68
 VILLA DE LEYVA;Humphrey Roa Sarmiento;Partido Conservador Colombiano;66
 VILLA DE LEYVA;Fernando Florez Espinosa;Cambio Radical;60
@@ -9287,7 +9287,7 @@ VIRACACHA;Partido Cambio Radical;Cambio Radical;9
 VIRACACHA;Rosa Elvira Rivera Pulido;MAIS;8
 VIRACACHA;Diana Carolina Suarez Munoz;PARTIDO POLITICO MIRA;7
 VIRACACHA;Jairo Enrique Castiblanco Parra;PARTIDO SOCIAL DE UNIDAD NACIONAL  PARTIDO DE LA U;7
-VIRACACHA;Luis Eduardo Rodriguez Perez;Partido de la U;7
+VIRACACHA;Luis Eduardo Rodriguez Perez;Centro Democrático;7
 VIRACACHA;Partido Opcion Ciudadana;Partido Opcion Ciudadana;7
 VIRACACHA;Apuleyo Sanabria Vergara;Alianza Verde;6
 VIRACACHA;Luceidy Yasmith Rodriguez Contreras;MAIS;6
@@ -9298,7 +9298,7 @@ VIRACACHA;Orlando Vargas Arias;PARTIDO SOCIAL DE UNIDAD NACIONAL  PARTIDO DE LA 
 VIRACACHA;Alba Patricia Guerrero Ramirez;PARTIDO POLITICO MIRA;4
 VIRACACHA;Diana Carolina Pena Ramos;Centro Democrático;4
 VIRACACHA;Armando Buitrago Acevedo;PARTIDO OPCION CIUDADANA;3
-VIRACACHA;Constanza Isabel Ramirez Acevedo;Partido de la U;3
+VIRACACHA;Constanza Isabel Ramirez Acevedo;Cambio Radical;3
 VIRACACHA;Eferson Augusto Otalora Cely;MAIS;3
 VIRACACHA;Elsa Marlen Manrique Pulgar;Partido Liberal Colombiano;3
 VIRACACHA;Partido Politico Mira;Partido Politico Mira;3
@@ -9339,7 +9339,7 @@ ZETAQUIRA;Carlos Julio Velandia Sepulveda;Partido Liberal Colombiano;91
 ZETAQUIRA;Partido Alianza Verde;Alianza Verde;55
 ZETAQUIRA;Partido Liberal Colombiano;Partido Liberal Colombiano;54
 ZETAQUIRA;Gabriela Martinez Romero;Alianza Verde;40
-ZETAQUIRA;Luis Eduardo Rodriguez Perez;Partido de la U;37
+ZETAQUIRA;Luis Eduardo Rodriguez Perez;Centro Democrático;37
 ZETAQUIRA;Juan Fernando Jimenez Rodriguez;Alianza Social Independiente;35
 ZETAQUIRA;Pablo Aristobulo Sierra Leon;Cambio Radical;26
 ZETAQUIRA;Edwin Fabian Orduz Diaz;Alianza Verde;24
@@ -9370,7 +9370,7 @@ ZETAQUIRA;Hector Angel Ortiz Nunez;Centro Democrático;4
 ZETAQUIRA;Miguel Angel Garcia Perez;Partido Liberal Colombiano;4
 ZETAQUIRA;Partido Alianza Social Independiente;Alianza Social Independiente;4
 ZETAQUIRA;Partido Conservador Colombiano;Partido Conservador Colombiano;4
-ZETAQUIRA;Constanza Isabel Ramirez Acevedo;Partido de la U;3
+ZETAQUIRA;Constanza Isabel Ramirez Acevedo;Cambio Radical;3
 ZETAQUIRA;Movimiento Alternativo Indigena Y Social  Mais;MAIS;3
 ZETAQUIRA;Olegario Hernandez Diaz;Partido Conservador Colombiano;3
 ZETAQUIRA;Andrea Esperanza Salazar Rojas;PARTIDO POLO DEMOCRATICO ALTERNATIVO;2

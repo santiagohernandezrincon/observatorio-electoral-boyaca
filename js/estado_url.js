@@ -24,7 +24,8 @@ function leerEstadoActual() {
     const color = escala === 'puestos' && typeof puestosModoColor !== 'undefined' ? puestosModoColor : '';
     const partido = (color === 'partido' || color === 'cambio') ? puestosPartido : '';
     const arr = vista === 'arraigo' && typeof arrEstadoURL === 'function' ? arrEstadoURL() : '';
-    return { vista, anio: String(currentAnio), cargo: currentCorporacion, modo, escala, color, partido, mun, puesto, arr };
+    const lc = typeof incluirListasCerradas !== 'undefined' && !incluirListasCerradas ? '0' : '';
+    return { vista, anio: String(currentAnio), cargo: currentCorporacion, modo, escala, color, partido, mun, puesto, arr, lc };
 }
 
 function escribirEstadoURL() {
@@ -80,6 +81,10 @@ async function restaurarEstadoURL() {
         }
         await esperarCargas();
         await new Promise(r => setTimeout(r, 120)); // deja que el mapa redibuje
+        if (params.get('lc') === '0' && typeof incluirListasCerradas !== 'undefined') {
+            incluirListasCerradas = false;
+            aplicarFiltroListasCerradas();
+        }
         const modo = params.get('modo');
         if (modo) document.querySelector(`.obs-pill-modo[data-modo="${CSS.escape(modo)}"]`)?.click();
         const color = params.get('color');
@@ -157,6 +162,7 @@ document.addEventListener('DOMContentLoaded', () => {
             setTimeout(escribirEstadoURL, 0);
         }
     });
+    document.getElementById('incluir-listas-cerradas')?.addEventListener('change', () => setTimeout(escribirEstadoURL, 0));
     document.getElementById('obs-compartir')?.addEventListener('click', e => copiarEnlace(e.currentTarget));
     restaurarEstadoURL();
 });

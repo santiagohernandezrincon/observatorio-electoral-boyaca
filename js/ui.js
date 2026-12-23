@@ -1770,6 +1770,16 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
     }, 400);
 
+    // Interruptor "Incluir listas cerradas" (modo Ganador por candidato)
+    document.getElementById('incluir-listas-cerradas')?.addEventListener('change', e => {
+        incluirListasCerradas = e.target.checked;
+        aplicarFiltroListasCerradas();
+        if (typeof actualizarMapaSimple === 'function') actualizarMapaSimple();
+        if (typeof actualizarLeyenda === 'function') actualizarLeyenda('candidato_ganador');
+    });
+    document.querySelectorAll('.obs-pill-escala[data-escala]').forEach(b =>
+        b.addEventListener('click', () => setTimeout(actualizarVisibilidadListasCerradas, 0)));
+
     // Lógica botones de modo (Ganadores / Por partido / Calor / Margen)
     document.querySelectorAll('.obs-pill-modo').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -1797,6 +1807,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             // Mismo criterio para "Cabeza a cabeza": reentrar limpia la selección.
             cabezaAElegidos = [];
 
+            if (typeof actualizarVisibilidadListasCerradas === 'function') setTimeout(actualizarVisibilidadListasCerradas, 0);
             if (modo === 'ganadores' || modo === 'ganador') {
                 if (selectVista) selectVista.value = 'candidato_ganador';
                 if (typeof actualizarMapaSimple === 'function') actualizarMapaSimple();

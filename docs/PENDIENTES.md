@@ -6,6 +6,8 @@ para retomarla.
 
 ## Prioridades actuales (actualizado 2026-12-23)
 
+0. **Revisar la auditoría de partidos 2010–2018** (sección más abajo): coaliciones sin resolver y etiqueta de Fajardo 2018.
+
 1. ~~**Release `crudos-v1`.**~~ Hecho el 2026-12-23: el autor lo creó con
    `crudos-boyaca-v1.zip`; `descargar_crudos.py` bajó y verificó 35/35. Los
    crudos salieron del repo (`data/raw/*.csv` en `.gitignore`, se conserva
@@ -38,6 +40,53 @@ para retomarla.
 9. **Móvil:** las vistas de análisis (Actor, Competitividad, Comparar,
    Series, Arraigo) ocultan su panel en pantallas pequeñas; en móvil solo se
    ve el mapa. La barra superior también queda apretada con 7 vistas.
+
+## Auditoría de partidos 2010–2018 contra los crudos CEDAE — 2026-12-23
+
+**Hallazgo.** Al revisar Arraigo apareció que en Cámara 2018 La U tenía 61.775
+votos y el crudo dice 36.784 (Cambio Radical 44.081 vs 59.908; Centro
+Democrático 43.831 vs 52.995). Se auditaron las 20 elecciones CEDAE
+comparando el partido de cada candidato en los CSV con el `codigo_partido` del
+crudo (nombre tomado de las filas de lista de los propios crudos, mismo año).
+
+**Tres causas, tres correcciones:**
+
+1. **Avales de otro año** (fallback "candidato sin año" del extinto
+   `reconstruir_partido.py`, grabado en los CSV). Ej.: Constanza Ramírez
+   Acevedo con La U en Cámara 2018 (su aval de Alcaldía 2011; el crudo dice
+   Cambio Radical); Ochoa Plazas en Asamblea 2011 con su aval de 2015;
+   Barragán en Senado 2010 con el de 2019. Corregido en Senado 2010 y 2014,
+   Asamblea y Concejo 2011 y Cámara 2018.
+2. **Tabla de códigos del pipeline errada** (`NOMBRES_PARTIDO` en
+   `scripts/procesar_raw.py`, 18 códigos): 20030001 figuraba como Partido
+   Liberal y es Cambio Radical; 20050001 como La U y es el Polo; 19850001 como
+   Liberal y es la UP; 19970004 como Conservador y es el PIN, etc. Solo se usa
+   cuando el archivo no trae el nombre (alcaldías, gobernaciones,
+   presidencia). Corregido en Presidencia 2010 (1.ª), Alcaldía 2011 y 2015 y
+   Gobernación 2011. Verificación externa de la equivalencia: Gobernación 2011
+   en Duitama (Guarín = Partido Verde, Mendieta = PIN) en
+   [colombia.com](https://www.colombia.com/especiales/elecciones_2011/resultados/Gobernacion.aspx?D=7&M=79).
+   `js/candidatos_partido.js` (auto-generado con la misma tabla) tenía 21
+   entradas con el error; alineadas con el crudo.
+3. **Filas duplicadas de un mismo partido** en los CSV por partido (cientos
+   por archivo en 2010–2018). El sitio no las sumaba: "Lista ganadora" y
+   Comparar tomaban la fila más votada y en 39 casos municipio-elección
+   mostraban un ganador que no era el que más sumaba. Ahora
+   `agregarFilasPartido()` (js/data.js) suma al cargar.
+
+**Registro:** `docs/auditoria/correcciones_partido_2010_2018.csv` (1.168
+filas, 215 candidatos, 373.889 votos reasignados; totales por municipio sin
+cambio). Tras la corrección, la auditoría da 0 diferencias en todas las
+corporaciones y en los uninominales con código resoluble.
+
+**Sin tocar (decisión pendiente del autor):**
+- Códigos de coalición o movimiento local sin nombre en ningún crudo (p. ej.
+  Granados 2011 = "Coalición Gobernación de Boyacá", el CSV dice La U;
+  280.278 votos). Se conserva la etiqueta existente.
+- Presidencia 2018: Fajardo figura como "Centro Esperanza" (etiqueta de
+  continuidad con 2022); en 2018 fue "Coalición Colombia".
+- `20100007` era "Movimiento Ciudadano" en la tabla y en el crudo es
+  AFROVIDES; los 3 candidatos de 2011 quedaron con AFROVIDES.
 
 ## Colores sin resolver: auditoría julio 2026 (Sesión 4, Tarea 1)
 

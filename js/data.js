@@ -293,6 +293,30 @@ function parseCSV(text) {
     return result;
 }
 
+// Suma las filas de un mismo partido en un mismo municipio. En los CSV por
+// partido de 2010-2018 un partido puede venir repartido en varias filas (una
+// por cada texto crudo del partido o por circunscripción), y tras normalizar
+// nombres también coinciden etiquetas distintas. Sin sumar, los modos que
+// toman "la fila más votada" o buscan "la fila del partido" se quedaban con
+// un pedazo. Ver docs/PENDIENTES.md (auditoría 2026-12-23).
+function agregarFilasPartido(filas) {
+    const porClave = new Map();
+    const totalMun = new Map();
+    filas.forEach(row => {
+        const k = normalizarNombre(row['MUNNOMBRE']) + '|' + row['PARNOMBRE'];
+        const previa = porClave.get(k);
+        if (previa) previa['VOTOS'] += row['VOTOS'];
+        else porClave.set(k, { ...row });
+        if (!isNaN(row['TOTAL_VOTOS'])) totalMun.set(normalizarNombre(row['MUNNOMBRE']), row['TOTAL_VOTOS']);
+    });
+    const out = [...porClave.values()];
+    out.forEach(row => {
+        const t = totalMun.get(normalizarNombre(row['MUNNOMBRE']));
+        if (t) row['PORCENTAJE'] = row['VOTOS'] / t * 100;
+    });
+    return out;
+}
+
 function parseCandidatosCSV(text) {
     const lines = text.split('\n');
     const headers = parseLineaCSV(lines[0]).map(h => h.trim());
@@ -317,6 +341,37 @@ function _normClaveCandidato(s) {
     return String(s).toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim();
 }
 const _memoNormalizePartido = new Map();
+
+// ── Interruptor "Incluir listas cerradas" (modo Ganador por candidato) ──
+let incluirListasCerradas = true;
+let candidatoGanadorConListas = {};
+let candidatoGanadorSoloPersonas = {};
+function aplicarFiltroListasCerradas() {
+    candidatoGanadorPorMunicipio = incluirListasCerradas ? candidatoGanadorConListas : candidatoGanadorSoloPersonas;
+    const wrap = document.getElementById('group-listas-cerradas');
+    if (wrap) {
+        const hay = Object.values(candidatoGanadorConListas).some(r => esFilaDeLista(r));
+        wrap.dataset.hayListas = hay ? '1' : '';
+        const n = Object.values(candidatoGanadorConListas).filter(r => esFilaDeLista(r)).length;
+        const nota = document.getElementById('listas-cerradas-nota');
+        if (nota) nota.textContent = n ? `Una lista cerrada es la opción más votada en ${n} municipio${n === 1 ? '' : 's'}.` : '';
+        const chk = document.getElementById('incluir-listas-cerradas');
+        if (chk) chk.checked = incluirListasCerradas;
+        actualizarVisibilidadListasCerradas();
+    }
+}
+function actualizarVisibilidadListasCerradas() {
+    const wrap = document.getElementById('group-listas-cerradas');
+    if (!wrap) return;
+    const modo = document.querySelector('.obs-pill-modo.active')?.dataset.modo;
+    const escala = document.querySelector('.obs-pill-escala[data-escala].active')?.dataset.escala;
+    wrap.style.display = (modo === 'ganadores' && wrap.dataset.hayListas && escala !== 'puestos') ? 'block' : 'none';
+}
+// Filas que compiten por "más votado" (también por provincia)
+function compiteComoCandidato(row) {
+    if (esVotoSinPreferencia(row)) return false;
+    return incluirListasCerradas || !esFilaDeLista(row);
+}
 function resolverPartido(partidoRaw, nombreCandidato, anio, cargo) {
     if (nombreCandidato && typeof CANDIDATOS_PARTIDO !== 'undefined') {
         if (!_indiceCandidatosPartido) {
@@ -420,6 +475,8 @@ async function _cargarDatosImpl(anio, corporacion, miCarga) {
             });
         }
 
+        currentPartidoData = agregarFilasPartido(currentPartidoData);
+
         candidatoPartidoMap.clear();
         currentCandidatoData.forEach(row => {
             const n = row['CANNOMBRE'].toUpperCase().trim();
@@ -443,17 +500,25 @@ async function _cargarDatosImpl(anio, corporacion, miCarga) {
             if (!anterior || row['VOTOS'] > anterior['VOTOS']) ganadorPorPartidoPorMunicipio[partido][mun] = row;
         });
 
-        candidatoGanadorPorMunicipio = {};
+        // Dos versiones del más votado: con listas cerradas compitiendo
+        // (por defecto) y solo personas. El interruptor "Incluir listas
+        // cerradas" elige cuál se muestra (aplicarFiltroListasCerradas).
+        candidatoGanadorConListas = {};
+        candidatoGanadorSoloPersonas = {};
         const candidatosPorMun = {};
         filasPersona.forEach(row => {
             const mun = normalizarNombre(row['MUNNOMBRE']);
             if (!candidatosPorMun[mun]) candidatosPorMun[mun] = [];
             candidatosPorMun[mun].push(row);
         });
+        const masVotada = rows => rows.reduce((a, b) => a['VOTOS'] > b['VOTOS'] ? a : b, rows[0]);
         for (const [mun, rows] of Object.entries(candidatosPorMun)) {
             if (rows.length === 0) continue;
-            candidatoGanadorPorMunicipio[mun] = rows.reduce((a, b) => a['VOTOS'] > b['VOTOS'] ? a : b, rows[0]);
+            candidatoGanadorConListas[mun] = masVotada(rows);
+            const personas = rows.filter(r => !esFilaDeLista(r, corporacion));
+            if (personas.length) candidatoGanadorSoloPersonas[mun] = masVotada(personas);
         }
+        aplicarFiltroListasCerradas();
 
         partidosUnicos = [...new Set(currentPartidoData.map(row => row['PARNOMBRE']))].sort();
         candidatosUnicos = [...new Set(currentCandidatoData.map(row => row['CANNOMBRE']))].sort();
@@ -565,8 +630,8 @@ async function cargarPartidosPorAnioCorp(anio, corp) {
         const datos = parseCSV(await (await fetch(basePath + archivos.partido)).text())
             .filter(row => !excluir.includes(row['PARNOMBRE']))
             .map(row => ({ ...row, PARNOMBRE: resolverPartido(row['PARNOMBRE'], null) }));
-        todosLosPartidosPorAnioCorp[key] = datos;
-        return datos;
+        todosLosPartidosPorAnioCorp[key] = agregarFilasPartido(datos);
+        return todosLosPartidosPorAnioCorp[key];
     } catch (e) {
         console.error(`Error cargando ${archivos.partido}:`, e);
         return [];
