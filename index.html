@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="style.css?v=20261223c" />
+  <link rel="stylesheet" href="style.css?v=20261223d" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
@@ -665,6 +665,7 @@
 
   <!-- Fondo del panel de filtros en móvil (solo visible ≤660px, ver style.css) -->
   <div class="obs-mobile-backdrop" id="obs-mobile-backdrop"></div>
+  <button type="button" class="obs-mobile-abrir" id="obs-mobile-abrir" aria-label="Abrir filtros y datos"><i class="fas fa-sliders"></i> Filtros y datos</button>
 
 </div><!-- /obs-app -->
 
@@ -849,21 +850,21 @@
 
 <!-- ?v=… evita que el navegador mezcle HTML nuevo con JS/CSS viejo tras publicar
      (GitHub Pages los guarda 10 min). Al cambiar js/ o style.css, súbelo. -->
-<script src="js/colores_partido.js?v=20261223c"></script>
-<script src="js/candidatos_partido.js?v=20261223c"></script>
-<script src="js/alias_identidad.js?v=20261223c"></script>
-<script src="js/globals.js?v=20261223c"></script>
-<script src="js/exportar.js?v=20261223c"></script>
-<script src="js/data.js?v=20261223c"></script>
-<script src="js/map.js?v=20261223c"></script>
-<script src="js/charts.js?v=20261223c"></script>
-<script src="js/ui.js?v=20261223c"></script>
-<script src="js/resumen.js?v=20261223c"></script>
-<script src="js/arraigo.js?v=20261223c"></script>
-<script src="js/puestos.js?v=20261223c"></script>
-<script src="js/estado_url.js?v=20261223c"></script>
-<script src="js/metodologia.js?v=20261223c"></script>
-<script src="js/vistas_por_defecto.js?v=20261223c"></script>
+<script src="js/colores_partido.js?v=20261223d"></script>
+<script src="js/candidatos_partido.js?v=20261223d"></script>
+<script src="js/alias_identidad.js?v=20261223d"></script>
+<script src="js/globals.js?v=20261223d"></script>
+<script src="js/exportar.js?v=20261223d"></script>
+<script src="js/data.js?v=20261223d"></script>
+<script src="js/map.js?v=20261223d"></script>
+<script src="js/charts.js?v=20261223d"></script>
+<script src="js/ui.js?v=20261223d"></script>
+<script src="js/resumen.js?v=20261223d"></script>
+<script src="js/arraigo.js?v=20261223d"></script>
+<script src="js/puestos.js?v=20261223d"></script>
+<script src="js/estado_url.js?v=20261223d"></script>
+<script src="js/metodologia.js?v=20261223d"></script>
+<script src="js/vistas_por_defecto.js?v=20261223d"></script>
 
 <!-- View switching: script independiente, no depende del handler async de ui.js -->
 <script>

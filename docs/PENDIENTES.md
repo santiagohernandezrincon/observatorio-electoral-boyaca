@@ -39,9 +39,11 @@ para retomarla.
    se lee primero el de su partido); comparación con otras trayectorias más
    allá del mismo cargo; bajar a nivel de puesto donde haya dos o más ciclos.
    Grupos políticos (casas) quedan fuera: no están en los datos.
-9. **Móvil:** las vistas de análisis (Actor, Competitividad, Comparar,
-   Series, Arraigo) ocultan su panel en pantallas pequeñas; en móvil solo se
-   ve el mapa. La barra superior también queda apretada con 7 vistas.
+9. ~~**Móvil.**~~ Mejorado 2026-12-23: botón fijo "Filtros y datos" que abre el
+   panel de la vista activa (antes solo el ☰, poco visible), panel por encima
+   de los controles del mapa, barra superior sin el nombre de la elección y
+   con las vistas desplazables, sin desborde horizontal en Comparar. Pendiente:
+   tablas anchas de Arraigo se cortan en columnas a 300 px.
 
 ## Auditoría de partidos 2010–2018 contra los crudos CEDAE — 2026-12-23
 

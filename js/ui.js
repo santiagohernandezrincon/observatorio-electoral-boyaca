@@ -1683,6 +1683,15 @@ document.addEventListener('DOMContentLoaded', async () => {
     document.getElementById('obs-mobile-menu-toggle')?.addEventListener('click', () => {
         document.body.classList.toggle('obs-mobile-panel-open');
     });
+    document.getElementById('obs-mobile-abrir')?.addEventListener('click', () => {
+        document.body.classList.add('obs-mobile-panel-open');
+    });
+    // En celular, al cambiar de vista se cierra el panel abierto
+    document.querySelectorAll('.obs-view-btn').forEach(b => b.addEventListener('click', () => {
+        document.body.classList.remove('obs-mobile-panel-open');
+        document.body.dataset.vista = b.dataset.view;
+    }));
+    document.body.dataset.vista = document.querySelector('.obs-view-btn--active')?.dataset.view || 'mapa';
     document.getElementById('obs-mobile-backdrop')?.addEventListener('click', () => {
         document.body.classList.remove('obs-mobile-panel-open');
     });

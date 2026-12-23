@@ -3854,3 +3854,37 @@ html, body {
 .obs-lc__nota { margin: 4px 0 0; font-size: 11px; line-height: 1.4; color: rgba(255,255,255,0.55); }
 /* Año dentro de las pastillas de Fragmentación (Comparar) */
 .pill [id^="comparar-pill-enp"] { display: inline; margin-left: 0.3em; }
+
+/* ── Móvil (≤660px): barra superior, panel sobre los controles del mapa y
+   botón visible para abrir filtros y datos en cualquier vista ── */
+.obs-mobile-abrir { display: none; }
+@media (max-width: 660px) {
+  .obs-topbar { padding: 0 0.5rem; gap: 0.4rem; }
+  .obs-topbar__brand { flex: 0 0 auto; gap: 0.35rem; }
+  .obs-topbar__dot, .obs-topbar__brand span#obs-breadcrumb { display: none; }
+  .obs-topbar__brand .obs-compartir { margin-left: 0; }
+  .obs-views { flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none; justify-content: flex-start; }
+  .obs-views::-webkit-scrollbar { display: none; }
+  .obs-view-btn { padding: 5px 7px; flex: 0 0 auto; width: auto; }
+
+  body.obs-mobile-panel-open .obs-mobile-backdrop { z-index: 1150; }
+  body.obs-mobile-panel-open .obs-panel,
+  body.obs-mobile-panel-open .actor-panel { z-index: 1200; }
+
+  .obs-mobile-abrir {
+    display: inline-flex; align-items: center; gap: 6px;
+    position: fixed; right: 12px; left: auto; bottom: 30px; z-index: 1100; width: auto;
+    padding: 9px 14px; border: 0; border-radius: 999px;
+    background: var(--navy); color: #fff;
+    font: 600 0.78rem/1 var(--font-body);
+    box-shadow: 0 4px 14px rgba(0,0,0,0.3); cursor: pointer;
+  }
+  body.obs-mobile-panel-open .obs-mobile-abrir { display: none; }
+}
+@media (max-width: 660px) {
+  .actor-main { min-width: 0; }
+  .comparar-modo-mapa { overflow-x: auto; flex-wrap: nowrap; scrollbar-width: none; }
+  .comparar-modo-mapa .pill { flex-shrink: 0; }
+}
+/* Trayectoria tiene sus controles en la página: no hay panel que abrir */
+body[data-vista="trayectoria"] .obs-mobile-abrir { display: none !important; }
