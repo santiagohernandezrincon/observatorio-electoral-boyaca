@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="style.css?v=20261223" />
+  <link rel="stylesheet" href="style.css?v=20261223b" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
@@ -105,13 +105,13 @@
             <i class="fas fa-users"></i> Cabeza a cabeza
           </button>
           <button class="obs-pill-modo" data-modo="calor">
-            <i class="fas fa-fire"></i> Calor
+            <i class="fas fa-fire"></i> Fuerza del ganador
           </button>
           <button class="obs-pill-modo" data-modo="margen">
             <i class="fas fa-balance-scale"></i> Margen
           </button>
           <button class="obs-pill-modo" data-modo="desviacion">
-            <i class="fas fa-arrows-alt-v"></i> Desviación
+            <i class="fas fa-arrows-alt-v"></i> Vs. su promedio
           </button>
         </div>
         <div id="group-listas-cerradas" class="obs-lc" style="display:none">
@@ -435,7 +435,7 @@
           <div class="actor-panel__content">
           <div class="actor-panel__header">
             <div class="actor-panel__title">ÍNDICE DE COMPETITIVIDAD</div>
-            <div class="actor-panel__sub">Margen promedio 1°-2° lugar por municipio</div>
+            <div class="actor-panel__sub">Qué tan reñidas son las elecciones en cada municipio: diferencia promedio entre el primero y el segundo</div>
           </div>
 
           <select id="comp-cargo-selector" class="obs-ctrl-select"></select>
@@ -469,7 +469,7 @@
           <div class="actor-panel__content">
             <div class="actor-panel__header">
               <div class="actor-panel__title">ARRAIGO TERRITORIAL</div>
-              <div class="actor-panel__sub">Dónde un partido rinde por encima de su nivel departamental de forma estable, en un mismo cargo</div>
+              <div class="actor-panel__sub">Dónde un partido saca, elección tras elección, un porcentaje mayor que en el conjunto de Boyacá (mismo cargo)</div>
             </div>
             <label class="arr-label" for="arr-cargo">Cargo</label>
             <select id="arr-cargo" class="obs-ctrl-select"></select>
@@ -486,7 +486,7 @@
             </div>
             <div class="actor-section-label">DETALLE</div>
             <div id="arr-detalle"></div>
-            <p class="arr-nota arr-nota--metodo">Cociente de localización = % en el municipio ÷ % en Boyacá, por ciclo. <b>Arraigo estable:</b> sobre su nivel departamental en al menos el 80 % de los ciclos y 1,2 veces ese nivel en promedio. <b>Presencia baja:</b> sobre su nivel en máximo el 20 % de los ciclos y 0,8 o menos en promedio; si otro partido tuvo 30 % o más en al menos el 80 % de esos ciclos, <b>predominio de otra fuerza</b>. Mínimo dos ciclos con dato. ▲▼: sube o cae 10 puntos o más por ciclo. Ver Metodología.</p>
+            <p class="arr-nota arr-nota--metodo"><b>Cómo se lee.</b> En cada elección se divide el porcentaje del partido en el municipio entre su porcentaje en todo Boyacá (cociente de localización): 1 es igual al departamento, 2 es el doble, 0,5 la mitad. Compararlo con Boyacá, y no mirar solo el porcentaje, separa la fuerza local del momento general del partido. <b>Arraigo estable:</b> por encima de Boyacá en al menos el 80 % de las elecciones y, en promedio, 1,2 veces su nivel. <b>Presencia baja:</b> por encima en máximo el 20 % y 0,8 veces o menos; si otro partido tuvo 30 % o más en al menos el 80 % de esas elecciones, <b>predominio de otra fuerza</b>. Mínimo dos elecciones con dato. ▲▼: gana o pierde 10 puntos o más por elección. Ver Metodología.</p>
           </div>
         </aside>
         <div class="actor-main">
@@ -526,11 +526,11 @@
             </div>
             <div class="actor-stat">
               <span class="actor-stat__num" id="comparar-kpi-enp-a">–</span>
-              <span class="actor-stat__label">ENP <span id="comparar-kpi-enp-a-anio"></span></span>
+              <span class="actor-stat__label" title="Número efectivo de partidos (Laakso-Taagepera): cuántos partidos del mismo tamaño equivaldrían al reparto real del voto. Más alto, voto más repartido.">Partidos efectivos <span id="comparar-kpi-enp-a-anio"></span></span>
             </div>
             <div class="actor-stat">
               <span class="actor-stat__num" id="comparar-kpi-enp-b">–</span>
-              <span class="actor-stat__label">ENP <span id="comparar-kpi-enp-b-anio"></span></span>
+              <span class="actor-stat__label" title="Número efectivo de partidos (Laakso-Taagepera): cuántos partidos del mismo tamaño equivaldrían al reparto real del voto. Más alto, voto más repartido.">Partidos efectivos <span id="comparar-kpi-enp-b-anio"></span></span>
             </div>
           </div>
           <div class="actor-panel__sub" id="comparar-kpi-detalle" style="display:none"></div>
@@ -542,7 +542,7 @@
               <span class="ct-col ct-col--mun" data-sort="municipio">Municipio</span>
               <span class="ct-col ct-col--cambio" data-sort="cambio">Cambió</span>
               <span class="ct-col ct-col--partido" data-sort="partidoB">A → B</span>
-              <span class="ct-col ct-col--margen" data-sort="margenB">Margen B</span>
+              <span class="ct-col ct-col--margen" data-sort="margenB" title="Diferencia entre el primero y el segundo en la elección B">Dif.</span>
             </div>
             <div class="comparar-tabla__body" id="comparar-tabla-body"></div>
           </div>
@@ -552,8 +552,8 @@
         <div class="actor-main">
           <div class="comparar-modo-mapa" id="comparar-modo-mapa" style="display:none">
             <button class="pill active" data-modo="cambios">Cambios</button>
-            <button class="pill" data-modo="enpA">ENP <span id="comparar-pill-enp-a-anio"></span></button>
-            <button class="pill" data-modo="enpB">ENP <span id="comparar-pill-enp-b-anio"></span></button>
+            <button class="pill" data-modo="enpA" title="Cuántos partidos del mismo tamaño equivaldrían al reparto real del voto">Fragmentación <span id="comparar-pill-enp-a-anio"></span></button>
+            <button class="pill" data-modo="enpB" title="Cuántos partidos del mismo tamaño equivaldrían al reparto real del voto">Fragmentación <span id="comparar-pill-enp-b-anio"></span></button>
           </div>
           <div id="map-comparar" class="actor-map" style="display:none"></div>
           <div class="actor-empty" id="comparar-empty">
@@ -815,6 +815,7 @@
     <ul>
       <li>La vista <b>Arraigo</b> compara, ciclo por ciclo, el porcentaje de un partido en cada municipio con su porcentaje en todo Boyacá (<b>cociente de localización</b>). Al ser una medida relativa, sirve igual para partidos grandes y pequeños.</li>
       <li><b>Arraigo estable:</b> por encima de su nivel departamental en al menos el 80 % de los ciclos y, en promedio, 1,2 veces ese nivel. <b>Presencia baja:</b> por encima en máximo el 20 % de los ciclos y 0,8 o menos en promedio. Si además otro partido obtuvo 30 % o más en al menos el 80 % de esos ciclos, <b>predominio de otra fuerza</b>. El resto es <b>presencia variable</b>. Se exigen al menos dos ciclos con dato, y los municipios que suben o caen 10 puntos o más por ciclo se marcan aparte.</li>
+      <li>Por ser relativa, la medida muestra dónde un partido conserva su ventaja aunque caiga en todo el departamento, y dónde la pierde aunque crezca. Ejemplo: el Partido Conservador en Cámara pasó de 34 % a 13 % en Boyacá entre 2010 y 2026; en Chinavita siguió por encima del departamento en todas las elecciones (de 90 % a 14 %), en Floresta no (de 87 % a 3 %). El detalle de cada municipio muestra la última elección para distinguir ambos casos.</li>
       <li>Un ciclo en el que el partido no compitió en Boyacá no cuenta como cero. En Alcaldía y Concejo, donde cada municipio tiene su propio tarjetón, tampoco cuentan los municipios en los que no presentó candidato o lista.</li>
       <li>En listas abiertas se muestra la <b>concentración del voto preferente</b>: qué parte de los votos a candidatos de la lista obtuvo el más votado, y el número efectivo de candidatos (1 / Σ p²).</li>
       <li>La continuidad de un partido depende de la normalización de nombres: renombres y coaliciones se atribuyen al partido que indica la tabla de alias, lo que puede unir o separar trayectorias.</li>
@@ -848,21 +849,21 @@
 
 <!-- ?v=… evita que el navegador mezcle HTML nuevo con JS/CSS viejo tras publicar
      (GitHub Pages los guarda 10 min). Al cambiar js/ o style.css, súbelo. -->
-<script src="js/colores_partido.js?v=20261223"></script>
-<script src="js/candidatos_partido.js?v=20261223"></script>
-<script src="js/alias_identidad.js?v=20261223"></script>
-<script src="js/globals.js?v=20261223"></script>
-<script src="js/exportar.js?v=20261223"></script>
-<script src="js/data.js?v=20261223"></script>
-<script src="js/map.js?v=20261223"></script>
-<script src="js/charts.js?v=20261223"></script>
-<script src="js/ui.js?v=20261223"></script>
-<script src="js/resumen.js?v=20261223"></script>
-<script src="js/arraigo.js?v=20261223"></script>
-<script src="js/puestos.js?v=20261223"></script>
-<script src="js/estado_url.js?v=20261223"></script>
-<script src="js/metodologia.js?v=20261223"></script>
-<script src="js/vistas_por_defecto.js?v=20261223"></script>
+<script src="js/colores_partido.js?v=20261223b"></script>
+<script src="js/candidatos_partido.js?v=20261223b"></script>
+<script src="js/alias_identidad.js?v=20261223b"></script>
+<script src="js/globals.js?v=20261223b"></script>
+<script src="js/exportar.js?v=20261223b"></script>
+<script src="js/data.js?v=20261223b"></script>
+<script src="js/map.js?v=20261223b"></script>
+<script src="js/charts.js?v=20261223b"></script>
+<script src="js/ui.js?v=20261223b"></script>
+<script src="js/resumen.js?v=20261223b"></script>
+<script src="js/arraigo.js?v=20261223b"></script>
+<script src="js/puestos.js?v=20261223b"></script>
+<script src="js/estado_url.js?v=20261223b"></script>
+<script src="js/metodologia.js?v=20261223b"></script>
+<script src="js/vistas_por_defecto.js?v=20261223b"></script>
 
 <!-- View switching: script independiente, no depende del handler async de ui.js -->
 <script>

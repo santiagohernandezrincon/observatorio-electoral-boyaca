@@ -1223,9 +1223,9 @@ function inicializarComparar() {
       const pctCambio = conDatos.length ? (numCambios / conDatos.length * 100) : 0;
 
       document.getElementById('comparar-kpi-pct-cambio').textContent = fmtPct(pctCambio);
-      document.getElementById('comparar-kpi-enp-a').textContent = fmtNum(enpPromA, 2);
+      document.getElementById('comparar-kpi-enp-a').textContent = fmtNum(enpPromA, 1);
       document.getElementById('comparar-kpi-enp-a-anio').textContent = anioA;
-      document.getElementById('comparar-kpi-enp-b').textContent = fmtNum(enpPromB, 2);
+      document.getElementById('comparar-kpi-enp-b').textContent = fmtNum(enpPromB, 1);
       document.getElementById('comparar-kpi-enp-b-anio').textContent = anioB;
       document.getElementById('comparar-pill-enp-a-anio').textContent = anioA;
       document.getElementById('comparar-pill-enp-b-anio').textContent = anioB;
@@ -2234,10 +2234,10 @@ function actualizarLeyenda(tipoVista) {
 
     } else if (tipoVista === 'calor') {
         el.innerHTML = `
-            <div class="ley-title">DOMINANCIA DEL GANADOR</div>
+            <div class="ley-title">FUERZA DEL GANADOR</div>
             <div class="ley-gradient ley-gradient--calor"></div>
             <div class="ley-scale"><span>Competido</span><span>Dominado</span></div>
-            <div class="ley-note">% de votos del partido ganador</div>`;
+            <div class="ley-note">Porcentaje que sacó el partido más votado</div>`;
 
     } else if (tipoVista === 'margen') {
         el.innerHTML = `
@@ -2248,10 +2248,10 @@ function actualizarLeyenda(tipoVista) {
 
     } else if (tipoVista === 'partido_desviacion') {
         el.innerHTML = `
-            <div class="ley-title">DESVIACIÓN VS. PROMEDIO</div>
+            <div class="ley-title">POR ENCIMA O DEBAJO DE SU PROMEDIO</div>
             <div class="ley-gradient ley-gradient--desviacion"></div>
-            <div class="ley-scale"><span>Bajo el promedio</span><span>Sobre el promedio</span></div>
-            <div class="ley-note">% local del partido menos su promedio departamental</div>`;
+            <div class="ley-scale"><span>Por debajo</span><span>Por encima</span></div>
+            <div class="ley-note">Puntos del partido en el municipio menos su porcentaje en todo Boyacá</div>`;
 
     } else if (tipoVista === 'candidato_ganador_por_partido') {
         const partidoSel = document.getElementById('partido-ganador-selector')?.value;

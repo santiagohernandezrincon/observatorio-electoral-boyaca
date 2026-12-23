@@ -333,8 +333,8 @@ function arrRenderResumen() {
           <span>${ARR_CATEGORIAS[c].nombre}</span><b>${a.conteo[c] || 0}</b></div>`).join('')}
       </div>`;
     const ciclosCon = a.serieDepto.filter(x => x !== null).length;
-    html += `<p class="arr-nota">${a.partido} en ${arrLabel(a.cargo)}: ${ciclosCon} ciclo(s) con votos en Boyacá (${a.ciclos.filter((_, i) => a.serieDepto[i] !== null).join(', ')}). Promedio departamental por ciclo: ${a.serieDepto.filter(x => x !== null).map(x => fmtPct(x * 100)).join(' · ')}.</p>`;
-    if (ciclosCon === 2) html += `<p class="arr-nota arr-nota--alerta">Con solo dos ciclos, la constancia es una señal débil.</p>`;
+    html += `<p class="arr-nota">${a.partido} en ${arrLabel(a.cargo)}: ${ciclosCon} elección(es) con votos en Boyacá (${a.ciclos.filter((_, i) => a.serieDepto[i] !== null).join(', ')}). Su porcentaje en todo Boyacá: ${a.serieDepto.filter(x => x !== null).map(x => fmtPct(x * 100)).join(' · ')}.</p>`;
+    if (ciclosCon === 2) html += `<p class="arr-nota arr-nota--alerta">Con solo dos elecciones, todavía es pronto para hablar de constancia.</p>`;
     if (b) {
         const comunes = a.filas.filter(f => f.cat !== 'sin' && b.porMun.get(f.mun) && b.porMun.get(f.mun).cat !== 'sin');
         const iguales = comunes.filter(f => b.porMun.get(f.mun).cat === f.cat).length;
@@ -365,7 +365,7 @@ function arrRenderMapa() {
             const nombre = ft.properties.MPIO_CNMBR;
             const f = r.porMun.get(normalizarNombre(nombre));
             const lineas = [`<b>${nombre}</b>`, f ? ARR_CATEGORIAS[f.cat].nombre : 'Sin datos'];
-            if (f?.n) lineas.push(`Promedio: ${fmtPct(f.promedio * 100)} · sobre su nivel departamental en ${Math.round(f.constancia * f.n)} de ${f.n} ciclos`);
+            if (f?.n) lineas.push(`${fmtPct(f.promedio * 100)} en promedio · por encima de Boyacá en ${Math.round(f.constancia * f.n)} de ${f.n} elecciones`);
             if (f?.cat === 'otra' && f.dominante) lineas.push(`Mayor fuerza: ${f.dominante.partido} (${fmtPct(f.dominante.media * 100)} en promedio)`);
             layer.bindTooltip(lineas.join('<br>'), { sticky: true, className: 'pz-tooltip' });
             layer.on('click', () => arrMostrarDetalle(normalizarNombre(nombre)));
@@ -395,10 +395,10 @@ function arrRenderTabla() {
     const conLista = !ARR_UNINOMINAL.has(a.cargo);
     const cab = arrEl('arr-tabla-cab');
     cab.innerHTML = `<span data-orden="mun">Municipio</span><span data-orden="categoria">Categoría</span>
-        <span data-orden="promedio" title="Porcentaje medio en los ciclos con dato">Prom.</span>
-        <span data-orden="constancia" title="Ciclos sobre su nivel departamental">Const.</span>
-        <span data-orden="tendencia" title="Puntos por ciclo">Tend.</span>
-        ${conLista ? '<span data-orden="lista" title="Parte del voto preferente de la lista que se llevó su candidato más votado (último ciclo)">Conc.</span>' : ''}
+        <span data-orden="promedio" title="Porcentaje promedio en las elecciones con dato">% medio</span>
+        <span data-orden="constancia" title="Elecciones en que su porcentaje superó el de todo Boyacá">Encima</span>
+        <span data-orden="tendencia" title="Puntos que gana o pierde por elección, en promedio">Cambio</span>
+        ${conLista ? '<span data-orden="lista" title="Parte del voto preferente de la lista que se llevó su candidato más votado (última elección)">Líder</span>' : ''}
         ${b ? `<span data-orden="comp" title="Categoría en ${arrLabel(b.cargo)}">${ARR_CORTO[b.cargo]}</span>` : ''}`;
     cab.style.gridTemplateColumns = arrColumnas(conLista, !!b);
     cab.querySelectorAll('[data-orden]').forEach(s => {
@@ -442,7 +442,7 @@ function arrSparkline(r, f) {
     const c = colorPartido(r.partido);
     const puntos = f.serie.map((s, i) => s ? `<circle cx="${xs[i]}" cy="${y(s.share)}" r="3" fill="${c}"><title>${r.ciclos[i]}: ${fmtPct(s.share * 100)}</title></circle>` : '').join('');
     const etiquetas = r.ciclos.map((a, i) => `<text x="${xs[i]}" y="${H + 10}" text-anchor="middle">${a}</text>`).join('');
-    return `<svg class="arr-spark" viewBox="0 0 ${W} ${H + 14}" role="img" aria-label="Porcentaje por ciclo">
+    return `<svg class="arr-spark" viewBox="0 0 ${W} ${H + 14}" role="img" aria-label="Porcentaje por elección">
         <path d="${linea(r.serieDepto)}" class="arr-spark__depto"/>
         <path d="${linea(f.serie.map(s => s?.share))}" stroke="${c}" class="arr-spark__mun"/>
         ${puntos}${etiquetas}</svg>
@@ -460,22 +460,24 @@ function arrMostrarDetalle(mun, centrar = false) {
     if (f.n) {
         html += arrSparkline(a, f);
         html += `<div class="arr-det__datos">
-            <div><b>${fmtPct(f.promedio * 100)}</b><span>promedio</span></div>
-            <div><b>${fmtNum(f.clMedio, 2)}</b><span>cociente de localización</span></div>
-            <div><b>${Math.round(f.constancia * f.n)}/${f.n}</b><span>ciclos sobre Boyacá</span></div>
-            <div><b>${f.tendencia == null ? '–' : (f.tendencia >= 0 ? '+' : '−') + fmtNum(Math.abs(f.tendencia), 1)}</b><span>pts por ciclo</span></div>
+            <div><b>${fmtPct(f.promedio * 100)}</b><span>% promedio</span></div>
+            <div><b>${fmtNum(f.clMedio, 1)} veces</b><span>su nivel en Boyacá, en promedio</span></div>
+            <div><b>${Math.round(f.constancia * f.n)} de ${f.n}</b><span>elecciones por encima de Boyacá</span></div>
+            <div><b>${f.tendencia == null ? '–' : (f.tendencia >= 0 ? '+' : '−') + fmtNum(Math.abs(f.tendencia), 1)}</b><span>puntos por elección</span></div>
           </div>`;
+        const u = f.ultimo;
+        if (u && f.n > 1) html += `<p class="arr-nota">Última elección (${u.anio}): ${fmtPct(u.share * 100)} en el municipio frente a ${fmtPct(u.share / u.cl * 100)} en Boyacá, es decir, ${fmtNum(u.cl, 1)} veces su nivel departamental.</p>`;
     }
-    if (f.dominante) html += `<p class="arr-nota">Mayor fuerza distinta en esos ciclos: <b>${f.dominante.partido}</b>, ${fmtPct(f.dominante.media * 100)} en promedio${f.cat === 'otra' ? `, con 30 % o más en ${f.dominante.sobre30} de ${f.n} ciclos` : ''}.</p>`;
+    if (f.dominante) html += `<p class="arr-nota">Partido con más votos en esas elecciones (aparte de este): <b>${f.dominante.partido}</b>, ${fmtPct(f.dominante.media * 100)} en promedio${f.cat === 'otra' ? `, con 30 % o más en ${f.dominante.sobre30} de ${f.n} elecciones` : ''}.</p>`;
     if (f.lista?.cerrada) html += `<p class="arr-nota">En ${f.lista.anio} la lista fue cerrada: no hubo voto preferente.</p>`;
     else if (f.lista) {
         html += `<div class="arr-det__sub">Distribución del voto preferente dentro de la lista (${f.lista.anio})</div>
           <div class="arr-det__lista">${f.lista.top.map(t => `<div><span>${t.cand}</span><b>${fmtPct(t.p * 100)}</b></div>`).join('')}</div>
-          <p class="arr-nota">${f.lista.candidatos} candidato(s) con votos · número efectivo de candidatos: ${fmtNum(f.lista.nEfectivo, 1)}</p>`;
+          <p class="arr-nota">${f.lista.candidatos} candidato(s) con votos · el voto se reparte como si hubiera ${fmtNum(f.lista.nEfectivo, 1)} candidatos de igual tamaño</p>`;
     }
     if (b) {
         const fb = b.porMun.get(mun);
-        html += `<p class="arr-nota">En ${arrLabel(b.cargo)}: <b>${ARR_CATEGORIAS[fb?.cat || 'sin'].nombre}</b>${fb?.n ? ` (promedio ${fmtPct(fb.promedio * 100)}, ${Math.round(fb.constancia * fb.n)}/${fb.n} ciclos sobre Boyacá)` : ''}.</p>`;
+        html += `<p class="arr-nota">En ${arrLabel(b.cargo)}: <b>${ARR_CATEGORIAS[fb?.cat || 'sin'].nombre}</b>${fb?.n ? ` (promedio ${fmtPct(fb.promedio * 100)}, por encima de Boyacá en ${Math.round(fb.constancia * fb.n)} de ${fb.n} elecciones)` : ''}.</p>`;
     }
     arrEl('arr-detalle').innerHTML = html;
     if (centrar) arrEl('arr-detalle').scrollIntoView({ block: 'nearest', behavior: 'smooth' });

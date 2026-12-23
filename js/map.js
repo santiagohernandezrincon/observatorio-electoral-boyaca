@@ -562,7 +562,7 @@ function actualizarMapaComparar(modo) {
             if (esEnp) {
                 const valor = enpValores[mun];
                 const anio = modo === 'enpA' ? anioA : anioB;
-                const texto = valor != null ? `ENP ${anio}: ${fmtNum(valor, 2)}` : `Sin datos suficientes (${anio})`;
+                const texto = valor != null ? `${anio}: el voto se reparte como entre ${fmtNum(valor, 1)} partidos del mismo tamaño` : `Sin datos suficientes (${anio})`;
                 layer.bindTooltip(`<strong>${nombreRaw}</strong><br>${texto}`, { sticky: true });
                 return;
             }
