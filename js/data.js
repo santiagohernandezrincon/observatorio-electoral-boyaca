@@ -464,8 +464,13 @@ async function _cargarDatosImpl(anio, corporacion, miCarga) {
             currentCandidatoData.forEach(candRow => {
                 const partidoSinOverride = normalizePartido(String(candRow['_partidoRaw'] || ''));
                 if (partidoSinOverride === candRow['_partidoNorm']) return; // sin override para este candidato
+                // Texto crudo idéntico; si el archivo de partido usa otra
+                // etiqueta (p. ej. "Centro Esperanza" vs "COALICION CENTRO
+                // ESPERANZA"), la misma etiqueta normalizada.
                 const filaPartido = currentPartidoData.find(p =>
                     p['MUNNOMBRE'] === candRow['MUNNOMBRE'] && p['_partidoRaw'] === candRow['_partidoRaw']
+                ) || currentPartidoData.find(p =>
+                    p['MUNNOMBRE'] === candRow['MUNNOMBRE'] && normalizePartido(String(p['_partidoRaw'] || '')) === partidoSinOverride
                 );
                 if (filaPartido && filaPartido['_partidoNorm'] !== candRow['_partidoNorm']) {
                     filaPartido.PARNOMBRE = candRow['_partidoNorm'];

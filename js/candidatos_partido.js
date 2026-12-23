@@ -132,6 +132,13 @@ const CANDIDATOS_PARTIDO = {
     // ── 2011 GOBERNADOR ──
     '2011_gobernador_GONZALO GUARIN VIVAS': 'Alianza Verde',
     '2011_gobernador_JUAN CARLOS GRANADOS BECERRA': 'Partido de la U',
+    // Fajardo: se agrupa por su línea política (Compromiso Ciudadano → Dignidad y Compromiso),
+    // no por el aval de cada elección: 2018 por firmas (Compromiso Ciudadano) en la Coalición
+    // Colombia; 2022 en Centro Esperanza con filiación ASI; 2026 con aval de Dignidad y
+    // Compromiso (fusión de Compromiso Ciudadano y Dignidad, 2023). Fuentes en PENDIENTES.
+    '2018_presidencia_1v_SERGIO FAJARDO VALDERRAMA': 'Dignidad y Compromiso',
+    '2022_presidencia_1v_SERGIO FAJARDO': 'Dignidad y Compromiso',
+    '2026_presidencia_1v_SERGIO FAJARDO VALDERRAMA': 'Dignidad y Compromiso',
     '2011_gobernador_LEON RIGOBERTO BARON NEIRA': 'Partido Conservador Colombiano',
 
     // ── 2015 ALCALDE ──
@@ -391,7 +398,7 @@ const CANDIDATOS_PARTIDO = {
     '2019_alcalde_ZANDRA MARIA BERNAL RINCON': 'Partido Conservador Colombiano',
 
     // ── 2019 GOBERNADOR ──
-    '2019_gobernador_JONATAN SANCHEZ GARAVITO': 'Centro Democrático',
+    '2019_gobernador_JONATAN SANCHEZ GARAVITO': 'Partido Conservador Colombiano',
     '2019_gobernador_JOSE GIOVANY PINZON BAEZ': 'MAIS',
     '2019_gobernador_RAMIRO BARRAGAN ADAME': 'Alianza Verde',
 

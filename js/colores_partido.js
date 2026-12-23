@@ -256,7 +256,10 @@ const NORMALIZAR_PARTIDO = {
 
   // ── PACTO HISTÓRICO — variantes ─────────────────────────────────────
   'MOVIMIENTO POLÍTICO COLOMBIA HUMANA': 'Pacto Histórico',
-  'BOYACÁ SOMOS TODOS': 'Pacto Histórico',  // 2023 candidato gobernación afín
+  // 'BOYACÁ SOMOS TODOS' (Leguízamo, Gobernación 2023) ya no se agrupa con Pacto Histórico:
+  // fue un grupo significativo de ciudadanos ("Somos"), de la línea de Jorge Londoño, y Pacto
+  // tenía su propio candidato (Pinzón). Ver docs/PENDIENTES.md, coaliciones 2026-12-23.
+  'BOYACÁ SOMOS TODOS': 'Boyacá Somos Todos',
   // 'COLOMBIA SEGURA Y PRÓSPERA' — movimiento independiente pequeño (10.7k votos), sin partido claro — queda sin color
 
   // ── SALVACIÓN NACIONAL / MIO — variantes ────────────────────────────
@@ -319,7 +322,7 @@ const NORMALIZAR_PARTIDO = {
   'EL PROGRESO DE SUTAMARCHAN DEBE CONTINUAR': 'Cambio Radical',
   'EN EQUIPO HACEMOS MAS': 'Partido de la U',
   'EXPERIENCIA Y CAMBIO PARA VOLVER AL PROGRESO': 'Partido Liberal Colombiano',
-  'JUNTOS #ESMOMENTO': 'Centro Democrático',
+  'JUNTOS #ESMOMENTO': 'Partido Conservador Colombiano',  // Gobernación 2019: candidato del Conservador; coavales ASI, CR y CD (ver PENDIENTES)
   'JUNTOS LABRANDO FUTURO POR SAN JOSE DE PARE': 'Partido Liberal Colombiano',
   'JUNTOS POR EL FUTURO DE BOYACA': 'Alianza Verde',
   'JUNTOS POR UMBITA': 'Alianza Verde',
@@ -450,6 +453,8 @@ const NORMALIZAR_PARTIDO = {
 
   // ── Pacto Histórico ──
   'PACTO HISTÓRICO': 'Pacto Histórico',
+  'MOVIMIENTO POLÍTICO PACTO HISTÓRICO': 'Pacto Histórico',  // partido unificado (2026)
+  'MOVIMIENTO POLITICO PACTO HISTORICO': 'Pacto Histórico',
   'PACTO HISTÓRICO BOYACÁ': 'Pacto Histórico',
   'PACTO HISTÓRICO SENADO': 'Pacto Histórico',
   'PACTO HISTORICO COLOMBIA PUEDE': 'Pacto Histórico',

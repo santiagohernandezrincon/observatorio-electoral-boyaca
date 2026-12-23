@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="style.css?v=20261223e" />
+  <link rel="stylesheet" href="style.css?v=20261223f" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
@@ -807,6 +807,7 @@
     <h3>Qué se hizo con ellos</h3>
     <ul>
       <li><b>Partidos.</b> Un mismo partido aparece con decenas de nombres según el año y el formato. Se normalizan a un nombre canónico con una tabla de alias, y más de 500 correcciones por candidato resuelven avales que el dato crudo no trae: coaliciones locales de 2011 verificadas contra la separata oficial de la Registraduría y prensa, o el aval real de los precandidatos de las consultas de 2026.</li>
+      <li><b>Coaliciones y continuidad.</b> Cuando una coalición o un grupo de ciudadanos inscribe al candidato, para seguir trayectorias se cuenta con su aval principal (el partido del candidato), verificado en prensa o en fallos. Gobernación: Barragán 2019 (Gran Alianza por Boyacá: Verde y Liberal) y Amaya 2023 (Boyacá Grande: Verde, En Marcha, Verde Oxígeno, Dignidad y Compromiso y Colombia Renaciente) se cuentan con Alianza Verde; Sánchez Garavito 2019 (Juntos es Momento, candidato del Conservador con coaval de ASI, Cambio Radical y Centro Democrático), con el Partido Conservador; Rojas Lara 2023 (Resultados para Boyacá, Liberal con coaval de Conservador, Nuevo Liberalismo, La Fuerza de la Paz y ASI), con el Partido Liberal. Leguízamo 2023 (Boyacá Somos Todos, grupo significativo de ciudadanos) conserva su nombre. Presidencia: Petro 2018 (firmas de Colombia Humana) se cuenta con Pacto Histórico, y Fajardo se sigue por su línea política, no por el aval de cada elección: firmas de Compromiso Ciudadano en 2018, Centro Esperanza con filiación ASI en 2022 y Dignidad y Compromiso en 2026. En alcaldías, con cientos de coaliciones locales, la verificación caso a caso está pendiente.</li>
       <li><b>Candidatos.</b> 35 variantes de un mismo nombre se fusionan para seguir a una persona a lo largo del tiempo.</li>
       <li><b>Listas abiertas y cerradas.</b> Cada partido elige si su lista lleva voto preferente. En una <b>lista cerrada</b> se vota por el partido y no hay candidatos que marcar, así que la lista compite como una unidad, incluso en los modos por candidato. En una <b>lista abierta</b>, el voto que no marca a nadie cuenta para el partido, pero no es una persona ni una opción aparte. Como los archivos no dicen qué tipo de lista es cada una, se deduce de los votos: una lista es cerrada si no tiene un solo voto a candidato en todo Boyacá.</li>
       <li><b>Puestos.</b> Los resultados de cada elección se cruzan con la DIVIPOLE por código de puesto (municipio-zona-puesto). Entre el 98 % y el 100 % de los puestos encuentra pareja, y la suma por puesto es idéntica a la suma por municipio en las 15 elecciones.</li>
@@ -850,21 +851,21 @@
 
 <!-- ?v=… evita que el navegador mezcle HTML nuevo con JS/CSS viejo tras publicar
      (GitHub Pages los guarda 10 min). Al cambiar js/ o style.css, súbelo. -->
-<script src="js/colores_partido.js?v=20261223e"></script>
-<script src="js/candidatos_partido.js?v=20261223e"></script>
-<script src="js/alias_identidad.js?v=20261223e"></script>
-<script src="js/globals.js?v=20261223e"></script>
-<script src="js/exportar.js?v=20261223e"></script>
-<script src="js/data.js?v=20261223e"></script>
-<script src="js/map.js?v=20261223e"></script>
-<script src="js/charts.js?v=20261223e"></script>
-<script src="js/ui.js?v=20261223e"></script>
-<script src="js/resumen.js?v=20261223e"></script>
-<script src="js/arraigo.js?v=20261223e"></script>
-<script src="js/puestos.js?v=20261223e"></script>
-<script src="js/estado_url.js?v=20261223e"></script>
-<script src="js/metodologia.js?v=20261223e"></script>
-<script src="js/vistas_por_defecto.js?v=20261223e"></script>
+<script src="js/colores_partido.js?v=20261223f"></script>
+<script src="js/candidatos_partido.js?v=20261223f"></script>
+<script src="js/alias_identidad.js?v=20261223f"></script>
+<script src="js/globals.js?v=20261223f"></script>
+<script src="js/exportar.js?v=20261223f"></script>
+<script src="js/data.js?v=20261223f"></script>
+<script src="js/map.js?v=20261223f"></script>
+<script src="js/charts.js?v=20261223f"></script>
+<script src="js/ui.js?v=20261223f"></script>
+<script src="js/resumen.js?v=20261223f"></script>
+<script src="js/arraigo.js?v=20261223f"></script>
+<script src="js/puestos.js?v=20261223f"></script>
+<script src="js/estado_url.js?v=20261223f"></script>
+<script src="js/metodologia.js?v=20261223f"></script>
+<script src="js/vistas_por_defecto.js?v=20261223f"></script>
 
 <!-- View switching: script independiente, no depende del handler async de ui.js -->
 <script>

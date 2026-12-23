@@ -45,6 +45,34 @@ para retomarla.
    con las vistas desplazables, sin desborde horizontal en Comparar. Pendiente:
    tablas anchas de Arraigo se cortan en columnas a 300 px.
 
+## Coaliciones y continuidad: verificación — 2026-12-23
+
+Decisión del autor: se muestra solo el aval principal (sin "se cuenta con"),
+pero cada decisión debe estar verificada. Lo revisado:
+
+| Elección | Candidato | En el tarjetón | Verificado | Se cuenta con |
+|---|---|---|---|---|
+| Gob. 2011 | Granados | Coalición Gobernación de Boyacá | Cambio Radical, Liberal, La U y sector conservador de Pedraza; él venía de la lista de CR a Cámara 2006 ([La Silla Vacía](https://www.lasillavacia.com/?p=31400)). **Aval principal no confirmado** | La U (decisión anterior, **sin fuente**; pendiente) |
+| Gob. 2019 | Barragán | Gran Alianza por Boyacá | Verde y Liberal ([Boyacá 7 Días](https://boyaca7dias.com.co/2019/08/01/8-207-candidatos-inscritos-en-boyaca-especial-de-politica/)) | Alianza Verde |
+| Gob. 2019 | Sánchez Garavito | Juntos #EsMomento | Candidato del Conservador ([Boyacá 7 Días, abril](https://boyaca7dias.com.co/2019/04/17/jonatan-sanchez-con-la-bandera-azul-es-el-candidato-del-partido-conservador-para-la-gobernacion-de-boyaca/)); coaval ASI, CR y CD; 115.000 firmas ([El Tiempo](https://www.eltiempo.com/politica/partidos-politicos/asi-va-la-campana-y-candidatos-por-la-gobernacion-de-boyaca-379732)) | **Partido Conservador** (antes Centro Democrático, corregido) |
+| Gob. 2023 | Amaya | Boyacá Grande | Verde, En Marcha, Verde Oxígeno, Dignidad y Compromiso y Colombia Renaciente ([Consejo de Estado](https://www.consejodeestado.gov.co/news/2024/12.2-Dic-2024.php)) | Alianza Verde |
+| Gob. 2023 | Rojas Lara | Resultados para Boyacá | Liberal; coaval Conservador, Nuevo Liberalismo, La Fuerza de la Paz y ASI ([Boyacá Radio](https://www.boyacaradio.com/noticia.php?id=48469)) | Partido Liberal |
+| Gob. 2023 | Leguízamo | Boyacá Somos Todos | Grupo significativo de ciudadanos "Somos" ([Boyacá Radio](https://www.boyacaradio.com/noticia.php?id=48469)); línea de Jorge Londoño y sectores afines al Pacto ([Las2orillas](https://www.las2orillas.co/?p=778333)); Pacto tenía candidato propio (Pinzón) | **Boyacá Somos Todos** (antes Pacto Histórico, corregido) |
+| Pres. 2018 | Petro | (Colombia Humana) | Firmas de Colombia Humana ([El Espectador](https://www.elespectador.com/politica/petro-entrego-850-mil-firmas-para-avalar-su-candidatura-presidencial-article-727884/)) | Pacto Histórico (continuidad) |
+| Pres. 2018 | Fajardo | Coalición Colombia | Firmas de Compromiso Ciudadano; coalición Verde, Polo y Compromiso Ciudadano ([Vanguardia](https://www.vanguardia.com/politica/sergio-fajardo-presento-casi-un-millon-de-firmas-en-la-registraduria-BGVL417457), [Wikipedia](https://es.wikipedia.org/wiki/Sergio_Fajardo)) | Dignidad y Compromiso (línea) |
+| Pres. 2022 | Fajardo | Coalición Centro Esperanza | Formulario E-6P: filiación ASI; ASI avaló su candidatura a la consulta ([Consejo de Estado, 2022-00226](https://sidn.ramajudicial.gov.co/SIDN//DOCTRINA/TEXTOS_COMPLETOS/Providencias_Tomo_I_II/T_I_P_1/1_Autos/64_11001-03-28-000-2022-00226-00_20221207.pdf)) | Dignidad y Compromiso (línea) |
+| Pres. 2026 | Fajardo | Dignidad y Compromiso | Aval de Dignidad y Compromiso ([Infobae](https://www.infobae.com/colombia/2025/07/20/sergio-fajardo-oficializo-su-candidatura-presidencial-para-2026-contara-con-el-aval-del-partido-dignidad-y-compromiso/)); partido nacido de la fusión de Compromiso Ciudadano y Dignidad ([La FM](https://www.lafm.com.co/politica/sergio-fajardo-y-jorge-robledo-lanzan-su-nuevo-partido-dignidad-y-compromiso)) | Dignidad y Compromiso |
+| Pres. 2026 | Cepeda | Movimiento Político Pacto Histórico | Partido unificado del Pacto | Pacto Histórico (faltaba el alias: el modo Cambio lo trataba como fuerza nueva) |
+
+**Pendientes:**
+- Granados 2011: confirmar el aval principal (¿La U o Cambio Radical?).
+- Alias `'EN MARCHA': 'Pacto Histórico'` en colores_partido.js: En Marcha estuvo en
+  Centro Esperanza (2022) y en la coalición de Amaya (2023). Revisar.
+- Alcaldías 2019 y 2023: 139 y 199 candidaturas con nombre propio de coalición o
+  firmas (55 y 66 ganadores). Fuente posible a escala: formularios E-6 de
+  inscripción (coavales) o Cuentas Claras del CNE. No verificado que traigan los
+  coavales.
+
 ## Auditoría de partidos 2010–2018 contra los crudos CEDAE — 2026-12-23
 
 **Hallazgo.** Al revisar Arraigo apareció que en Cámara 2018 La U tenía 61.775
