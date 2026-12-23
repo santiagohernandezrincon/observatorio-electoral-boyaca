@@ -61,10 +61,31 @@ function arrCiclos(cargo) {
 }
 
 // ---------- Carga de un ciclo ----------
+const ARR_ESPECIALES = /^(CANDIDATOS TOTALES|VOTOS (EN BLANCO|NULOS|NO MARCADOS)|TARJETAS NO MARCADAS)/i;
+const arrCacheCand = {};    // `${anio}_${cargo}` -> { candidatos, cerradas }
+
+// Candidatos de un ciclo. En corporaciones solo se piden para el último ciclo
+// (concentración del voto preferente); en uninominales siempre, porque el
+// partido se atribuye por candidato, como en el resto del sitio.
+async function arrCargarCandidatos(anio, cargo) {
+    const k = `${anio}_${cargo}`;
+    if (arrCacheCand[k]) return arrCacheCand[k];
+    const archivos = archivosPorAnio[anio]?.[cargo];
+    const texto = await (await fetch(basePath + archivos.candidato)).text();
+    const candidatos = parseCandidatosCSV(texto)
+        .filter(r => !ARR_ESPECIALES.test(r['CANNOMBRE'] || '') && !ARR_ESPECIALES.test(r['PARNOMBRE'] || ''))
+        .map(r => ({ mun: normalizarNombre(r['MUNNOMBRE']), cand: r['CANNOMBRE'], raw: r['PARNOMBRE'],
+                     partido: resolverPartido(r['PARNOMBRE'], r['CANNOMBRE'], anio, cargo), votos: r['VOTOS'],
+                     _partidoRaw: r['PARNOMBRE'], CANNOMBRE: r['CANNOMBRE'], PARNOMBRE: r['PARNOMBRE'], VOTOS: r['VOTOS'] }));
+    const cerradas = ARR_UNINOMINAL.has(cargo) ? new Set() : calcularListasCerradas(candidatos, cargo);
+    arrCacheCand[k] = { candidatos, cerradas };
+    return arrCacheCand[k];
+}
+
+// Votos por partido y municipio de un ciclo
 async function arrCargarCiclo(anio, cargo) {
     const k = `${anio}_${cargo}`;
     if (arrCache[k]) return arrCache[k];
-    const archivos = archivosPorAnio[anio]?.[cargo];
     const porMun = new Map();
     const sumar = (mun, partido, votos) => {
         if (!porMun.has(mun)) porMun.set(mun, { total: 0, partidos: new Map() });
@@ -72,27 +93,16 @@ async function arrCargarCiclo(anio, cargo) {
         m.total += votos;
         m.partidos.set(partido, (m.partidos.get(partido) || 0) + votos);
     };
-    const especiales = /^(CANDIDATOS TOTALES|VOTOS (EN BLANCO|NULOS|NO MARCADOS)|TARJETAS NO MARCADAS)/i;
-
-    // Candidatos: siempre se cargan (para la concentración intra-lista y, en
-    // uninominales, para atribuir el partido por candidato como el resto del sitio)
-    const textoCand = await (await fetch(basePath + archivos.candidato)).text();
-    const candidatos = parseCandidatosCSV(textoCand)
-        .filter(r => !especiales.test(r['CANNOMBRE'] || '') && !especiales.test(r['PARNOMBRE'] || ''))
-        .map(r => ({ mun: normalizarNombre(r['MUNNOMBRE']), cand: r['CANNOMBRE'], raw: r['PARNOMBRE'],
-                     partido: resolverPartido(r['PARNOMBRE'], r['CANNOMBRE'], anio, cargo), votos: r['VOTOS'],
-                     _partidoRaw: r['PARNOMBRE'], CANNOMBRE: r['CANNOMBRE'], PARNOMBRE: r['PARNOMBRE'], VOTOS: r['VOTOS'] }));
-
     if (ARR_UNINOMINAL.has(cargo)) {
-        candidatos.forEach(c => sumar(c.mun, c.partido, c.votos));
+        (await arrCargarCandidatos(anio, cargo)).candidatos.forEach(c => sumar(c.mun, c.partido, c.votos));
     } else {
-        const textoPar = await (await fetch(basePath + archivos.partido)).text();
-        parseCSV(textoPar)
-            .filter(r => !especiales.test(r['PARNOMBRE'] || ''))
+        const archivos = archivosPorAnio[anio]?.[cargo];
+        const texto = await (await fetch(basePath + archivos.partido)).text();
+        parseCSV(texto)
+            .filter(r => !ARR_ESPECIALES.test(r['PARNOMBRE'] || ''))
             .forEach(r => sumar(normalizarNombre(r['MUNNOMBRE']), resolverPartido(r['PARNOMBRE'], null, anio, cargo), r['VOTOS']));
     }
-    const cerradas = ARR_UNINOMINAL.has(cargo) ? new Set() : calcularListasCerradas(candidatos, cargo);
-    arrCache[k] = { porMun, candidatos, cerradas };
+    arrCache[k] = { porMun };
     return arrCache[k];
 }
 
@@ -139,6 +149,19 @@ async function arrCalcular(cargo, partido) {
         });
         return vp > 0 && vt > 0 ? vp / vt : null;   // null: no compitió ese ciclo
     });
+
+    // Candidatos solo del último ciclo en que el partido compitió en Boyacá
+    const iUltimo = serieDepto.map((v, i) => v !== null ? i : -1).filter(i => i >= 0).pop();
+    const anioUltimo = iUltimo === undefined ? null : ciclos[iUltimo];
+    let candUltimo = null;
+    if (anioUltimo && !ARR_UNINOMINAL.has(cargo)) {
+        const c = await arrCargarCandidatos(anioUltimo, cargo);
+        if (!c.porMun) {
+            c.porMun = new Map();
+            c.candidatos.forEach(x => { if (!c.porMun.has(x.mun)) c.porMun.set(x.mun, []); c.porMun.get(x.mun).push(x); });
+        }
+        candUltimo = c;
+    }
 
     const filas = [];
     municipios.forEach(mun => {
@@ -190,10 +213,10 @@ async function arrCalcular(cargo, partido) {
         // puede seguir por encima y aun así caer o subir mucho. Se marca aparte.
         f.dir = f.tendencia == null ? null : f.tendencia >= ARR_UMBRAL.cambioFuerte ? 'sube' : f.tendencia <= -ARR_UMBRAL.cambioFuerte ? 'baja' : null;
 
-        // Concentración del voto preferente en el último ciclo con dato
-        if (!ARR_UNINOMINAL.has(cargo) && f.ultimo) {
-            const d = datos[ciclos.indexOf(f.ultimo.anio)];
-            const filasLista = d.candidatos.filter(c => c.mun === mun && c.partido === partido);
+        // Concentración del voto preferente en el último ciclo en que el partido compitió
+        if (candUltimo && f.ultimo && f.ultimo.anio === anioUltimo) {
+            const d = candUltimo;
+            const filasLista = (d.porMun.get(mun) || []).filter(c => c.partido === partido);
             const cerrada = filasLista.length > 0 && filasLista.every(c => esFilaDeLista(c, cargo) && d.cerradas.has(c.raw));
             const personas = filasLista.filter(c => !esFilaDeLista(c, cargo));
             const tot = personas.reduce((s, c) => s + c.votos, 0);
@@ -461,7 +484,7 @@ function arrMostrarDetalle(mun, centrar = false) {
 
 // Estado para el enlace compartido (lo usa estado_url.js)
 function arrEstadoURL() {
-    return arrIniciada ? [arrEstado.cargo, arrEstado.partido, arrEstado.comparar].join('|') : '';
+    return arrEstado.partido ? [arrEstado.cargo, arrEstado.partido, arrEstado.comparar].join('|') : '';
 }
 function arrAplicarEstadoURL(v) {
     const [cargo, partido, comparar] = String(v || '').split('|');
