@@ -9,15 +9,26 @@ para retomarla.
 **Requieren al autor (no se pueden resolver desde la sesión):**
 
 1. **Censo por puesto 2022 y 2023** (participación por puesto en esas
-   elecciones). Existen: DIVIPOLE Territoriales 2023 con georreferenciación en
-   [datos.gov.co](https://www.datos.gov.co/Participaci-n-ciudadana/Divipole-Elecciones-Territoritoriales-2023-con-geo/mv2e-prx5)
-   y la DIVIPOLE de Congreso 13-03-2022 (PDF de la Registraduría; solo se halló
-   copia en un espejo no oficial). La red de la sesión no permite
-   registraduria.gov.co ni datos.gov.co: el autor debe adjuntarlos o permitir
-   esos dominios.
-2. **Confirmar la fuente de 2019–2023**: bajar un CSV mesa a mesa del visor
-   histórico del Observatorio (p. ej. Alcaldía 2023) y comparar su huella con
-   `MANIFEST.csv`.
+   elecciones). Revisado el 2026-12-24 desde el navegador integrado:
+   - El conjunto de datos.gov.co *Divipole Elecciones Territoriales 2023 con
+     georreferenciación* trae nombre, dirección y coordenadas de cada puesto,
+     pero **no** el censo, los códigos ni las mesas. No sirve.
+   - La cartilla DIVIPOLE 2023 de la Registraduría describe el mapa de puestos
+     sin cifras.
+   - El portal de DIVIPOLE históricas
+     (`divipole.registraduria.gov.co/Home/historicosDivipol`) no respondió.
+   - De Congreso 2022 solo se halló una copia en un espejo no oficial.
+   Reintentar el portal de históricas más adelante; si sigue caído, derecho de
+   petición a la Registraduría.
+2. ~~**Confirmar la fuente de 2019–2023.**~~ Hecho el 2026-12-24 (ver
+   `MANIFEST.csv`): se compararon en el navegador, sin descargar, las huellas
+   del contenido de los archivos oficiales con los crudos. **36 de 40
+   confirmados**: 2010–2018 idénticos byte a byte a CEDAE; 2019 y 2023 (incluida
+   JAL) iguales a los MMV del Observatorio; Congreso y Presidencia 2022 iguales a
+   los del Observatorio; Presidencia 2026 igual al escrutinio mesa a mesa.
+   Sin confirmar: Congreso y consultas 2026 (difieren menos de 0,2 % del
+   preconteo, que es lo único que publica el Observatorio para Congreso 2026;
+   probablemente son escrutinio) y el plebiscito 2016.
 
 **Límites aceptados (documentados, sin acción):**
 
